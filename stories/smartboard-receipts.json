@@ -1,0 +1,111 @@
+{
+  "title": "He Projected My Spicy Midnight Texts On The Giant Class Smartboard",
+  "beats": [
+    {
+      "id": "hook_1",
+      "scene": "hook",
+      "speaker": "narrator",
+      "text": "He projected my spicy midnight texts onto the giant class smartboard.",
+      "sfx": "boom"
+    },
+    {
+      "id": "hook_2",
+      "scene": "hook",
+      "speaker": "bryce",
+      "text": "Caught in 4K, Zack! Say goodbye to the varsity esports team AND your crush!",
+      "sfx": "pop",
+      "pitchBoost": 0.96
+    },
+    {
+      "id": "hook_3",
+      "scene": "hook",
+      "speaker": "chloe",
+      "text": "Wait a second, did Zack actually send that midnight text, or is Bryce bluffing?",
+      "sfx": "warn_beep",
+      "pitchBoost": 1.07
+    },
+    {
+      "id": "stakes_1",
+      "scene": "stakes",
+      "speaker": "narrator",
+      "text": "Everyone expected me to panic in front of class, so I just smiled calmly.",
+      "sfx": "tick"
+    },
+    {
+      "id": "stakes_2",
+      "scene": "stakes",
+      "speaker": "teacher",
+      "text": "Zack! Hand over your smartphone right now and report straight to the detention room!",
+      "sfx": "gavel",
+      "pitchBoost": 0.94
+    },
+    {
+      "id": "stakes_3",
+      "scene": "stakes",
+      "speaker": "zack",
+      "text": "Relax, Ms. Vance. Before you suspend me, check whose phone paired to that smartboard.",
+      "sfx": "chime",
+      "pitchBoost": 1.04
+    },
+    {
+      "id": "flashback_1",
+      "scene": "flashback",
+      "speaker": "narrator",
+      "text": "Ten minutes earlier by the lockers, Bryce bragged while editing fake chat screenshots.",
+      "sfx": "pop"
+    },
+    {
+      "id": "flashback_2",
+      "scene": "flashback",
+      "speaker": "narrator",
+      "text": "He never noticed my gaming tablet silently recording his unlocked Bluetooth screen from across the hall.",
+      "sfx": "scan"
+    },
+    {
+      "id": "turn_1",
+      "scene": "turn",
+      "speaker": "zack",
+      "text": "Go ahead and hit next slide, Bryce. Show everyone the REAL uncropped live screen!",
+      "sfx": "chime",
+      "pitchBoost": 1.05
+    },
+    {
+      "id": "climax_1",
+      "scene": "climax",
+      "speaker": "narrator",
+      "text": "With one tap from my pocket, the smartboard switched straight to Bryce's live camera roll!",
+      "sfx": "alarm"
+    },
+    {
+      "id": "climax_2",
+      "scene": "climax",
+      "speaker": "bryce",
+      "text": "WAIT NO, TURN THAT OFF! HOW DID YOU MIRROR MY PRIVATE PHONE IN CLASS?!",
+      "sfx": "siren_short",
+      "pitchBoost": 0.95
+    },
+    {
+      "id": "climax_3",
+      "scene": "climax",
+      "speaker": "teacher",
+      "text": "Fake screenshots, buying ranked wins, AND calling ME a clueless NPC?! BRYCE, MY OFFICE!",
+      "sfx": "boom",
+      "pitchBoost": 0.93
+    },
+    {
+      "id": "finale_1",
+      "scene": "finale",
+      "speaker": "narrator",
+      "text": "Bryce lost his esports spot on the spot, while the whole squad cheered for me.",
+      "sfx": "finale_swell"
+    },
+    {
+      "id": "finale_2",
+      "scene": "finale",
+      "speaker": "zack",
+      "text": "Moral of the story: never fake receipts on the kid who built the smartboard app.",
+      "sfx": "pop",
+      "pitchBoost": 1.04
+    }
+  ]
+}

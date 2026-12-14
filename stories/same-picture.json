@@ -1,0 +1,180 @@
+{
+  "title": "Everyone in School Had the Same Picture of Me",
+  "beats": [
+    {
+      "id": "hook_0",
+      "scene": "hook",
+      "speaker": "narrator",
+      "text": "It started like a completely normal Monday morning outside Oakwood High School.",
+      "sfx": "chime"
+    },
+    {
+      "id": "hook_1",
+      "scene": "hook",
+      "speaker": "narrator",
+      "text": "I walked into the main hallway and suddenly, everyone stopped talking and stared straight at me.",
+      "sfx": "soft_drop"
+    },
+    {
+      "id": "hook_2",
+      "scene": "hook",
+      "speaker": "narrator",
+      "text": "Then I looked closer and saw what every student was holding.",
+      "sfx": "tick"
+    },
+    {
+      "id": "photo_1",
+      "scene": "photo",
+      "speaker": "narrator",
+      "text": "Every single student was staring at the exact same photo of me standing outside school.",
+      "sfx": "scan"
+    },
+    {
+      "id": "photo_2",
+      "scene": "photo",
+      "speaker": "ethan",
+      "text": "Why does everyone have a picture of me?",
+      "sfx": "pop"
+    },
+    {
+      "id": "photo_3",
+      "scene": "photo",
+      "speaker": "student",
+      "text": "Wait... you don't know?",
+      "sfx": "warn_beep"
+    },
+    {
+      "id": "photo_4",
+      "scene": "photo",
+      "speaker": "narrator",
+      "text": "Nobody would explain it. They just backed away down the hall.",
+      "sfx": "tick"
+    },
+    {
+      "id": "ryan_1",
+      "scene": "ryan",
+      "speaker": "narrator",
+      "text": "I spotted my best friend Ryan standing near the lockers.",
+      "sfx": "tick"
+    },
+    {
+      "id": "ryan_2",
+      "scene": "ryan",
+      "speaker": "ethan",
+      "text": "Did you send everyone that picture?",
+      "sfx": "pop"
+    },
+    {
+      "id": "ryan_3",
+      "scene": "ryan",
+      "speaker": "ryan",
+      "text": "Dude, you sent it to the entire school last night.",
+      "sfx": "thud"
+    },
+    {
+      "id": "ryan_4",
+      "scene": "ryan",
+      "speaker": "ethan",
+      "text": "What? I didn't send anything.",
+      "sfx": "warn_beep"
+    },
+    {
+      "id": "detail_1",
+      "scene": "detail",
+      "speaker": "narrator",
+      "text": "My hands started shaking as I pulled out my own phone.",
+      "sfx": "scan"
+    },
+    {
+      "id": "detail_2",
+      "scene": "detail",
+      "speaker": "narrator",
+      "text": "At first, the photograph looked completely normal. Just me outside school.",
+      "sfx": "tick"
+    },
+    {
+      "id": "detail_3",
+      "scene": "detail",
+      "speaker": "narrator",
+      "text": "Then I noticed the date and time stamp at the top.",
+      "sfx": "warn_beep"
+    },
+    {
+      "id": "detail_4",
+      "scene": "detail",
+      "speaker": "ethan",
+      "text": "Wait... this says TOMORROW.",
+      "sfx": "boom"
+    },
+    {
+      "id": "class_1",
+      "scene": "classroom",
+      "speaker": "narrator",
+      "text": "I walked into my first classroom, hoping someone could tell me the truth.",
+      "sfx": "soft_drop"
+    },
+    {
+      "id": "class_2",
+      "scene": "classroom",
+      "speaker": "teacher",
+      "text": "Ethan. You need to leave.",
+      "sfx": "thud"
+    },
+    {
+      "id": "class_3",
+      "scene": "classroom",
+      "speaker": "ethan",
+      "text": "Why? What's going on?",
+      "sfx": "tick"
+    },
+    {
+      "id": "class_4",
+      "scene": "classroom",
+      "speaker": "narrator",
+      "text": "Nobody answered me. Every single student slowly turned toward me.",
+      "sfx": "warn_beep"
+    },
+    {
+      "id": "figure_1",
+      "scene": "figure",
+      "speaker": "narrator",
+      "text": "I looked closely at the photo again, and my heart froze.",
+      "sfx": "scan"
+    },
+    {
+      "id": "figure_2",
+      "scene": "figure",
+      "speaker": "narrator",
+      "text": "A person in dark clothes was standing right behind me with no clear face.",
+      "sfx": "thud"
+    },
+    {
+      "id": "figure_3",
+      "scene": "figure",
+      "speaker": "narrator",
+      "text": "I slowly looked toward the classroom door... and saw them standing right there.",
+      "sfx": "boom"
+    },
+    {
+      "id": "twist_1",
+      "scene": "twist",
+      "speaker": "narrator",
+      "text": "Then my phone buzzed with a brand new photo of our classroom.",
+      "sfx": "alarm"
+    },
+    {
+      "id": "twist_2",
+      "scene": "twist",
+      "speaker": "narrator",
+      "text": "It was taken from high above us, with every student staring directly at me.",
+      "sfx": "warn_beep"
+    },
+    {
+      "id": "twist_3",
+      "scene": "twist",
+      "speaker": "narrator",
+      "text": "WHO TOOK THE PICTURE?",
+      "sfx": "finale_swell"
+    }
+  ]
+}

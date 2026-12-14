@@ -1,0 +1,843 @@
+{
+  "fps": 30,
+  "sampleRate": 24000,
+  "durationInSeconds": 47.921,
+  "durationInFrames": 1438,
+  "voice": "am_adam",
+  "baseSpeed": 1.02,
+  "pitchSpeedFactor": 1.35,
+  "beatTimings": [
+    {
+      "id": "hook_1",
+      "scene": "hook",
+      "speaker": "narrator",
+      "text": "He projected my spicy midnight texts onto the giant class smartboard.",
+      "startFrame": 5,
+      "endFrame": 91,
+      "startSec": 0.16,
+      "endSec": 3.047
+    },
+    {
+      "id": "hook_2",
+      "scene": "hook",
+      "speaker": "bryce",
+      "text": "Caught in 4K, Zack! Say goodbye to the varsity esports team AND your crush!",
+      "startFrame": 94,
+      "endFrame": 191,
+      "startSec": 3.122,
+      "endSec": 6.378
+    },
+    {
+      "id": "hook_3",
+      "scene": "hook",
+      "speaker": "chloe",
+      "text": "Wait a second, did Zack actually send that midnight text, or is Bryce bluffing?",
+      "startFrame": 194,
+      "endFrame": 283,
+      "startSec": 6.453,
+      "endSec": 9.427
+    },
+    {
+      "id": "stakes_1",
+      "scene": "stakes",
+      "speaker": "narrator",
+      "text": "Everyone expected me to panic in front of class, so I just smiled calmly.",
+      "startFrame": 285,
+      "endFrame": 376,
+      "startSec": 9.502,
+      "endSec": 12.529
+    },
+    {
+      "id": "stakes_2",
+      "scene": "stakes",
+      "speaker": "teacher",
+      "text": "Zack! Hand over your smartphone right now and report straight to the detention room!",
+      "startFrame": 378,
+      "endFrame": 476,
+      "startSec": 12.604,
+      "endSec": 15.855
+    },
+    {
+      "id": "stakes_3",
+      "scene": "stakes",
+      "speaker": "zack",
+      "text": "Relax, Ms. Vance. Before you suspend me, check whose phone paired to that smartboard.",
+      "startFrame": 478,
+      "endFrame": 578,
+      "startSec": 15.93,
+      "endSec": 19.269
+    },
+    {
+      "id": "flashback_1",
+      "scene": "flashback",
+      "speaker": "narrator",
+      "text": "Ten minutes earlier by the lockers, Bryce bragged while editing fake chat screenshots.",
+      "startFrame": 580,
+      "endFrame": 683,
+      "startSec": 19.344,
+      "endSec": 22.771
+    },
+    {
+      "id": "flashback_2",
+      "scene": "flashback",
+      "speaker": "narrator",
+      "text": "He never noticed my gaming tablet silently recording his unlocked Bluetooth screen from across the hall.",
+      "startFrame": 685,
+      "endFrame": 805,
+      "startSec": 22.846,
+      "endSec": 26.823
+    },
+    {
+      "id": "turn_1",
+      "scene": "turn",
+      "speaker": "zack",
+      "text": "Go ahead and hit next slide, Bryce. Show everyone the REAL uncropped live screen!",
+      "startFrame": 807,
+      "endFrame": 902,
+      "startSec": 26.898,
+      "endSec": 30.07
+    },
+    {
+      "id": "climax_1",
+      "scene": "climax",
+      "speaker": "narrator",
+      "text": "With one tap from my pocket, the smartboard switched straight to Bryce's live camera roll!",
+      "startFrame": 904,
+      "endFrame": 1008,
+      "startSec": 30.145,
+      "endSec": 33.599
+    },
+    {
+      "id": "climax_2",
+      "scene": "climax",
+      "speaker": "bryce",
+      "text": "WAIT NO, TURN THAT OFF! HOW DID YOU MIRROR MY PRIVATE PHONE IN CLASS?!",
+      "startFrame": 1010,
+      "endFrame": 1098,
+      "startSec": 33.674,
+      "endSec": 36.607
+    },
+    {
+      "id": "climax_3",
+      "scene": "climax",
+      "speaker": "teacher",
+      "text": "Fake screenshots, buying ranked wins, AND calling ME a clueless NPC?! BRYCE, MY OFFICE!",
+      "startFrame": 1100,
+      "endFrame": 1223,
+      "startSec": 36.682,
+      "endSec": 40.777
+    },
+    {
+      "id": "finale_1",
+      "scene": "finale",
+      "speaker": "narrator",
+      "text": "Bryce lost his esports spot on the spot, while the whole squad cheered for me.",
+      "startFrame": 1226,
+      "endFrame": 1315,
+      "startSec": 40.852,
+      "endSec": 43.823
+    },
+    {
+      "id": "finale_2",
+      "scene": "finale",
+      "speaker": "zack",
+      "text": "Moral of the story: never fake receipts on the kid who built the smartboard app.",
+      "startFrame": 1317,
+      "endFrame": 1411,
+      "startSec": 43.898,
+      "endSec": 47.046
+    }
+  ],
+  "captions": [
+    {
+      "text": "He projected",
+      "startFrame": 5,
+      "endFrame": 21,
+      "highlight": false
+    },
+    {
+      "text": "my spicy midnight",
+      "startFrame": 21,
+      "endFrame": 43,
+      "highlight": false
+    },
+    {
+      "text": "texts onto",
+      "startFrame": 43,
+      "endFrame": 56,
+      "highlight": false
+    },
+    {
+      "text": "the giant class",
+      "startFrame": 56,
+      "endFrame": 75,
+      "highlight": false
+    },
+    {
+      "text": "smartboard.",
+      "startFrame": 75,
+      "endFrame": 91,
+      "highlight": false
+    },
+    {
+      "text": "Caught in",
+      "startFrame": 94,
+      "endFrame": 106,
+      "highlight": false
+    },
+    {
+      "text": "4K, Zack!",
+      "startFrame": 106,
+      "endFrame": 119,
+      "highlight": false
+    },
+    {
+      "text": "Say goodbye",
+      "startFrame": 119,
+      "endFrame": 135,
+      "highlight": false
+    },
+    {
+      "text": "to the varsity",
+      "startFrame": 135,
+      "endFrame": 154,
+      "highlight": false
+    },
+    {
+      "text": "esports team",
+      "startFrame": 154,
+      "endFrame": 171,
+      "highlight": false
+    },
+    {
+      "text": "AND",
+      "startFrame": 171,
+      "endFrame": 176,
+      "highlight": true
+    },
+    {
+      "text": "your crush!",
+      "startFrame": 176,
+      "endFrame": 191,
+      "highlight": false
+    },
+    {
+      "text": "Wait a",
+      "startFrame": 194,
+      "endFrame": 200,
+      "highlight": false
+    },
+    {
+      "text": "second, did",
+      "startFrame": 200,
+      "endFrame": 214,
+      "highlight": false
+    },
+    {
+      "text": "Zack actually",
+      "startFrame": 214,
+      "endFrame": 230,
+      "highlight": false
+    },
+    {
+      "text": "send that",
+      "startFrame": 230,
+      "endFrame": 241,
+      "highlight": false
+    },
+    {
+      "text": "midnight text,",
+      "startFrame": 241,
+      "endFrame": 258,
+      "highlight": false
+    },
+    {
+      "text": "or is Bryce",
+      "startFrame": 258,
+      "endFrame": 271,
+      "highlight": false
+    },
+    {
+      "text": "bluffing?",
+      "startFrame": 271,
+      "endFrame": 283,
+      "highlight": false
+    },
+    {
+      "text": "Everyone",
+      "startFrame": 285,
+      "endFrame": 297,
+      "highlight": false
+    },
+    {
+      "text": "expected me",
+      "startFrame": 297,
+      "endFrame": 312,
+      "highlight": false
+    },
+    {
+      "text": "to panic in",
+      "startFrame": 312,
+      "endFrame": 326,
+      "highlight": false
+    },
+    {
+      "text": "front of",
+      "startFrame": 326,
+      "endFrame": 337,
+      "highlight": false
+    },
+    {
+      "text": "class, so",
+      "startFrame": 337,
+      "endFrame": 349,
+      "highlight": false
+    },
+    {
+      "text": "I just",
+      "startFrame": 349,
+      "endFrame": 356,
+      "highlight": false
+    },
+    {
+      "text": "smiled calmly.",
+      "startFrame": 356,
+      "endFrame": 376,
+      "highlight": false
+    },
+    {
+      "text": "Zack! Hand",
+      "startFrame": 378,
+      "endFrame": 390,
+      "highlight": false
+    },
+    {
+      "text": "over your",
+      "startFrame": 390,
+      "endFrame": 401,
+      "highlight": false
+    },
+    {
+      "text": "smartphone",
+      "startFrame": 401,
+      "endFrame": 415,
+      "highlight": false
+    },
+    {
+      "text": "right now",
+      "startFrame": 415,
+      "endFrame": 426,
+      "highlight": false
+    },
+    {
+      "text": "and report",
+      "startFrame": 426,
+      "endFrame": 439,
+      "highlight": false
+    },
+    {
+      "text": "straight to",
+      "startFrame": 439,
+      "endFrame": 452,
+      "highlight": false
+    },
+    {
+      "text": "the detention",
+      "startFrame": 452,
+      "endFrame": 469,
+      "highlight": false
+    },
+    {
+      "text": "room!",
+      "startFrame": 469,
+      "endFrame": 476,
+      "highlight": false
+    },
+    {
+      "text": "Relax, Ms.",
+      "startFrame": 478,
+      "endFrame": 490,
+      "highlight": false
+    },
+    {
+      "text": "Vance. Before",
+      "startFrame": 490,
+      "endFrame": 507,
+      "highlight": false
+    },
+    {
+      "text": "you suspend",
+      "startFrame": 507,
+      "endFrame": 521,
+      "highlight": false
+    },
+    {
+      "text": "me, check",
+      "startFrame": 521,
+      "endFrame": 532,
+      "highlight": false
+    },
+    {
+      "text": "whose phone",
+      "startFrame": 532,
+      "endFrame": 546,
+      "highlight": false
+    },
+    {
+      "text": "paired to",
+      "startFrame": 546,
+      "endFrame": 557,
+      "highlight": false
+    },
+    {
+      "text": "that",
+      "startFrame": 557,
+      "endFrame": 563,
+      "highlight": false
+    },
+    {
+      "text": "smartboard.",
+      "startFrame": 563,
+      "endFrame": 578,
+      "highlight": false
+    },
+    {
+      "text": "Ten minutes",
+      "startFrame": 580,
+      "endFrame": 594,
+      "highlight": false
+    },
+    {
+      "text": "earlier by",
+      "startFrame": 594,
+      "endFrame": 607,
+      "highlight": false
+    },
+    {
+      "text": "the lockers,",
+      "startFrame": 607,
+      "endFrame": 622,
+      "highlight": false
+    },
+    {
+      "text": "Bryce bragged",
+      "startFrame": 622,
+      "endFrame": 639,
+      "highlight": false
+    },
+    {
+      "text": "while editing",
+      "startFrame": 639,
+      "endFrame": 655,
+      "highlight": false
+    },
+    {
+      "text": "fake chat",
+      "startFrame": 655,
+      "endFrame": 666,
+      "highlight": false
+    },
+    {
+      "text": "screenshots.",
+      "startFrame": 666,
+      "endFrame": 683,
+      "highlight": false
+    },
+    {
+      "text": "He never",
+      "startFrame": 685,
+      "endFrame": 695,
+      "highlight": false
+    },
+    {
+      "text": "noticed my",
+      "startFrame": 695,
+      "endFrame": 707,
+      "highlight": false
+    },
+    {
+      "text": "gaming tablet",
+      "startFrame": 707,
+      "endFrame": 723,
+      "highlight": false
+    },
+    {
+      "text": "silently",
+      "startFrame": 723,
+      "endFrame": 734,
+      "highlight": false
+    },
+    {
+      "text": "recording his",
+      "startFrame": 734,
+      "endFrame": 750,
+      "highlight": false
+    },
+    {
+      "text": "unlocked",
+      "startFrame": 750,
+      "endFrame": 760,
+      "highlight": false
+    },
+    {
+      "text": "Bluetooth",
+      "startFrame": 760,
+      "endFrame": 773,
+      "highlight": false
+    },
+    {
+      "text": "screen from",
+      "startFrame": 773,
+      "endFrame": 786,
+      "highlight": false
+    },
+    {
+      "text": "across the",
+      "startFrame": 786,
+      "endFrame": 798,
+      "highlight": false
+    },
+    {
+      "text": "hall.",
+      "startFrame": 798,
+      "endFrame": 805,
+      "highlight": false
+    },
+    {
+      "text": "Go ahead",
+      "startFrame": 807,
+      "endFrame": 817,
+      "highlight": false
+    },
+    {
+      "text": "and hit next",
+      "startFrame": 817,
+      "endFrame": 831,
+      "highlight": false
+    },
+    {
+      "text": "slide, Bryce.",
+      "startFrame": 831,
+      "endFrame": 848,
+      "highlight": false
+    },
+    {
+      "text": "Show everyone",
+      "startFrame": 848,
+      "endFrame": 864,
+      "highlight": false
+    },
+    {
+      "text": "the",
+      "startFrame": 864,
+      "endFrame": 869,
+      "highlight": false
+    },
+    {
+      "text": "REAL",
+      "startFrame": 869,
+      "endFrame": 874,
+      "highlight": true
+    },
+    {
+      "text": "uncropped live",
+      "startFrame": 874,
+      "endFrame": 892,
+      "highlight": false
+    },
+    {
+      "text": "screen!",
+      "startFrame": 892,
+      "endFrame": 902,
+      "highlight": false
+    },
+    {
+      "text": "With one",
+      "startFrame": 904,
+      "endFrame": 914,
+      "highlight": false
+    },
+    {
+      "text": "tap from",
+      "startFrame": 914,
+      "endFrame": 923,
+      "highlight": false
+    },
+    {
+      "text": "my pocket, the",
+      "startFrame": 923,
+      "endFrame": 940,
+      "highlight": false
+    },
+    {
+      "text": "smartboard",
+      "startFrame": 940,
+      "endFrame": 953,
+      "highlight": false
+    },
+    {
+      "text": "switched",
+      "startFrame": 953,
+      "endFrame": 964,
+      "highlight": false
+    },
+    {
+      "text": "straight to",
+      "startFrame": 964,
+      "endFrame": 978,
+      "highlight": false
+    },
+    {
+      "text": "Bryce's live",
+      "startFrame": 978,
+      "endFrame": 993,
+      "highlight": false
+    },
+    {
+      "text": "camera roll!",
+      "startFrame": 993,
+      "endFrame": 1008,
+      "highlight": false
+    },
+    {
+      "text": "WAIT",
+      "startFrame": 1010,
+      "endFrame": 1016,
+      "highlight": true
+    },
+    {
+      "text": "NO,",
+      "startFrame": 1016,
+      "endFrame": 1021,
+      "highlight": true
+    },
+    {
+      "text": "TURN",
+      "startFrame": 1021,
+      "endFrame": 1027,
+      "highlight": true
+    },
+    {
+      "text": "THAT",
+      "startFrame": 1027,
+      "endFrame": 1033,
+      "highlight": true
+    },
+    {
+      "text": "OFF!",
+      "startFrame": 1033,
+      "endFrame": 1040,
+      "highlight": true
+    },
+    {
+      "text": "HOW",
+      "startFrame": 1040,
+      "endFrame": 1044,
+      "highlight": true
+    },
+    {
+      "text": "DID",
+      "startFrame": 1044,
+      "endFrame": 1049,
+      "highlight": true
+    },
+    {
+      "text": "YOU",
+      "startFrame": 1049,
+      "endFrame": 1053,
+      "highlight": true
+    },
+    {
+      "text": "MIRROR",
+      "startFrame": 1053,
+      "endFrame": 1063,
+      "highlight": true
+    },
+    {
+      "text": "MY",
+      "startFrame": 1063,
+      "endFrame": 1066,
+      "highlight": true
+    },
+    {
+      "text": "PRIVATE",
+      "startFrame": 1066,
+      "endFrame": 1077,
+      "highlight": true
+    },
+    {
+      "text": "PHONE",
+      "startFrame": 1077,
+      "endFrame": 1084,
+      "highlight": true
+    },
+    {
+      "text": "IN",
+      "startFrame": 1084,
+      "endFrame": 1087,
+      "highlight": true
+    },
+    {
+      "text": "CLASS?!",
+      "startFrame": 1087,
+      "endFrame": 1098,
+      "highlight": true
+    },
+    {
+      "text": "Fake",
+      "startFrame": 1100,
+      "endFrame": 1107,
+      "highlight": false
+    },
+    {
+      "text": "screenshots,",
+      "startFrame": 1107,
+      "endFrame": 1127,
+      "highlight": false
+    },
+    {
+      "text": "buying ranked",
+      "startFrame": 1127,
+      "endFrame": 1147,
+      "highlight": false
+    },
+    {
+      "text": "wins,",
+      "startFrame": 1147,
+      "endFrame": 1155,
+      "highlight": false
+    },
+    {
+      "text": "AND",
+      "startFrame": 1155,
+      "endFrame": 1160,
+      "highlight": true
+    },
+    {
+      "text": "calling",
+      "startFrame": 1160,
+      "endFrame": 1172,
+      "highlight": false
+    },
+    {
+      "text": "ME",
+      "startFrame": 1172,
+      "endFrame": 1175,
+      "highlight": true
+    },
+    {
+      "text": "a clueless",
+      "startFrame": 1175,
+      "endFrame": 1190,
+      "highlight": false
+    },
+    {
+      "text": "NPC?!",
+      "startFrame": 1190,
+      "endFrame": 1198,
+      "highlight": true
+    },
+    {
+      "text": "BRYCE,",
+      "startFrame": 1198,
+      "endFrame": 1208,
+      "highlight": true
+    },
+    {
+      "text": "MY",
+      "startFrame": 1208,
+      "endFrame": 1212,
+      "highlight": true
+    },
+    {
+      "text": "OFFICE!",
+      "startFrame": 1212,
+      "endFrame": 1223,
+      "highlight": true
+    },
+    {
+      "text": "Bryce lost",
+      "startFrame": 1226,
+      "endFrame": 1238,
+      "highlight": false
+    },
+    {
+      "text": "his esports spot",
+      "startFrame": 1238,
+      "endFrame": 1258,
+      "highlight": false
+    },
+    {
+      "text": "on the spot,",
+      "startFrame": 1258,
+      "endFrame": 1272,
+      "highlight": false
+    },
+    {
+      "text": "while the",
+      "startFrame": 1272,
+      "endFrame": 1283,
+      "highlight": false
+    },
+    {
+      "text": "whole squad",
+      "startFrame": 1283,
+      "endFrame": 1297,
+      "highlight": false
+    },
+    {
+      "text": "cheered for",
+      "startFrame": 1297,
+      "endFrame": 1311,
+      "highlight": false
+    },
+    {
+      "text": "me.",
+      "startFrame": 1311,
+      "endFrame": 1315,
+      "highlight": false
+    },
+    {
+      "text": "Moral of",
+      "startFrame": 1317,
+      "endFrame": 1327,
+      "highlight": false
+    },
+    {
+      "text": "the story: never",
+      "startFrame": 1327,
+      "endFrame": 1347,
+      "highlight": false
+    },
+    {
+      "text": "fake receipts",
+      "startFrame": 1347,
+      "endFrame": 1364,
+      "highlight": false
+    },
+    {
+      "text": "on the kid",
+      "startFrame": 1364,
+      "endFrame": 1376,
+      "highlight": false
+    },
+    {
+      "text": "who built",
+      "startFrame": 1376,
+      "endFrame": 1387,
+      "highlight": false
+    },
+    {
+      "text": "the smartboard",
+      "startFrame": 1387,
+      "endFrame": 1406,
+      "highlight": false
+    },
+    {
+      "text": "app.",
+      "startFrame": 1406,
+      "endFrame": 1411,
+      "highlight": false
+    }
+  ]
+}

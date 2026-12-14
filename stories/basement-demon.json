@@ -1,0 +1,113 @@
+{
+  "title": "She Locked Me In The School Basement With A Demon... Until I Flipped The Breaker",
+  "beats": [
+    {
+      "id": "hook_1",
+      "scene": "hook",
+      "speaker": "narrator",
+      "text": "She texted 'sneak downstairs alone'... then locked me with a demon.",
+      "sfx": "boom"
+    },
+    {
+      "id": "hook_2",
+      "scene": "hook",
+      "speaker": "tessa",
+      "text": "Enjoy your midnight date, Kai! Let's see how tough you look on livestream!",
+      "sfx": "pop",
+      "pitchBoost": 1.07
+    },
+    {
+      "id": "demon_1",
+      "scene": "stakes",
+      "speaker": "malakor",
+      "text": "I AM MALAKOR! PREPARE TO SCREAM—WAIT, WHY AREN'T YOU RUNNING?!",
+      "sfx": "boom",
+      "pitchBoost": 0.9
+    },
+    {
+      "id": "kai_1",
+      "scene": "stakes",
+      "speaker": "kai",
+      "text": "Seven feet tall, glowing horns... and you're stuck inside a chalk circle?",
+      "sfx": "tick",
+      "pitchBoost": 1.04
+    },
+    {
+      "id": "rex_1",
+      "scene": "stakes",
+      "speaker": "rex",
+      "text": "Yo Tessa, this dude isn't even flinching! Should we unlock the door?!",
+      "sfx": "warn_beep",
+      "pitchBoost": 1.0
+    },
+    {
+      "id": "demon_2",
+      "scene": "confront",
+      "speaker": "malakor",
+      "text": "SILENCE, TINY HUMAN! ONE STEP CLOSER AND I CURSE YOUR ENTIRE GRADE!",
+      "sfx": "alarm",
+      "pitchBoost": 0.9
+    },
+    {
+      "id": "kai_2",
+      "scene": "confront",
+      "speaker": "narrator",
+      "text": "Everyone braced for disaster, until I checked the cheap spellbook Tessa dropped.",
+      "sfx": "soft_drop"
+    },
+    {
+      "id": "kai_3",
+      "scene": "turn",
+      "speaker": "kai",
+      "text": "Rule three: shadow demons lose ninety percent power under direct UV light.",
+      "sfx": "chime",
+      "pitchBoost": 1.04
+    },
+    {
+      "id": "climax_1",
+      "scene": "climax",
+      "speaker": "narrator",
+      "text": "I flipped the main breaker switch and blasted him with stadium floodlights!",
+      "sfx": "siren_short"
+    },
+    {
+      "id": "climax_2",
+      "scene": "climax",
+      "speaker": "malakor",
+      "text": "WAIT NO, IT BURNS! MY HORNS! MY SHADOW AURA IS SHRINKING!",
+      "sfx": "alarm_mayor",
+      "pitchBoost": 0.95
+    },
+    {
+      "id": "climax_3",
+      "scene": "climax",
+      "speaker": "kai",
+      "text": "Pocket-sized demon unlocked. Now tell the livestream who actually summoned you.",
+      "sfx": "pop",
+      "pitchBoost": 1.05
+    },
+    {
+      "id": "twist_1",
+      "scene": "twist",
+      "speaker": "malakor",
+      "text": "IT WAS TESSA! SHE EVEN USED A SCHOOL CREDIT CARD FOR THE CANDLES!",
+      "sfx": "boom",
+      "pitchBoost": 1.02
+    },
+    {
+      "id": "finale_1",
+      "scene": "finale",
+      "speaker": "narrator",
+      "text": "Tessa and Rex bolted out screaming while the whole class cheered me on.",
+      "sfx": "finale_swell"
+    },
+    {
+      "id": "finale_2",
+      "scene": "finale",
+      "speaker": "kai",
+      "text": "Next time you summon a monster, maybe read the warning label first.",
+      "sfx": "chime",
+      "pitchBoost": 1.04
+    }
+  ]
+}

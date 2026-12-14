@@ -1,0 +1,825 @@
+{
+  "fps": 30,
+  "sampleRate": 24000,
+  "durationInSeconds": 41.721,
+  "durationInFrames": 1252,
+  "voice": "am_adam",
+  "baseSpeed": 1.02,
+  "pitchSpeedFactor": 1.35,
+  "beatTimings": [
+    {
+      "id": "hook_1",
+      "scene": "hook",
+      "speaker": "narrator",
+      "text": "She texted 'sneak downstairs alone'... then locked me with a demon.",
+      "startFrame": 5,
+      "endFrame": 88,
+      "startSec": 0.16,
+      "endSec": 2.949
+    },
+    {
+      "id": "hook_2",
+      "scene": "hook",
+      "speaker": "tessa",
+      "text": "Enjoy your midnight date, Kai! Let's see how tough you look on livestream!",
+      "startFrame": 91,
+      "endFrame": 169,
+      "startSec": 3.024,
+      "endSec": 5.628
+    },
+    {
+      "id": "demon_1",
+      "scene": "stakes",
+      "speaker": "malakor",
+      "text": "I AM MALAKOR! PREPARE TO SCREAM\u2014WAIT, WHY AREN'T YOU RUNNING?!",
+      "startFrame": 171,
+      "endFrame": 258,
+      "startSec": 5.703,
+      "endSec": 8.604
+    },
+    {
+      "id": "kai_1",
+      "scene": "stakes",
+      "speaker": "kai",
+      "text": "Seven feet tall, glowing horns... and you're stuck inside a chalk circle?",
+      "startFrame": 260,
+      "endFrame": 343,
+      "startSec": 8.679,
+      "endSec": 11.447
+    },
+    {
+      "id": "rex_1",
+      "scene": "stakes",
+      "speaker": "rex",
+      "text": "Yo Tessa, this dude isn't even flinching! Should we unlock the door?!",
+      "startFrame": 346,
+      "endFrame": 427,
+      "startSec": 11.522,
+      "endSec": 14.241
+    },
+    {
+      "id": "demon_2",
+      "scene": "confront",
+      "speaker": "malakor",
+      "text": "SILENCE, TINY HUMAN! ONE STEP CLOSER AND I CURSE YOUR ENTIRE GRADE!",
+      "startFrame": 429,
+      "endFrame": 541,
+      "startSec": 14.316,
+      "endSec": 18.026
+    },
+    {
+      "id": "kai_2",
+      "scene": "confront",
+      "speaker": "narrator",
+      "text": "Everyone braced for disaster, until I checked the cheap spellbook Tessa dropped.",
+      "startFrame": 543,
+      "endFrame": 636,
+      "startSec": 18.101,
+      "endSec": 21.204
+    },
+    {
+      "id": "kai_3",
+      "scene": "turn",
+      "speaker": "kai",
+      "text": "Rule three: shadow demons lose ninety percent power under direct UV light.",
+      "startFrame": 638,
+      "endFrame": 730,
+      "startSec": 21.279,
+      "endSec": 24.322
+    },
+    {
+      "id": "climax_1",
+      "scene": "climax",
+      "speaker": "narrator",
+      "text": "I flipped the main breaker switch and blasted him with stadium floodlights!",
+      "startFrame": 732,
+      "endFrame": 815,
+      "startSec": 24.397,
+      "endSec": 27.166
+    },
+    {
+      "id": "climax_2",
+      "scene": "climax",
+      "speaker": "malakor",
+      "text": "WAIT NO, IT BURNS! MY HORNS! MY SHADOW AURA IS SHRINKING!",
+      "startFrame": 817,
+      "endFrame": 892,
+      "startSec": 27.241,
+      "endSec": 29.735
+    },
+    {
+      "id": "climax_3",
+      "scene": "climax",
+      "speaker": "kai",
+      "text": "Pocket-sized demon unlocked. Now tell the livestream who actually summoned you.",
+      "startFrame": 894,
+      "endFrame": 991,
+      "startSec": 29.81,
+      "endSec": 33.021
+    },
+    {
+      "id": "twist_1",
+      "scene": "twist",
+      "speaker": "malakor",
+      "text": "IT WAS TESSA! SHE EVEN USED A SCHOOL CREDIT CARD FOR THE CANDLES!",
+      "startFrame": 993,
+      "endFrame": 1069,
+      "startSec": 33.096,
+      "endSec": 35.633
+    },
+    {
+      "id": "finale_1",
+      "scene": "finale",
+      "speaker": "narrator",
+      "text": "Tessa and Rex bolted out screaming while the whole class cheered me on.",
+      "startFrame": 1071,
+      "endFrame": 1148,
+      "startSec": 35.708,
+      "endSec": 38.272
+    },
+    {
+      "id": "finale_2",
+      "scene": "finale",
+      "speaker": "kai",
+      "text": "Next time you summon a monster, maybe read the warning label first.",
+      "startFrame": 1150,
+      "endFrame": 1225,
+      "startSec": 38.347,
+      "endSec": 40.846
+    }
+  ],
+  "captions": [
+    {
+      "text": "She texted",
+      "startFrame": 5,
+      "endFrame": 18,
+      "highlight": false
+    },
+    {
+      "text": "'sneak",
+      "startFrame": 18,
+      "endFrame": 27,
+      "highlight": false
+    },
+    {
+      "text": "downstairs",
+      "startFrame": 27,
+      "endFrame": 41,
+      "highlight": false
+    },
+    {
+      "text": "alone'... then",
+      "startFrame": 41,
+      "endFrame": 61,
+      "highlight": false
+    },
+    {
+      "text": "locked me",
+      "startFrame": 61,
+      "endFrame": 72,
+      "highlight": false
+    },
+    {
+      "text": "with a",
+      "startFrame": 72,
+      "endFrame": 80,
+      "highlight": false
+    },
+    {
+      "text": "demon.",
+      "startFrame": 80,
+      "endFrame": 88,
+      "highlight": false
+    },
+    {
+      "text": "Enjoy your",
+      "startFrame": 91,
+      "endFrame": 102,
+      "highlight": false
+    },
+    {
+      "text": "midnight date,",
+      "startFrame": 102,
+      "endFrame": 118,
+      "highlight": false
+    },
+    {
+      "text": "Kai! Let's",
+      "startFrame": 118,
+      "endFrame": 130,
+      "highlight": false
+    },
+    {
+      "text": "see how",
+      "startFrame": 130,
+      "endFrame": 137,
+      "highlight": false
+    },
+    {
+      "text": "tough you",
+      "startFrame": 137,
+      "endFrame": 147,
+      "highlight": false
+    },
+    {
+      "text": "look on",
+      "startFrame": 147,
+      "endFrame": 155,
+      "highlight": false
+    },
+    {
+      "text": "livestream!",
+      "startFrame": 155,
+      "endFrame": 169,
+      "highlight": false
+    },
+    {
+      "text": "I",
+      "startFrame": 171,
+      "endFrame": 174,
+      "highlight": false
+    },
+    {
+      "text": "AM",
+      "startFrame": 174,
+      "endFrame": 178,
+      "highlight": true
+    },
+    {
+      "text": "MALAKOR!",
+      "startFrame": 178,
+      "endFrame": 191,
+      "highlight": true
+    },
+    {
+      "text": "PREPARE",
+      "startFrame": 191,
+      "endFrame": 202,
+      "highlight": true
+    },
+    {
+      "text": "TO",
+      "startFrame": 202,
+      "endFrame": 206,
+      "highlight": true
+    },
+    {
+      "text": "SCREAM",
+      "startFrame": 206,
+      "endFrame": 215,
+      "highlight": true
+    },
+    {
+      "text": "WAIT,",
+      "startFrame": 215,
+      "endFrame": 224,
+      "highlight": true
+    },
+    {
+      "text": "WHY",
+      "startFrame": 224,
+      "endFrame": 229,
+      "highlight": true
+    },
+    {
+      "text": "AREN'T",
+      "startFrame": 229,
+      "endFrame": 238,
+      "highlight": true
+    },
+    {
+      "text": "YOU",
+      "startFrame": 238,
+      "endFrame": 243,
+      "highlight": true
+    },
+    {
+      "text": "RUNNING?!",
+      "startFrame": 243,
+      "endFrame": 258,
+      "highlight": true
+    },
+    {
+      "text": "Seven feet",
+      "startFrame": 260,
+      "endFrame": 272,
+      "highlight": false
+    },
+    {
+      "text": "tall, glowing",
+      "startFrame": 272,
+      "endFrame": 288,
+      "highlight": false
+    },
+    {
+      "text": "horns... and",
+      "startFrame": 288,
+      "endFrame": 303,
+      "highlight": false
+    },
+    {
+      "text": "you're stuck",
+      "startFrame": 303,
+      "endFrame": 318,
+      "highlight": false
+    },
+    {
+      "text": "inside a",
+      "startFrame": 318,
+      "endFrame": 327,
+      "highlight": false
+    },
+    {
+      "text": "chalk circle?",
+      "startFrame": 327,
+      "endFrame": 343,
+      "highlight": false
+    },
+    {
+      "text": "Yo Tessa,",
+      "startFrame": 346,
+      "endFrame": 357,
+      "highlight": false
+    },
+    {
+      "text": "this dude",
+      "startFrame": 357,
+      "endFrame": 368,
+      "highlight": false
+    },
+    {
+      "text": "isn't even",
+      "startFrame": 368,
+      "endFrame": 381,
+      "highlight": false
+    },
+    {
+      "text": "flinching!",
+      "startFrame": 381,
+      "endFrame": 395,
+      "highlight": false
+    },
+    {
+      "text": "Should we",
+      "startFrame": 395,
+      "endFrame": 406,
+      "highlight": false
+    },
+    {
+      "text": "unlock the",
+      "startFrame": 406,
+      "endFrame": 419,
+      "highlight": false
+    },
+    {
+      "text": "door?!",
+      "startFrame": 419,
+      "endFrame": 427,
+      "highlight": false
+    },
+    {
+      "text": "SILENCE,",
+      "startFrame": 429,
+      "endFrame": 445,
+      "highlight": true
+    },
+    {
+      "text": "TINY",
+      "startFrame": 445,
+      "endFrame": 453,
+      "highlight": true
+    },
+    {
+      "text": "HUMAN!",
+      "startFrame": 453,
+      "endFrame": 465,
+      "highlight": true
+    },
+    {
+      "text": "ONE",
+      "startFrame": 465,
+      "endFrame": 470,
+      "highlight": true
+    },
+    {
+      "text": "STEP",
+      "startFrame": 470,
+      "endFrame": 478,
+      "highlight": true
+    },
+    {
+      "text": "CLOSER",
+      "startFrame": 478,
+      "endFrame": 490,
+      "highlight": true
+    },
+    {
+      "text": "AND",
+      "startFrame": 490,
+      "endFrame": 496,
+      "highlight": true
+    },
+    {
+      "text": "I",
+      "startFrame": 496,
+      "endFrame": 500,
+      "highlight": false
+    },
+    {
+      "text": "CURSE",
+      "startFrame": 500,
+      "endFrame": 510,
+      "highlight": true
+    },
+    {
+      "text": "YOUR",
+      "startFrame": 510,
+      "endFrame": 517,
+      "highlight": true
+    },
+    {
+      "text": "ENTIRE",
+      "startFrame": 517,
+      "endFrame": 529,
+      "highlight": true
+    },
+    {
+      "text": "GRADE!",
+      "startFrame": 529,
+      "endFrame": 541,
+      "highlight": true
+    },
+    {
+      "text": "Everyone braced",
+      "startFrame": 543,
+      "endFrame": 562,
+      "highlight": false
+    },
+    {
+      "text": "for disaster,",
+      "startFrame": 562,
+      "endFrame": 578,
+      "highlight": false
+    },
+    {
+      "text": "until I",
+      "startFrame": 578,
+      "endFrame": 586,
+      "highlight": false
+    },
+    {
+      "text": "checked the",
+      "startFrame": 586,
+      "endFrame": 600,
+      "highlight": false
+    },
+    {
+      "text": "cheap spellbook",
+      "startFrame": 600,
+      "endFrame": 619,
+      "highlight": false
+    },
+    {
+      "text": "Tessa dropped.",
+      "startFrame": 619,
+      "endFrame": 636,
+      "highlight": false
+    },
+    {
+      "text": "Rule three:",
+      "startFrame": 638,
+      "endFrame": 653,
+      "highlight": false
+    },
+    {
+      "text": "shadow demons",
+      "startFrame": 653,
+      "endFrame": 670,
+      "highlight": false
+    },
+    {
+      "text": "lose ninety",
+      "startFrame": 670,
+      "endFrame": 685,
+      "highlight": false
+    },
+    {
+      "text": "percent power",
+      "startFrame": 685,
+      "endFrame": 702,
+      "highlight": false
+    },
+    {
+      "text": "under direct",
+      "startFrame": 702,
+      "endFrame": 718,
+      "highlight": false
+    },
+    {
+      "text": "UV",
+      "startFrame": 718,
+      "endFrame": 721,
+      "highlight": true
+    },
+    {
+      "text": "light.",
+      "startFrame": 721,
+      "endFrame": 730,
+      "highlight": false
+    },
+    {
+      "text": "I flipped",
+      "startFrame": 732,
+      "endFrame": 742,
+      "highlight": false
+    },
+    {
+      "text": "the main breaker",
+      "startFrame": 742,
+      "endFrame": 760,
+      "highlight": false
+    },
+    {
+      "text": "switch and",
+      "startFrame": 760,
+      "endFrame": 772,
+      "highlight": false
+    },
+    {
+      "text": "blasted him",
+      "startFrame": 772,
+      "endFrame": 785,
+      "highlight": false
+    },
+    {
+      "text": "with stadium",
+      "startFrame": 785,
+      "endFrame": 799,
+      "highlight": false
+    },
+    {
+      "text": "floodlights!",
+      "startFrame": 799,
+      "endFrame": 815,
+      "highlight": false
+    },
+    {
+      "text": "WAIT",
+      "startFrame": 817,
+      "endFrame": 824,
+      "highlight": true
+    },
+    {
+      "text": "NO,",
+      "startFrame": 824,
+      "endFrame": 828,
+      "highlight": true
+    },
+    {
+      "text": "IT",
+      "startFrame": 828,
+      "endFrame": 832,
+      "highlight": true
+    },
+    {
+      "text": "BURNS!",
+      "startFrame": 832,
+      "endFrame": 841,
+      "highlight": true
+    },
+    {
+      "text": "MY",
+      "startFrame": 841,
+      "endFrame": 844,
+      "highlight": true
+    },
+    {
+      "text": "HORNS!",
+      "startFrame": 844,
+      "endFrame": 854,
+      "highlight": true
+    },
+    {
+      "text": "MY",
+      "startFrame": 854,
+      "endFrame": 857,
+      "highlight": true
+    },
+    {
+      "text": "SHADOW",
+      "startFrame": 857,
+      "endFrame": 867,
+      "highlight": true
+    },
+    {
+      "text": "AURA",
+      "startFrame": 867,
+      "endFrame": 873,
+      "highlight": true
+    },
+    {
+      "text": "IS",
+      "startFrame": 873,
+      "endFrame": 876,
+      "highlight": true
+    },
+    {
+      "text": "SHRINKING!",
+      "startFrame": 876,
+      "endFrame": 892,
+      "highlight": true
+    },
+    {
+      "text": "Pocket-sized",
+      "startFrame": 894,
+      "endFrame": 911,
+      "highlight": false
+    },
+    {
+      "text": "demon unlocked.",
+      "startFrame": 911,
+      "endFrame": 931,
+      "highlight": false
+    },
+    {
+      "text": "Now tell",
+      "startFrame": 931,
+      "endFrame": 940,
+      "highlight": false
+    },
+    {
+      "text": "the livestream",
+      "startFrame": 940,
+      "endFrame": 959,
+      "highlight": false
+    },
+    {
+      "text": "who actually",
+      "startFrame": 959,
+      "endFrame": 974,
+      "highlight": false
+    },
+    {
+      "text": "summoned you.",
+      "startFrame": 974,
+      "endFrame": 991,
+      "highlight": false
+    },
+    {
+      "text": "IT",
+      "startFrame": 993,
+      "endFrame": 996,
+      "highlight": true
+    },
+    {
+      "text": "WAS",
+      "startFrame": 996,
+      "endFrame": 1000,
+      "highlight": true
+    },
+    {
+      "text": "TESSA!",
+      "startFrame": 1000,
+      "endFrame": 1008,
+      "highlight": true
+    },
+    {
+      "text": "SHE",
+      "startFrame": 1008,
+      "endFrame": 1013,
+      "highlight": true
+    },
+    {
+      "text": "EVEN",
+      "startFrame": 1013,
+      "endFrame": 1018,
+      "highlight": true
+    },
+    {
+      "text": "USED",
+      "startFrame": 1018,
+      "endFrame": 1024,
+      "highlight": true
+    },
+    {
+      "text": "A",
+      "startFrame": 1024,
+      "endFrame": 1027,
+      "highlight": false
+    },
+    {
+      "text": "SCHOOL",
+      "startFrame": 1027,
+      "endFrame": 1035,
+      "highlight": true
+    },
+    {
+      "text": "CREDIT",
+      "startFrame": 1035,
+      "endFrame": 1044,
+      "highlight": true
+    },
+    {
+      "text": "CARD",
+      "startFrame": 1044,
+      "endFrame": 1049,
+      "highlight": true
+    },
+    {
+      "text": "FOR",
+      "startFrame": 1049,
+      "endFrame": 1053,
+      "highlight": true
+    },
+    {
+      "text": "THE",
+      "startFrame": 1053,
+      "endFrame": 1058,
+      "highlight": true
+    },
+    {
+      "text": "CANDLES!",
+      "startFrame": 1058,
+      "endFrame": 1069,
+      "highlight": true
+    },
+    {
+      "text": "Tessa and",
+      "startFrame": 1071,
+      "endFrame": 1082,
+      "highlight": false
+    },
+    {
+      "text": "Rex bolted",
+      "startFrame": 1082,
+      "endFrame": 1093,
+      "highlight": false
+    },
+    {
+      "text": "out screaming",
+      "startFrame": 1093,
+      "endFrame": 1109,
+      "highlight": false
+    },
+    {
+      "text": "while the",
+      "startFrame": 1109,
+      "endFrame": 1119,
+      "highlight": false
+    },
+    {
+      "text": "whole class",
+      "startFrame": 1119,
+      "endFrame": 1133,
+      "highlight": false
+    },
+    {
+      "text": "cheered me",
+      "startFrame": 1133,
+      "endFrame": 1144,
+      "highlight": false
+    },
+    {
+      "text": "on.",
+      "startFrame": 1144,
+      "endFrame": 1148,
+      "highlight": false
+    },
+    {
+      "text": "Next time",
+      "startFrame": 1150,
+      "endFrame": 1161,
+      "highlight": false
+    },
+    {
+      "text": "you summon",
+      "startFrame": 1161,
+      "endFrame": 1173,
+      "highlight": false
+    },
+    {
+      "text": "a monster, maybe",
+      "startFrame": 1173,
+      "endFrame": 1192,
+      "highlight": false
+    },
+    {
+      "text": "read the",
+      "startFrame": 1192,
+      "endFrame": 1201,
+      "highlight": false
+    },
+    {
+      "text": "warning label",
+      "startFrame": 1201,
+      "endFrame": 1217,
+      "highlight": false
+    },
+    {
+      "text": "first.",
+      "startFrame": 1217,
+      "endFrame": 1225,
+      "highlight": false
+    }
+  ]
+}

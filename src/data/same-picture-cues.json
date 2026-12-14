@@ -1,0 +1,1049 @@
+{
+  "fps": 30,
+  "sampleRate": 24000,
+  "durationInSeconds": 55.536,
+  "durationInFrames": 1667,
+  "voice": "am_adam",
+  "baseSpeed": 1.02,
+  "pitchSpeedFactor": 1.35,
+  "beatTimings": [
+    {
+      "id": "hook_0",
+      "scene": "hook",
+      "speaker": "narrator",
+      "text": "It started like a completely normal Monday morning outside Oakwood High School.",
+      "startFrame": 5,
+      "endFrame": 95,
+      "startSec": 0.16,
+      "endSec": 3.16
+    },
+    {
+      "id": "hook_1",
+      "scene": "hook",
+      "speaker": "narrator",
+      "text": "I walked into the main hallway and suddenly, everyone stopped talking and stared straight at me.",
+      "startFrame": 97,
+      "endFrame": 206,
+      "startSec": 3.235,
+      "endSec": 6.877
+    },
+    {
+      "id": "hook_2",
+      "scene": "hook",
+      "speaker": "narrator",
+      "text": "Then I looked closer and saw what every student was holding.",
+      "startFrame": 209,
+      "endFrame": 274,
+      "startSec": 6.952,
+      "endSec": 9.144
+    },
+    {
+      "id": "photo_1",
+      "scene": "photo",
+      "speaker": "narrator",
+      "text": "Every single student was staring at the exact same photo of me standing outside school.",
+      "startFrame": 277,
+      "endFrame": 379,
+      "startSec": 9.219,
+      "endSec": 12.618
+    },
+    {
+      "id": "photo_2",
+      "scene": "photo",
+      "speaker": "ethan",
+      "text": "Why does everyone have a picture of me?",
+      "startFrame": 381,
+      "endFrame": 421,
+      "startSec": 12.693,
+      "endSec": 14.048
+    },
+    {
+      "id": "photo_3",
+      "scene": "photo",
+      "speaker": "student",
+      "text": "Wait... you don't know?",
+      "startFrame": 424,
+      "endFrame": 447,
+      "startSec": 14.123,
+      "endSec": 14.903
+    },
+    {
+      "id": "photo_4",
+      "scene": "photo",
+      "speaker": "narrator",
+      "text": "Nobody would explain it. They just backed away down the hall.",
+      "startFrame": 449,
+      "endFrame": 515,
+      "startSec": 14.978,
+      "endSec": 17.183
+    },
+    {
+      "id": "ryan_1",
+      "scene": "ryan",
+      "speaker": "narrator",
+      "text": "I spotted my best friend Ryan standing near the lockers.",
+      "startFrame": 518,
+      "endFrame": 583,
+      "startSec": 17.258,
+      "endSec": 19.432
+    },
+    {
+      "id": "ryan_2",
+      "scene": "ryan",
+      "speaker": "ethan",
+      "text": "Did you send everyone that picture?",
+      "startFrame": 585,
+      "endFrame": 623,
+      "startSec": 19.507,
+      "endSec": 20.782
+    },
+    {
+      "id": "ryan_3",
+      "scene": "ryan",
+      "speaker": "ryan",
+      "text": "Dude, you sent it to the entire school last night.",
+      "startFrame": 626,
+      "endFrame": 683,
+      "startSec": 20.857,
+      "endSec": 22.771
+    },
+    {
+      "id": "ryan_4",
+      "scene": "ryan",
+      "speaker": "ethan",
+      "text": "What? I didn't send anything.",
+      "startFrame": 685,
+      "endFrame": 717,
+      "startSec": 22.846,
+      "endSec": 23.887
+    },
+    {
+      "id": "detail_1",
+      "scene": "detail",
+      "speaker": "narrator",
+      "text": "My hands started shaking as I pulled out my own phone.",
+      "startFrame": 719,
+      "endFrame": 783,
+      "startSec": 23.962,
+      "endSec": 26.099
+    },
+    {
+      "id": "detail_2",
+      "scene": "detail",
+      "speaker": "narrator",
+      "text": "At first, the photograph looked completely normal. Just me outside school.",
+      "startFrame": 785,
+      "endFrame": 873,
+      "startSec": 26.174,
+      "endSec": 29.09
+    },
+    {
+      "id": "detail_3",
+      "scene": "detail",
+      "speaker": "narrator",
+      "text": "Then I noticed the date and time stamp at the top.",
+      "startFrame": 875,
+      "endFrame": 933,
+      "startSec": 29.165,
+      "endSec": 31.101
+    },
+    {
+      "id": "detail_4",
+      "scene": "detail",
+      "speaker": "ethan",
+      "text": "Wait... this says TOMORROW.",
+      "startFrame": 935,
+      "endFrame": 966,
+      "startSec": 31.176,
+      "endSec": 32.203
+    },
+    {
+      "id": "class_1",
+      "scene": "classroom",
+      "speaker": "narrator",
+      "text": "I walked into my first classroom, hoping someone could tell me the truth.",
+      "startFrame": 968,
+      "endFrame": 1050,
+      "startSec": 32.278,
+      "endSec": 34.998
+    },
+    {
+      "id": "class_2",
+      "scene": "classroom",
+      "speaker": "teacher",
+      "text": "Ethan. You need to leave.",
+      "startFrame": 1052,
+      "endFrame": 1082,
+      "startSec": 35.073,
+      "endSec": 36.082
+    },
+    {
+      "id": "class_3",
+      "scene": "classroom",
+      "speaker": "ethan",
+      "text": "Why? What's going on?",
+      "startFrame": 1085,
+      "endFrame": 1112,
+      "startSec": 36.157,
+      "endSec": 37.051
+    },
+    {
+      "id": "class_4",
+      "scene": "classroom",
+      "speaker": "narrator",
+      "text": "Nobody answered me. Every single student slowly turned toward me.",
+      "startFrame": 1114,
+      "endFrame": 1197,
+      "startSec": 37.126,
+      "endSec": 39.908
+    },
+    {
+      "id": "figure_1",
+      "scene": "figure",
+      "speaker": "narrator",
+      "text": "I looked closely at the photo again, and my heart froze.",
+      "startFrame": 1199,
+      "endFrame": 1266,
+      "startSec": 39.983,
+      "endSec": 42.192
+    },
+    {
+      "id": "figure_2",
+      "scene": "figure",
+      "speaker": "narrator",
+      "text": "A person in dark clothes was standing right behind me with no clear face.",
+      "startFrame": 1268,
+      "endFrame": 1357,
+      "startSec": 42.267,
+      "endSec": 45.227
+    },
+    {
+      "id": "figure_3",
+      "scene": "figure",
+      "speaker": "narrator",
+      "text": "I slowly looked toward the classroom door... and saw them standing right there.",
+      "startFrame": 1359,
+      "endFrame": 1448,
+      "startSec": 45.302,
+      "endSec": 48.278
+    },
+    {
+      "id": "twist_1",
+      "scene": "twist",
+      "speaker": "narrator",
+      "text": "Then my phone buzzed with a brand new photo of our classroom.",
+      "startFrame": 1451,
+      "endFrame": 1522,
+      "startSec": 48.352,
+      "endSec": 50.742
+    },
+    {
+      "id": "twist_2",
+      "scene": "twist",
+      "speaker": "narrator",
+      "text": "It was taken from high above us, with every student staring directly at me.",
+      "startFrame": 1525,
+      "endFrame": 1613,
+      "startSec": 50.817,
+      "endSec": 53.766
+    },
+    {
+      "id": "twist_3",
+      "scene": "twist",
+      "speaker": "narrator",
+      "text": "WHO TOOK THE PICTURE?",
+      "startFrame": 1615,
+      "endFrame": 1640,
+      "startSec": 53.841,
+      "endSec": 54.661
+    }
+  ],
+  "captions": [
+    {
+      "text": "It started",
+      "startFrame": 5,
+      "endFrame": 17,
+      "highlight": false
+    },
+    {
+      "text": "like a",
+      "startFrame": 17,
+      "endFrame": 23,
+      "highlight": false
+    },
+    {
+      "text": "completely",
+      "startFrame": 23,
+      "endFrame": 37,
+      "highlight": false
+    },
+    {
+      "text": "normal Monday",
+      "startFrame": 37,
+      "endFrame": 52,
+      "highlight": false
+    },
+    {
+      "text": "morning outside",
+      "startFrame": 52,
+      "endFrame": 71,
+      "highlight": false
+    },
+    {
+      "text": "Oakwood High",
+      "startFrame": 71,
+      "endFrame": 86,
+      "highlight": false
+    },
+    {
+      "text": "School.",
+      "startFrame": 86,
+      "endFrame": 95,
+      "highlight": false
+    },
+    {
+      "text": "I walked",
+      "startFrame": 97,
+      "endFrame": 106,
+      "highlight": false
+    },
+    {
+      "text": "into the",
+      "startFrame": 106,
+      "endFrame": 116,
+      "highlight": false
+    },
+    {
+      "text": "main hallway",
+      "startFrame": 116,
+      "endFrame": 131,
+      "highlight": false
+    },
+    {
+      "text": "and suddenly,",
+      "startFrame": 131,
+      "endFrame": 147,
+      "highlight": false
+    },
+    {
+      "text": "everyone",
+      "startFrame": 147,
+      "endFrame": 158,
+      "highlight": false
+    },
+    {
+      "text": "stopped talking",
+      "startFrame": 158,
+      "endFrame": 177,
+      "highlight": false
+    },
+    {
+      "text": "and stared",
+      "startFrame": 177,
+      "endFrame": 189,
+      "highlight": false
+    },
+    {
+      "text": "straight at",
+      "startFrame": 189,
+      "endFrame": 202,
+      "highlight": false
+    },
+    {
+      "text": "me.",
+      "startFrame": 202,
+      "endFrame": 206,
+      "highlight": false
+    },
+    {
+      "text": "Then I",
+      "startFrame": 209,
+      "endFrame": 215,
+      "highlight": false
+    },
+    {
+      "text": "looked closer",
+      "startFrame": 215,
+      "endFrame": 231,
+      "highlight": false
+    },
+    {
+      "text": "and saw what",
+      "startFrame": 231,
+      "endFrame": 244,
+      "highlight": false
+    },
+    {
+      "text": "every student",
+      "startFrame": 244,
+      "endFrame": 260,
+      "highlight": false
+    },
+    {
+      "text": "was holding.",
+      "startFrame": 260,
+      "endFrame": 274,
+      "highlight": false
+    },
+    {
+      "text": "Every single",
+      "startFrame": 277,
+      "endFrame": 292,
+      "highlight": false
+    },
+    {
+      "text": "student was",
+      "startFrame": 292,
+      "endFrame": 306,
+      "highlight": false
+    },
+    {
+      "text": "staring at",
+      "startFrame": 306,
+      "endFrame": 318,
+      "highlight": false
+    },
+    {
+      "text": "the exact same",
+      "startFrame": 318,
+      "endFrame": 335,
+      "highlight": false
+    },
+    {
+      "text": "photo of",
+      "startFrame": 335,
+      "endFrame": 345,
+      "highlight": false
+    },
+    {
+      "text": "me standing",
+      "startFrame": 345,
+      "endFrame": 359,
+      "highlight": false
+    },
+    {
+      "text": "outside school.",
+      "startFrame": 359,
+      "endFrame": 379,
+      "highlight": false
+    },
+    {
+      "text": "Why does",
+      "startFrame": 381,
+      "endFrame": 390,
+      "highlight": false
+    },
+    {
+      "text": "everyone have",
+      "startFrame": 390,
+      "endFrame": 405,
+      "highlight": false
+    },
+    {
+      "text": "a picture of",
+      "startFrame": 405,
+      "endFrame": 418,
+      "highlight": false
+    },
+    {
+      "text": "me?",
+      "startFrame": 418,
+      "endFrame": 421,
+      "highlight": false
+    },
+    {
+      "text": "Wait... you",
+      "startFrame": 424,
+      "endFrame": 435,
+      "highlight": false
+    },
+    {
+      "text": "don't know?",
+      "startFrame": 435,
+      "endFrame": 447,
+      "highlight": false
+    },
+    {
+      "text": "Nobody would",
+      "startFrame": 449,
+      "endFrame": 464,
+      "highlight": false
+    },
+    {
+      "text": "explain it.",
+      "startFrame": 464,
+      "endFrame": 477,
+      "highlight": false
+    },
+    {
+      "text": "They just",
+      "startFrame": 477,
+      "endFrame": 487,
+      "highlight": false
+    },
+    {
+      "text": "backed away",
+      "startFrame": 487,
+      "endFrame": 500,
+      "highlight": false
+    },
+    {
+      "text": "down the",
+      "startFrame": 500,
+      "endFrame": 509,
+      "highlight": false
+    },
+    {
+      "text": "hall.",
+      "startFrame": 509,
+      "endFrame": 515,
+      "highlight": false
+    },
+    {
+      "text": "I spotted",
+      "startFrame": 518,
+      "endFrame": 529,
+      "highlight": false
+    },
+    {
+      "text": "my best friend",
+      "startFrame": 529,
+      "endFrame": 545,
+      "highlight": false
+    },
+    {
+      "text": "Ryan standing",
+      "startFrame": 545,
+      "endFrame": 562,
+      "highlight": false
+    },
+    {
+      "text": "near the",
+      "startFrame": 562,
+      "endFrame": 572,
+      "highlight": false
+    },
+    {
+      "text": "lockers.",
+      "startFrame": 572,
+      "endFrame": 583,
+      "highlight": false
+    },
+    {
+      "text": "Did you",
+      "startFrame": 585,
+      "endFrame": 593,
+      "highlight": false
+    },
+    {
+      "text": "send everyone",
+      "startFrame": 593,
+      "endFrame": 608,
+      "highlight": false
+    },
+    {
+      "text": "that picture?",
+      "startFrame": 608,
+      "endFrame": 623,
+      "highlight": false
+    },
+    {
+      "text": "Dude, you",
+      "startFrame": 626,
+      "endFrame": 637,
+      "highlight": false
+    },
+    {
+      "text": "sent it",
+      "startFrame": 637,
+      "endFrame": 645,
+      "highlight": false
+    },
+    {
+      "text": "to the entire",
+      "startFrame": 645,
+      "endFrame": 661,
+      "highlight": false
+    },
+    {
+      "text": "school last",
+      "startFrame": 661,
+      "endFrame": 675,
+      "highlight": false
+    },
+    {
+      "text": "night.",
+      "startFrame": 675,
+      "endFrame": 683,
+      "highlight": false
+    },
+    {
+      "text": "What? I",
+      "startFrame": 685,
+      "endFrame": 693,
+      "highlight": false
+    },
+    {
+      "text": "didn't send",
+      "startFrame": 693,
+      "endFrame": 705,
+      "highlight": false
+    },
+    {
+      "text": "anything.",
+      "startFrame": 705,
+      "endFrame": 717,
+      "highlight": false
+    },
+    {
+      "text": "My hands started",
+      "startFrame": 719,
+      "endFrame": 739,
+      "highlight": false
+    },
+    {
+      "text": "shaking as",
+      "startFrame": 739,
+      "endFrame": 752,
+      "highlight": false
+    },
+    {
+      "text": "I pulled",
+      "startFrame": 752,
+      "endFrame": 763,
+      "highlight": false
+    },
+    {
+      "text": "out my",
+      "startFrame": 763,
+      "endFrame": 770,
+      "highlight": false
+    },
+    {
+      "text": "own phone.",
+      "startFrame": 770,
+      "endFrame": 783,
+      "highlight": false
+    },
+    {
+      "text": "At first, the",
+      "startFrame": 785,
+      "endFrame": 800,
+      "highlight": false
+    },
+    {
+      "text": "photograph",
+      "startFrame": 800,
+      "endFrame": 814,
+      "highlight": false
+    },
+    {
+      "text": "looked",
+      "startFrame": 814,
+      "endFrame": 822,
+      "highlight": false
+    },
+    {
+      "text": "completely",
+      "startFrame": 822,
+      "endFrame": 836,
+      "highlight": false
+    },
+    {
+      "text": "normal. Just",
+      "startFrame": 836,
+      "endFrame": 851,
+      "highlight": false
+    },
+    {
+      "text": "me outside",
+      "startFrame": 851,
+      "endFrame": 863,
+      "highlight": false
+    },
+    {
+      "text": "school.",
+      "startFrame": 863,
+      "endFrame": 873,
+      "highlight": false
+    },
+    {
+      "text": "Then I",
+      "startFrame": 875,
+      "endFrame": 882,
+      "highlight": false
+    },
+    {
+      "text": "noticed the",
+      "startFrame": 882,
+      "endFrame": 897,
+      "highlight": false
+    },
+    {
+      "text": "date and",
+      "startFrame": 897,
+      "endFrame": 907,
+      "highlight": false
+    },
+    {
+      "text": "time stamp",
+      "startFrame": 907,
+      "endFrame": 920,
+      "highlight": false
+    },
+    {
+      "text": "at the top.",
+      "startFrame": 920,
+      "endFrame": 933,
+      "highlight": false
+    },
+    {
+      "text": "Wait... this",
+      "startFrame": 935,
+      "endFrame": 949,
+      "highlight": false
+    },
+    {
+      "text": "says",
+      "startFrame": 949,
+      "endFrame": 955,
+      "highlight": false
+    },
+    {
+      "text": "TOMORROW.",
+      "startFrame": 955,
+      "endFrame": 966,
+      "highlight": true
+    },
+    {
+      "text": "I walked",
+      "startFrame": 968,
+      "endFrame": 978,
+      "highlight": false
+    },
+    {
+      "text": "into my",
+      "startFrame": 978,
+      "endFrame": 986,
+      "highlight": false
+    },
+    {
+      "text": "first",
+      "startFrame": 986,
+      "endFrame": 992,
+      "highlight": false
+    },
+    {
+      "text": "classroom,",
+      "startFrame": 992,
+      "endFrame": 1006,
+      "highlight": false
+    },
+    {
+      "text": "hoping someone",
+      "startFrame": 1006,
+      "endFrame": 1023,
+      "highlight": false
+    },
+    {
+      "text": "could tell",
+      "startFrame": 1023,
+      "endFrame": 1035,
+      "highlight": false
+    },
+    {
+      "text": "me the",
+      "startFrame": 1035,
+      "endFrame": 1042,
+      "highlight": false
+    },
+    {
+      "text": "truth.",
+      "startFrame": 1042,
+      "endFrame": 1050,
+      "highlight": false
+    },
+    {
+      "text": "Ethan. You",
+      "startFrame": 1052,
+      "endFrame": 1065,
+      "highlight": false
+    },
+    {
+      "text": "need to",
+      "startFrame": 1065,
+      "endFrame": 1074,
+      "highlight": false
+    },
+    {
+      "text": "leave.",
+      "startFrame": 1074,
+      "endFrame": 1082,
+      "highlight": false
+    },
+    {
+      "text": "Why? What's",
+      "startFrame": 1085,
+      "endFrame": 1100,
+      "highlight": false
+    },
+    {
+      "text": "going on?",
+      "startFrame": 1100,
+      "endFrame": 1112,
+      "highlight": false
+    },
+    {
+      "text": "Nobody answered",
+      "startFrame": 1114,
+      "endFrame": 1135,
+      "highlight": false
+    },
+    {
+      "text": "me. Every",
+      "startFrame": 1135,
+      "endFrame": 1147,
+      "highlight": false
+    },
+    {
+      "text": "single student",
+      "startFrame": 1147,
+      "endFrame": 1166,
+      "highlight": false
+    },
+    {
+      "text": "slowly turned",
+      "startFrame": 1166,
+      "endFrame": 1184,
+      "highlight": false
+    },
+    {
+      "text": "toward me.",
+      "startFrame": 1184,
+      "endFrame": 1197,
+      "highlight": false
+    },
+    {
+      "text": "I looked",
+      "startFrame": 1199,
+      "endFrame": 1210,
+      "highlight": false
+    },
+    {
+      "text": "closely at",
+      "startFrame": 1210,
+      "endFrame": 1223,
+      "highlight": false
+    },
+    {
+      "text": "the photo again,",
+      "startFrame": 1223,
+      "endFrame": 1243,
+      "highlight": false
+    },
+    {
+      "text": "and my heart",
+      "startFrame": 1243,
+      "endFrame": 1257,
+      "highlight": false
+    },
+    {
+      "text": "froze.",
+      "startFrame": 1257,
+      "endFrame": 1266,
+      "highlight": false
+    },
+    {
+      "text": "A person in",
+      "startFrame": 1268,
+      "endFrame": 1281,
+      "highlight": false
+    },
+    {
+      "text": "dark clothes",
+      "startFrame": 1281,
+      "endFrame": 1298,
+      "highlight": false
+    },
+    {
+      "text": "was standing",
+      "startFrame": 1298,
+      "endFrame": 1314,
+      "highlight": false
+    },
+    {
+      "text": "right behind",
+      "startFrame": 1314,
+      "endFrame": 1330,
+      "highlight": false
+    },
+    {
+      "text": "me with",
+      "startFrame": 1330,
+      "endFrame": 1339,
+      "highlight": false
+    },
+    {
+      "text": "no clear",
+      "startFrame": 1339,
+      "endFrame": 1349,
+      "highlight": false
+    },
+    {
+      "text": "face.",
+      "startFrame": 1349,
+      "endFrame": 1357,
+      "highlight": false
+    },
+    {
+      "text": "I slowly",
+      "startFrame": 1359,
+      "endFrame": 1368,
+      "highlight": false
+    },
+    {
+      "text": "looked toward",
+      "startFrame": 1368,
+      "endFrame": 1384,
+      "highlight": false
+    },
+    {
+      "text": "the classroom",
+      "startFrame": 1384,
+      "endFrame": 1400,
+      "highlight": false
+    },
+    {
+      "text": "door... and",
+      "startFrame": 1400,
+      "endFrame": 1414,
+      "highlight": false
+    },
+    {
+      "text": "saw them",
+      "startFrame": 1414,
+      "endFrame": 1423,
+      "highlight": false
+    },
+    {
+      "text": "standing right",
+      "startFrame": 1423,
+      "endFrame": 1440,
+      "highlight": false
+    },
+    {
+      "text": "there.",
+      "startFrame": 1440,
+      "endFrame": 1448,
+      "highlight": false
+    },
+    {
+      "text": "Then my",
+      "startFrame": 1451,
+      "endFrame": 1459,
+      "highlight": false
+    },
+    {
+      "text": "phone buzzed",
+      "startFrame": 1459,
+      "endFrame": 1475,
+      "highlight": false
+    },
+    {
+      "text": "with a",
+      "startFrame": 1475,
+      "endFrame": 1482,
+      "highlight": false
+    },
+    {
+      "text": "brand new",
+      "startFrame": 1482,
+      "endFrame": 1494,
+      "highlight": false
+    },
+    {
+      "text": "photo of",
+      "startFrame": 1494,
+      "endFrame": 1504,
+      "highlight": false
+    },
+    {
+      "text": "our classroom.",
+      "startFrame": 1504,
+      "endFrame": 1522,
+      "highlight": false
+    },
+    {
+      "text": "It was",
+      "startFrame": 1525,
+      "endFrame": 1532,
+      "highlight": false
+    },
+    {
+      "text": "taken from",
+      "startFrame": 1532,
+      "endFrame": 1544,
+      "highlight": false
+    },
+    {
+      "text": "high above",
+      "startFrame": 1544,
+      "endFrame": 1557,
+      "highlight": false
+    },
+    {
+      "text": "us, with",
+      "startFrame": 1557,
+      "endFrame": 1567,
+      "highlight": false
+    },
+    {
+      "text": "every student",
+      "startFrame": 1567,
+      "endFrame": 1584,
+      "highlight": false
+    },
+    {
+      "text": "staring",
+      "startFrame": 1584,
+      "endFrame": 1594,
+      "highlight": false
+    },
+    {
+      "text": "directly at",
+      "startFrame": 1594,
+      "endFrame": 1609,
+      "highlight": false
+    },
+    {
+      "text": "me.",
+      "startFrame": 1609,
+      "endFrame": 1613,
+      "highlight": false
+    },
+    {
+      "text": "WHO",
+      "startFrame": 1615,
+      "endFrame": 1619,
+      "highlight": true
+    },
+    {
+      "text": "TOOK",
+      "startFrame": 1619,
+      "endFrame": 1625,
+      "highlight": true
+    },
+    {
+      "text": "THE",
+      "startFrame": 1625,
+      "endFrame": 1629,
+      "highlight": true
+    },
+    {
+      "text": "PICTURE?",
+      "startFrame": 1629,
+      "endFrame": 1640,
+      "highlight": true
+    }
+  ]
+}

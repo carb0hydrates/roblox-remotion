@@ -1,0 +1,116 @@
+{
+  "title": "She Locked The VIP Door With Me... Then Trent Walked In",
+  "slug": "vip-door-trap",
+  "voice": "am_adam",
+  "baseSpeed": 1.02,
+  "pitchSpeedFactor": 1.35,
+  "beats": [
+    {
+      "id": "hook_1",
+      "scene": "hook",
+      "speaker": "narrator",
+      "text": "She locked the VIP door with me... then Trent walked in.",
+      "sfx": "boom"
+    },
+    {
+      "id": "hook_2",
+      "scene": "hook",
+      "speaker": "trent",
+      "text": "YO! WHAT ARE YOU DOING LOCKED IN VIP WITH MY GIRL?!",
+      "sfx": "alarm",
+      "pitchBoost": 0.95
+    },
+    {
+      "id": "stakes_1",
+      "scene": "stakes",
+      "speaker": "mia",
+      "text": "Trent, chill! Noah didn't sneak in—I literally asked him for help!",
+      "sfx": "pop",
+      "pitchBoost": 1.07
+    },
+    {
+      "id": "stakes_2",
+      "scene": "stakes",
+      "speaker": "trent",
+      "text": "HELP?! This broke kid can't even afford the twenty-dollar wristband! SECURITY!",
+      "sfx": "warn_beep",
+      "pitchBoost": 0.95
+    },
+    {
+      "id": "confront_1",
+      "scene": "confront",
+      "speaker": "marcus",
+      "text": "Sorry kid, Trent booked the entire lounge tonight. Empty your pockets and leave.",
+      "sfx": "thud",
+      "pitchBoost": 0.92
+    },
+    {
+      "id": "confront_2",
+      "scene": "confront",
+      "speaker": "noah",
+      "text": "Relax, big guy. Before you toss me, scan Trent's shiny wristband first.",
+      "sfx": "chime",
+      "pitchBoost": 1.04
+    },
+    {
+      "id": "flashback_1",
+      "scene": "flashback",
+      "speaker": "narrator",
+      "text": "Twenty minutes earlier in the school hallway, Mia spotted Trent printing fake passes.",
+      "sfx": "pop"
+    },
+    {
+      "id": "flashback_2",
+      "scene": "flashback",
+      "speaker": "narrator",
+      "text": "That's why she locked the VIP room—to pass me the real security scanner.",
+      "sfx": "scan"
+    },
+    {
+      "id": "turn_1",
+      "scene": "turn",
+      "speaker": "noah",
+      "text": "Go ahead, Marcus. Tap his wrist on the podium and watch the screen.",
+      "sfx": "chime",
+      "pitchBoost": 1.05
+    },
+    {
+      "id": "climax_1",
+      "scene": "climax",
+      "speaker": "narrator",
+      "text": "Marcus scanned the band, and every siren in the lounge flashed bright red!",
+      "sfx": "siren_short"
+    },
+    {
+      "id": "climax_2",
+      "scene": "climax",
+      "speaker": "trent",
+      "text": "WAIT NO, MY DAD'S CARD WAS SUPPOSED TO CLEAR! TURN THAT OFF!",
+      "sfx": "alarm_mayor",
+      "pitchBoost": 0.94
+    },
+    {
+      "id": "climax_3",
+      "scene": "climax",
+      "speaker": "marcus",
+      "text": "Fake wristbands AND a declined card?! Trent, you're banned. Noah, welcome home, boss.",
+      "sfx": "boom",
+      "pitchBoost": 0.92
+    },
+    {
+      "id": "finale_1",
+      "scene": "finale",
+      "speaker": "narrator",
+      "text": "Security tossed Trent straight to the curb while Mia and the squad cheered.",
+      "sfx": "finale_swell"
+    },
+    {
+      "id": "finale_2",
+      "scene": "finale",
+      "speaker": "noah",
+      "text": "Next time you flex a VIP party, check whose family owns the club.",
+      "sfx": "pop",
+      "pitchBoost": 1.04
+    }
+  ]
+}

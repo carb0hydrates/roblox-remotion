@@ -1,0 +1,148 @@
+{
+  "title": "Everyone Disappears at 3:33 AM",
+  "slug": "three-thirty-three",
+  "voice": "am_adam",
+  "baseSpeed": 1.02,
+  "pitchSpeedFactor": 1.35,
+  "beats": [
+    {
+      "id": "hook_1",
+      "scene": "hook",
+      "speaker": "narrator",
+      "text": "Every night, at exactly 3:33 AM, everyone in this small Roblox town mysteriously disappears.",
+      "sfx": "tick"
+    },
+    {
+      "id": "hook_2",
+      "scene": "hook",
+      "speaker": "narrator",
+      "text": "Nobody knows where they go, or why the town clock always stops at the exact same minute.",
+      "sfx": "soft_drop"
+    },
+    {
+      "id": "warning_1",
+      "scene": "world",
+      "speaker": "narrator",
+      "text": "Every evening, the Mayor gathers the residents in the square with one strict warning.",
+      "sfx": "chime"
+    },
+    {
+      "id": "warning_2",
+      "scene": "world",
+      "speaker": "mayor",
+      "text": "Nobody should be outside after 3:30. Lock your doors and go straight to sleep.",
+      "sfx": "warn_beep",
+      "pitchBoost": 1.04
+    },
+    {
+      "id": "warning_3",
+      "scene": "world",
+      "speaker": "mayor",
+      "text": "Whatever happens tonight, do NOT stay awake until 3:33!",
+      "sfx": "alarm",
+      "pitchBoost": 1.05
+    },
+    {
+      "id": "daniel_intro",
+      "scene": "stakes",
+      "speaker": "narrator",
+      "text": "All the other residents hurried home before midnight. Everyone except Daniel.",
+      "sfx": "soft_drop"
+    },
+    {
+      "id": "daniel_skeptical",
+      "scene": "stakes",
+      "speaker": "daniel",
+      "text": "That's ridiculous. People don't just disappear because of a clock.",
+      "sfx": "pop",
+      "pitchBoost": 0.96
+    },
+    {
+      "id": "daniel_plan",
+      "scene": "stakes",
+      "speaker": "narrator",
+      "text": "So Daniel decided to stay awake and prove the whole town wrong.",
+      "sfx": "tick"
+    },
+    {
+      "id": "countdown_1",
+      "scene": "stakes",
+      "speaker": "narrator",
+      "text": "In his bedroom, Daniel sat by his desk, staring at the digital clock.",
+      "sfx": "tick"
+    },
+    {
+      "id": "countdown_2",
+      "scene": "stakes",
+      "speaker": "daniel",
+      "text": "Three thirty-two... let's see what happens.",
+      "sfx": "tick",
+      "pitchBoost": 0.96
+    },
+    {
+      "id": "countdown_3",
+      "scene": "stakes",
+      "speaker": "narrator",
+      "text": "Outside his window, the quiet street waited as the final seconds ticked away.",
+      "sfx": "tick"
+    },
+    {
+      "id": "disappear_1",
+      "scene": "climax",
+      "speaker": "narrator",
+      "text": "Then the clock hit 3:33, and every streetlight across town suddenly went dark.",
+      "sfx": "boom"
+    },
+    {
+      "id": "disappear_2",
+      "scene": "climax",
+      "speaker": "narrator",
+      "text": "The houses went black, the streets fell silent, and every single resident was gone.",
+      "sfx": "soft_drop"
+    },
+    {
+      "id": "disappear_3",
+      "scene": "climax",
+      "speaker": "daniel",
+      "text": "Wait... where did everybody go?",
+      "sfx": "warn_beep",
+      "pitchBoost": 0.96
+    },
+    {
+      "id": "message_1",
+      "scene": "twist",
+      "speaker": "narrator",
+      "text": "Then I got a message from an unknown number on my phone.",
+      "sfx": "scan"
+    },
+    {
+      "id": "message_2",
+      "scene": "twist",
+      "speaker": "narrator",
+      "text": "WHY ARE YOU STILL HERE?",
+      "sfx": "warn_beep"
+    },
+    {
+      "id": "cliffhanger_1",
+      "scene": "finale",
+      "speaker": "narrator",
+      "text": "Daniel slowly turned around... and froze in the dark.",
+      "sfx": "thud"
+    },
+    {
+      "id": "cliffhanger_2",
+      "scene": "finale",
+      "speaker": "daniel",
+      "text": "Who... are you?",
+      "sfx": "finale_swell",
+      "pitchBoost": 0.95
+    },
+    {
+      "id": "part_2",
+      "scene": "finale",
+      "speaker": "narrator",
+      "text": "PART 2?",
+      "sfx": "boom"
+    }
+  ]
+}

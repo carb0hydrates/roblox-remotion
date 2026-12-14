@@ -1,0 +1,783 @@
+{
+  "fps": 30,
+  "sampleRate": 24000,
+  "durationInSeconds": 41.725,
+  "durationInFrames": 1252,
+  "voice": "am_adam",
+  "baseSpeed": 1.02,
+  "pitchSpeedFactor": 1.35,
+  "beatTimings": [
+    {
+      "id": "hook_1",
+      "scene": "hook",
+      "speaker": "narrator",
+      "text": "She locked the VIP door with me... then Trent walked in.",
+      "startFrame": 5,
+      "endFrame": 77,
+      "startSec": 0.16,
+      "endSec": 2.576
+    },
+    {
+      "id": "hook_2",
+      "scene": "hook",
+      "speaker": "trent",
+      "text": "YO! WHAT ARE YOU DOING LOCKED IN VIP WITH MY GIRL?!",
+      "startFrame": 80,
+      "endFrame": 135,
+      "startSec": 2.651,
+      "endSec": 4.505
+    },
+    {
+      "id": "stakes_1",
+      "scene": "stakes",
+      "speaker": "mia",
+      "text": "Trent, chill! Noah didn't sneak in\u2014I literally asked him for help!",
+      "startFrame": 137,
+      "endFrame": 209,
+      "startSec": 4.58,
+      "endSec": 6.964
+    },
+    {
+      "id": "stakes_2",
+      "scene": "stakes",
+      "speaker": "trent",
+      "text": "HELP?! This broke kid can't even afford the twenty-dollar wristband! SECURITY!",
+      "startFrame": 211,
+      "endFrame": 305,
+      "startSec": 7.039,
+      "endSec": 10.171
+    },
+    {
+      "id": "confront_1",
+      "scene": "confront",
+      "speaker": "marcus",
+      "text": "Sorry kid, Trent booked the entire lounge tonight. Empty your pockets and leave.",
+      "startFrame": 307,
+      "endFrame": 412,
+      "startSec": 10.246,
+      "endSec": 13.743
+    },
+    {
+      "id": "confront_2",
+      "scene": "confront",
+      "speaker": "noah",
+      "text": "Relax, big guy. Before you toss me, scan Trent's shiny wristband first.",
+      "startFrame": 415,
+      "endFrame": 503,
+      "startSec": 13.818,
+      "endSec": 16.777
+    },
+    {
+      "id": "flashback_1",
+      "scene": "flashback",
+      "speaker": "narrator",
+      "text": "Twenty minutes earlier in the school hallway, Mia spotted Trent printing fake passes.",
+      "startFrame": 506,
+      "endFrame": 600,
+      "startSec": 16.852,
+      "endSec": 19.989
+    },
+    {
+      "id": "flashback_2",
+      "scene": "flashback",
+      "speaker": "narrator",
+      "text": "That's why she locked the VIP room\u2014to pass me the real security scanner.",
+      "startFrame": 602,
+      "endFrame": 694,
+      "startSec": 20.064,
+      "endSec": 23.138
+    },
+    {
+      "id": "turn_1",
+      "scene": "turn",
+      "speaker": "noah",
+      "text": "Go ahead, Marcus. Tap his wrist on the podium and watch the screen.",
+      "startFrame": 696,
+      "endFrame": 773,
+      "startSec": 23.213,
+      "endSec": 25.767
+    },
+    {
+      "id": "climax_1",
+      "scene": "climax",
+      "speaker": "narrator",
+      "text": "Marcus scanned the band, and every siren in the lounge flashed bright red!",
+      "startFrame": 775,
+      "endFrame": 861,
+      "startSec": 25.842,
+      "endSec": 28.715
+    },
+    {
+      "id": "climax_2",
+      "scene": "climax",
+      "speaker": "trent",
+      "text": "WAIT NO, MY DAD'S CARD WAS SUPPOSED TO CLEAR! TURN THAT OFF!",
+      "startFrame": 864,
+      "endFrame": 944,
+      "startSec": 28.79,
+      "endSec": 31.478
+    },
+    {
+      "id": "climax_3",
+      "scene": "climax",
+      "speaker": "marcus",
+      "text": "Fake wristbands AND a declined card?! Trent, you're banned. Noah, welcome home, boss.",
+      "startFrame": 947,
+      "endFrame": 1059,
+      "startSec": 31.553,
+      "endSec": 35.302
+    },
+    {
+      "id": "finale_1",
+      "scene": "finale",
+      "speaker": "narrator",
+      "text": "Security tossed Trent straight to the curb while Mia and the squad cheered.",
+      "startFrame": 1061,
+      "endFrame": 1140,
+      "startSec": 35.377,
+      "endSec": 38.009
+    },
+    {
+      "id": "finale_2",
+      "scene": "finale",
+      "speaker": "noah",
+      "text": "Next time you flex a VIP party, check whose family owns the club.",
+      "startFrame": 1143,
+      "endFrame": 1226,
+      "startSec": 38.084,
+      "endSec": 40.85
+    }
+  ],
+  "captions": [
+    {
+      "text": "She locked",
+      "startFrame": 5,
+      "endFrame": 19,
+      "highlight": false
+    },
+    {
+      "text": "the",
+      "startFrame": 19,
+      "endFrame": 24,
+      "highlight": false
+    },
+    {
+      "text": "VIP",
+      "startFrame": 24,
+      "endFrame": 28,
+      "highlight": true
+    },
+    {
+      "text": "door with",
+      "startFrame": 28,
+      "endFrame": 41,
+      "highlight": false
+    },
+    {
+      "text": "me... then",
+      "startFrame": 41,
+      "endFrame": 55,
+      "highlight": false
+    },
+    {
+      "text": "Trent walked",
+      "startFrame": 55,
+      "endFrame": 73,
+      "highlight": false
+    },
+    {
+      "text": "in.",
+      "startFrame": 73,
+      "endFrame": 77,
+      "highlight": false
+    },
+    {
+      "text": "YO!",
+      "startFrame": 80,
+      "endFrame": 84,
+      "highlight": true
+    },
+    {
+      "text": "WHAT",
+      "startFrame": 84,
+      "endFrame": 89,
+      "highlight": true
+    },
+    {
+      "text": "ARE",
+      "startFrame": 89,
+      "endFrame": 93,
+      "highlight": true
+    },
+    {
+      "text": "YOU",
+      "startFrame": 93,
+      "endFrame": 97,
+      "highlight": true
+    },
+    {
+      "text": "DOING",
+      "startFrame": 97,
+      "endFrame": 104,
+      "highlight": true
+    },
+    {
+      "text": "LOCKED",
+      "startFrame": 104,
+      "endFrame": 112,
+      "highlight": true
+    },
+    {
+      "text": "IN",
+      "startFrame": 112,
+      "endFrame": 115,
+      "highlight": true
+    },
+    {
+      "text": "VIP",
+      "startFrame": 115,
+      "endFrame": 119,
+      "highlight": true
+    },
+    {
+      "text": "WITH",
+      "startFrame": 119,
+      "endFrame": 124,
+      "highlight": true
+    },
+    {
+      "text": "MY",
+      "startFrame": 124,
+      "endFrame": 127,
+      "highlight": true
+    },
+    {
+      "text": "GIRL?!",
+      "startFrame": 127,
+      "endFrame": 135,
+      "highlight": true
+    },
+    {
+      "text": "Trent, chill!",
+      "startFrame": 137,
+      "endFrame": 153,
+      "highlight": false
+    },
+    {
+      "text": "Noah didn't",
+      "startFrame": 153,
+      "endFrame": 166,
+      "highlight": false
+    },
+    {
+      "text": "sneak in",
+      "startFrame": 166,
+      "endFrame": 175,
+      "highlight": false
+    },
+    {
+      "text": "I literally",
+      "startFrame": 175,
+      "endFrame": 188,
+      "highlight": false
+    },
+    {
+      "text": "asked him",
+      "startFrame": 188,
+      "endFrame": 199,
+      "highlight": false
+    },
+    {
+      "text": "for help!",
+      "startFrame": 199,
+      "endFrame": 209,
+      "highlight": false
+    },
+    {
+      "text": "HELP?!",
+      "startFrame": 211,
+      "endFrame": 219,
+      "highlight": true
+    },
+    {
+      "text": "This broke",
+      "startFrame": 219,
+      "endFrame": 232,
+      "highlight": false
+    },
+    {
+      "text": "kid can't",
+      "startFrame": 232,
+      "endFrame": 243,
+      "highlight": false
+    },
+    {
+      "text": "even afford",
+      "startFrame": 243,
+      "endFrame": 257,
+      "highlight": false
+    },
+    {
+      "text": "the",
+      "startFrame": 257,
+      "endFrame": 261,
+      "highlight": false
+    },
+    {
+      "text": "twenty-dollar",
+      "startFrame": 261,
+      "endFrame": 279,
+      "highlight": false
+    },
+    {
+      "text": "wristband!",
+      "startFrame": 279,
+      "endFrame": 293,
+      "highlight": false
+    },
+    {
+      "text": "SECURITY!",
+      "startFrame": 293,
+      "endFrame": 305,
+      "highlight": true
+    },
+    {
+      "text": "Sorry kid,",
+      "startFrame": 307,
+      "endFrame": 321,
+      "highlight": false
+    },
+    {
+      "text": "Trent booked",
+      "startFrame": 321,
+      "endFrame": 338,
+      "highlight": false
+    },
+    {
+      "text": "the entire lounge",
+      "startFrame": 338,
+      "endFrame": 361,
+      "highlight": false
+    },
+    {
+      "text": "tonight. Empty",
+      "startFrame": 361,
+      "endFrame": 381,
+      "highlight": false
+    },
+    {
+      "text": "your pockets",
+      "startFrame": 381,
+      "endFrame": 398,
+      "highlight": false
+    },
+    {
+      "text": "and leave.",
+      "startFrame": 398,
+      "endFrame": 412,
+      "highlight": false
+    },
+    {
+      "text": "Relax, big",
+      "startFrame": 415,
+      "endFrame": 428,
+      "highlight": false
+    },
+    {
+      "text": "guy. Before",
+      "startFrame": 428,
+      "endFrame": 443,
+      "highlight": false
+    },
+    {
+      "text": "you toss",
+      "startFrame": 443,
+      "endFrame": 453,
+      "highlight": false
+    },
+    {
+      "text": "me, scan",
+      "startFrame": 453,
+      "endFrame": 463,
+      "highlight": false
+    },
+    {
+      "text": "Trent's shiny",
+      "startFrame": 463,
+      "endFrame": 481,
+      "highlight": false
+    },
+    {
+      "text": "wristband",
+      "startFrame": 481,
+      "endFrame": 494,
+      "highlight": false
+    },
+    {
+      "text": "first.",
+      "startFrame": 494,
+      "endFrame": 503,
+      "highlight": false
+    },
+    {
+      "text": "Twenty minutes",
+      "startFrame": 506,
+      "endFrame": 522,
+      "highlight": false
+    },
+    {
+      "text": "earlier in",
+      "startFrame": 522,
+      "endFrame": 534,
+      "highlight": false
+    },
+    {
+      "text": "the school",
+      "startFrame": 534,
+      "endFrame": 546,
+      "highlight": false
+    },
+    {
+      "text": "hallway, Mia",
+      "startFrame": 546,
+      "endFrame": 560,
+      "highlight": false
+    },
+    {
+      "text": "spotted Trent",
+      "startFrame": 560,
+      "endFrame": 575,
+      "highlight": false
+    },
+    {
+      "text": "printing fake",
+      "startFrame": 575,
+      "endFrame": 591,
+      "highlight": false
+    },
+    {
+      "text": "passes.",
+      "startFrame": 591,
+      "endFrame": 600,
+      "highlight": false
+    },
+    {
+      "text": "That's why",
+      "startFrame": 602,
+      "endFrame": 616,
+      "highlight": false
+    },
+    {
+      "text": "she locked",
+      "startFrame": 616,
+      "endFrame": 630,
+      "highlight": false
+    },
+    {
+      "text": "the",
+      "startFrame": 630,
+      "endFrame": 635,
+      "highlight": false
+    },
+    {
+      "text": "VIP",
+      "startFrame": 635,
+      "endFrame": 639,
+      "highlight": true
+    },
+    {
+      "text": "room to",
+      "startFrame": 639,
+      "endFrame": 649,
+      "highlight": false
+    },
+    {
+      "text": "pass me",
+      "startFrame": 649,
+      "endFrame": 658,
+      "highlight": false
+    },
+    {
+      "text": "the real security",
+      "startFrame": 658,
+      "endFrame": 682,
+      "highlight": false
+    },
+    {
+      "text": "scanner.",
+      "startFrame": 682,
+      "endFrame": 694,
+      "highlight": false
+    },
+    {
+      "text": "Go ahead,",
+      "startFrame": 696,
+      "endFrame": 708,
+      "highlight": false
+    },
+    {
+      "text": "Marcus. Tap",
+      "startFrame": 708,
+      "endFrame": 721,
+      "highlight": false
+    },
+    {
+      "text": "his wrist on",
+      "startFrame": 721,
+      "endFrame": 735,
+      "highlight": false
+    },
+    {
+      "text": "the podium and",
+      "startFrame": 735,
+      "endFrame": 752,
+      "highlight": false
+    },
+    {
+      "text": "watch the",
+      "startFrame": 752,
+      "endFrame": 763,
+      "highlight": false
+    },
+    {
+      "text": "screen.",
+      "startFrame": 763,
+      "endFrame": 773,
+      "highlight": false
+    },
+    {
+      "text": "Marcus scanned",
+      "startFrame": 775,
+      "endFrame": 793,
+      "highlight": false
+    },
+    {
+      "text": "the band, and",
+      "startFrame": 793,
+      "endFrame": 809,
+      "highlight": false
+    },
+    {
+      "text": "every siren",
+      "startFrame": 809,
+      "endFrame": 823,
+      "highlight": false
+    },
+    {
+      "text": "in the lounge",
+      "startFrame": 823,
+      "endFrame": 838,
+      "highlight": false
+    },
+    {
+      "text": "flashed bright",
+      "startFrame": 838,
+      "endFrame": 856,
+      "highlight": false
+    },
+    {
+      "text": "red!",
+      "startFrame": 856,
+      "endFrame": 861,
+      "highlight": false
+    },
+    {
+      "text": "WAIT",
+      "startFrame": 864,
+      "endFrame": 870,
+      "highlight": true
+    },
+    {
+      "text": "NO,",
+      "startFrame": 870,
+      "endFrame": 875,
+      "highlight": true
+    },
+    {
+      "text": "MY",
+      "startFrame": 875,
+      "endFrame": 879,
+      "highlight": true
+    },
+    {
+      "text": "DAD'S",
+      "startFrame": 879,
+      "endFrame": 887,
+      "highlight": true
+    },
+    {
+      "text": "CARD",
+      "startFrame": 887,
+      "endFrame": 893,
+      "highlight": true
+    },
+    {
+      "text": "WAS",
+      "startFrame": 893,
+      "endFrame": 898,
+      "highlight": true
+    },
+    {
+      "text": "SUPPOSED",
+      "startFrame": 898,
+      "endFrame": 911,
+      "highlight": true
+    },
+    {
+      "text": "TO",
+      "startFrame": 911,
+      "endFrame": 915,
+      "highlight": true
+    },
+    {
+      "text": "CLEAR!",
+      "startFrame": 915,
+      "endFrame": 925,
+      "highlight": true
+    },
+    {
+      "text": "TURN",
+      "startFrame": 925,
+      "endFrame": 931,
+      "highlight": true
+    },
+    {
+      "text": "THAT",
+      "startFrame": 931,
+      "endFrame": 938,
+      "highlight": true
+    },
+    {
+      "text": "OFF!",
+      "startFrame": 938,
+      "endFrame": 944,
+      "highlight": true
+    },
+    {
+      "text": "Fake wristbands",
+      "startFrame": 947,
+      "endFrame": 968,
+      "highlight": false
+    },
+    {
+      "text": "AND",
+      "startFrame": 968,
+      "endFrame": 973,
+      "highlight": true
+    },
+    {
+      "text": "a declined card?!",
+      "startFrame": 973,
+      "endFrame": 996,
+      "highlight": false
+    },
+    {
+      "text": "Trent, you're",
+      "startFrame": 996,
+      "endFrame": 1014,
+      "highlight": false
+    },
+    {
+      "text": "banned. Noah,",
+      "startFrame": 1014,
+      "endFrame": 1033,
+      "highlight": false
+    },
+    {
+      "text": "welcome home,",
+      "startFrame": 1033,
+      "endFrame": 1051,
+      "highlight": false
+    },
+    {
+      "text": "boss.",
+      "startFrame": 1051,
+      "endFrame": 1059,
+      "highlight": false
+    },
+    {
+      "text": "Security tossed",
+      "startFrame": 1061,
+      "endFrame": 1079,
+      "highlight": false
+    },
+    {
+      "text": "Trent straight",
+      "startFrame": 1079,
+      "endFrame": 1095,
+      "highlight": false
+    },
+    {
+      "text": "to the curb",
+      "startFrame": 1095,
+      "endFrame": 1106,
+      "highlight": false
+    },
+    {
+      "text": "while Mia",
+      "startFrame": 1106,
+      "endFrame": 1116,
+      "highlight": false
+    },
+    {
+      "text": "and the squad",
+      "startFrame": 1116,
+      "endFrame": 1130,
+      "highlight": false
+    },
+    {
+      "text": "cheered.",
+      "startFrame": 1130,
+      "endFrame": 1140,
+      "highlight": false
+    },
+    {
+      "text": "Next time",
+      "startFrame": 1143,
+      "endFrame": 1155,
+      "highlight": false
+    },
+    {
+      "text": "you flex",
+      "startFrame": 1155,
+      "endFrame": 1166,
+      "highlight": false
+    },
+    {
+      "text": "a",
+      "startFrame": 1166,
+      "endFrame": 1169,
+      "highlight": false
+    },
+    {
+      "text": "VIP",
+      "startFrame": 1169,
+      "endFrame": 1173,
+      "highlight": true
+    },
+    {
+      "text": "party, check",
+      "startFrame": 1173,
+      "endFrame": 1190,
+      "highlight": false
+    },
+    {
+      "text": "whose family",
+      "startFrame": 1190,
+      "endFrame": 1207,
+      "highlight": false
+    },
+    {
+      "text": "owns the",
+      "startFrame": 1207,
+      "endFrame": 1218,
+      "highlight": false
+    },
+    {
+      "text": "club.",
+      "startFrame": 1218,
+      "endFrame": 1226,
+      "highlight": false
+    }
+  ]
+}

@@ -1,0 +1,845 @@
+{
+  "fps": 30,
+  "sampleRate": 24000,
+  "durationInSeconds": 50.548,
+  "durationInFrames": 1517,
+  "voice": "am_adam",
+  "baseSpeed": 1.02,
+  "pitchSpeedFactor": 1.35,
+  "beatTimings": [
+    {
+      "id": "hook_1",
+      "scene": "hook",
+      "speaker": "narrator",
+      "text": "Every night, at exactly 3:33 AM, everyone in this small Roblox town mysteriously disappears.",
+      "startFrame": 5,
+      "endFrame": 151,
+      "startSec": 0.16,
+      "endSec": 5.023
+    },
+    {
+      "id": "hook_2",
+      "scene": "hook",
+      "speaker": "narrator",
+      "text": "Nobody knows where they go, or why the town clock always stops at the exact same minute.",
+      "startFrame": 153,
+      "endFrame": 266,
+      "startSec": 5.098,
+      "endSec": 8.874
+    },
+    {
+      "id": "warning_1",
+      "scene": "world",
+      "speaker": "narrator",
+      "text": "Every evening, the Mayor gathers the residents in the square with one strict warning.",
+      "startFrame": 268,
+      "endFrame": 362,
+      "startSec": 8.949,
+      "endSec": 12.079
+    },
+    {
+      "id": "warning_2",
+      "scene": "world",
+      "speaker": "mayor",
+      "text": "Nobody should be outside after 3:30. Lock your doors and go straight to sleep.",
+      "startFrame": 365,
+      "endFrame": 467,
+      "startSec": 12.154,
+      "endSec": 15.566
+    },
+    {
+      "id": "warning_3",
+      "scene": "world",
+      "speaker": "mayor",
+      "text": "Whatever happens tonight, do NOT stay awake until 3:33!",
+      "startFrame": 469,
+      "endFrame": 545,
+      "startSec": 15.641,
+      "endSec": 18.16
+    },
+    {
+      "id": "daniel_intro",
+      "scene": "stakes",
+      "speaker": "narrator",
+      "text": "All the other residents hurried home before midnight. Everyone except Daniel.",
+      "startFrame": 547,
+      "endFrame": 639,
+      "startSec": 18.235,
+      "endSec": 21.315
+    },
+    {
+      "id": "daniel_skeptical",
+      "scene": "stakes",
+      "speaker": "daniel",
+      "text": "That's ridiculous. People don't just disappear because of a clock.",
+      "startFrame": 642,
+      "endFrame": 720,
+      "startSec": 21.39,
+      "endSec": 23.99
+    },
+    {
+      "id": "daniel_plan",
+      "scene": "stakes",
+      "speaker": "narrator",
+      "text": "So Daniel decided to stay awake and prove the whole town wrong.",
+      "startFrame": 722,
+      "endFrame": 797,
+      "startSec": 24.065,
+      "endSec": 26.561
+    },
+    {
+      "id": "countdown_1",
+      "scene": "stakes",
+      "speaker": "narrator",
+      "text": "In his bedroom, Daniel sat by his desk, staring at the digital clock.",
+      "startFrame": 799,
+      "endFrame": 885,
+      "startSec": 26.636,
+      "endSec": 29.497
+    },
+    {
+      "id": "countdown_2",
+      "scene": "stakes",
+      "speaker": "daniel",
+      "text": "Three thirty-two... let's see what happens.",
+      "startFrame": 887,
+      "endFrame": 937,
+      "startSec": 29.572,
+      "endSec": 31.25
+    },
+    {
+      "id": "countdown_3",
+      "scene": "stakes",
+      "speaker": "narrator",
+      "text": "Outside his window, the quiet street waited as the final seconds ticked away.",
+      "startFrame": 940,
+      "endFrame": 1035,
+      "startSec": 31.325,
+      "endSec": 34.513
+    },
+    {
+      "id": "disappear_1",
+      "scene": "climax",
+      "speaker": "narrator",
+      "text": "Then the clock hit 3:33, and every streetlight across town suddenly went dark.",
+      "startFrame": 1038,
+      "endFrame": 1147,
+      "startSec": 34.588,
+      "endSec": 38.222
+    },
+    {
+      "id": "disappear_2",
+      "scene": "climax",
+      "speaker": "narrator",
+      "text": "The houses went black, the streets fell silent, and every single resident was gone.",
+      "startFrame": 1149,
+      "endFrame": 1249,
+      "startSec": 38.297,
+      "endSec": 41.637
+    },
+    {
+      "id": "disappear_3",
+      "scene": "climax",
+      "speaker": "daniel",
+      "text": "Wait... where did everybody go?",
+      "startFrame": 1251,
+      "endFrame": 1288,
+      "startSec": 41.712,
+      "endSec": 42.931
+    },
+    {
+      "id": "message_1",
+      "scene": "twist",
+      "speaker": "narrator",
+      "text": "Then I got a message from an unknown number on my phone.",
+      "startFrame": 1290,
+      "endFrame": 1353,
+      "startSec": 43.006,
+      "endSec": 45.117
+    },
+    {
+      "id": "message_2",
+      "scene": "twist",
+      "speaker": "narrator",
+      "text": "WHY ARE YOU STILL HERE?",
+      "startFrame": 1356,
+      "endFrame": 1380,
+      "startSec": 45.191,
+      "endSec": 46.01
+    },
+    {
+      "id": "cliffhanger_1",
+      "scene": "finale",
+      "speaker": "narrator",
+      "text": "Daniel slowly turned around... and froze in the dark.",
+      "startFrame": 1383,
+      "endFrame": 1448,
+      "startSec": 46.085,
+      "endSec": 48.268
+    },
+    {
+      "id": "cliffhanger_2",
+      "scene": "finale",
+      "speaker": "daniel",
+      "text": "Who... are you?",
+      "startFrame": 1450,
+      "endFrame": 1471,
+      "startSec": 48.343,
+      "endSec": 49.038
+    },
+    {
+      "id": "part_2",
+      "scene": "finale",
+      "speaker": "narrator",
+      "text": "PART 2?",
+      "startFrame": 1473,
+      "endFrame": 1490,
+      "startSec": 49.113,
+      "endSec": 49.673
+    }
+  ],
+  "captions": [
+    {
+      "text": "Every night,",
+      "startFrame": 5,
+      "endFrame": 25,
+      "highlight": false
+    },
+    {
+      "text": "at exactly 3:33",
+      "startFrame": 25,
+      "endFrame": 49,
+      "highlight": false
+    },
+    {
+      "text": "AM,",
+      "startFrame": 49,
+      "endFrame": 55,
+      "highlight": true
+    },
+    {
+      "text": "everyone in",
+      "startFrame": 55,
+      "endFrame": 73,
+      "highlight": false
+    },
+    {
+      "text": "this small",
+      "startFrame": 73,
+      "endFrame": 90,
+      "highlight": false
+    },
+    {
+      "text": "Roblox town",
+      "startFrame": 90,
+      "endFrame": 108,
+      "highlight": false
+    },
+    {
+      "text": "mysteriously",
+      "startFrame": 108,
+      "endFrame": 130,
+      "highlight": false
+    },
+    {
+      "text": "disappears.",
+      "startFrame": 130,
+      "endFrame": 151,
+      "highlight": false
+    },
+    {
+      "text": "Nobody knows",
+      "startFrame": 153,
+      "endFrame": 170,
+      "highlight": false
+    },
+    {
+      "text": "where they",
+      "startFrame": 170,
+      "endFrame": 184,
+      "highlight": false
+    },
+    {
+      "text": "go, or",
+      "startFrame": 184,
+      "endFrame": 192,
+      "highlight": false
+    },
+    {
+      "text": "why the",
+      "startFrame": 192,
+      "endFrame": 202,
+      "highlight": false
+    },
+    {
+      "text": "town clock",
+      "startFrame": 202,
+      "endFrame": 216,
+      "highlight": false
+    },
+    {
+      "text": "always stops",
+      "startFrame": 216,
+      "endFrame": 233,
+      "highlight": false
+    },
+    {
+      "text": "at the exact",
+      "startFrame": 233,
+      "endFrame": 249,
+      "highlight": false
+    },
+    {
+      "text": "same minute.",
+      "startFrame": 249,
+      "endFrame": 266,
+      "highlight": false
+    },
+    {
+      "text": "Every evening,",
+      "startFrame": 268,
+      "endFrame": 285,
+      "highlight": false
+    },
+    {
+      "text": "the Mayor gathers",
+      "startFrame": 285,
+      "endFrame": 305,
+      "highlight": false
+    },
+    {
+      "text": "the residents in",
+      "startFrame": 305,
+      "endFrame": 323,
+      "highlight": false
+    },
+    {
+      "text": "the square with",
+      "startFrame": 323,
+      "endFrame": 340,
+      "highlight": false
+    },
+    {
+      "text": "one strict",
+      "startFrame": 340,
+      "endFrame": 352,
+      "highlight": false
+    },
+    {
+      "text": "warning.",
+      "startFrame": 352,
+      "endFrame": 362,
+      "highlight": false
+    },
+    {
+      "text": "Nobody should",
+      "startFrame": 365,
+      "endFrame": 384,
+      "highlight": false
+    },
+    {
+      "text": "be outside",
+      "startFrame": 384,
+      "endFrame": 398,
+      "highlight": false
+    },
+    {
+      "text": "after 3:30.",
+      "startFrame": 398,
+      "endFrame": 413,
+      "highlight": false
+    },
+    {
+      "text": "Lock your",
+      "startFrame": 413,
+      "endFrame": 426,
+      "highlight": false
+    },
+    {
+      "text": "doors and",
+      "startFrame": 426,
+      "endFrame": 439,
+      "highlight": false
+    },
+    {
+      "text": "go straight",
+      "startFrame": 439,
+      "endFrame": 454,
+      "highlight": false
+    },
+    {
+      "text": "to sleep.",
+      "startFrame": 454,
+      "endFrame": 467,
+      "highlight": false
+    },
+    {
+      "text": "Whatever",
+      "startFrame": 469,
+      "endFrame": 482,
+      "highlight": false
+    },
+    {
+      "text": "happens",
+      "startFrame": 482,
+      "endFrame": 493,
+      "highlight": false
+    },
+    {
+      "text": "tonight, do",
+      "startFrame": 493,
+      "endFrame": 509,
+      "highlight": false
+    },
+    {
+      "text": "NOT",
+      "startFrame": 509,
+      "endFrame": 514,
+      "highlight": true
+    },
+    {
+      "text": "stay awake",
+      "startFrame": 514,
+      "endFrame": 529,
+      "highlight": false
+    },
+    {
+      "text": "until 3:33!",
+      "startFrame": 529,
+      "endFrame": 545,
+      "highlight": false
+    },
+    {
+      "text": "All the",
+      "startFrame": 547,
+      "endFrame": 555,
+      "highlight": false
+    },
+    {
+      "text": "other residents",
+      "startFrame": 555,
+      "endFrame": 575,
+      "highlight": false
+    },
+    {
+      "text": "hurried home",
+      "startFrame": 575,
+      "endFrame": 590,
+      "highlight": false
+    },
+    {
+      "text": "before",
+      "startFrame": 590,
+      "endFrame": 598,
+      "highlight": false
+    },
+    {
+      "text": "midnight.",
+      "startFrame": 598,
+      "endFrame": 610,
+      "highlight": false
+    },
+    {
+      "text": "Everyone except",
+      "startFrame": 610,
+      "endFrame": 630,
+      "highlight": false
+    },
+    {
+      "text": "Daniel.",
+      "startFrame": 630,
+      "endFrame": 639,
+      "highlight": false
+    },
+    {
+      "text": "That's",
+      "startFrame": 642,
+      "endFrame": 650,
+      "highlight": false
+    },
+    {
+      "text": "ridiculous.",
+      "startFrame": 650,
+      "endFrame": 665,
+      "highlight": false
+    },
+    {
+      "text": "People don't",
+      "startFrame": 665,
+      "endFrame": 680,
+      "highlight": false
+    },
+    {
+      "text": "just disappear",
+      "startFrame": 680,
+      "endFrame": 698,
+      "highlight": false
+    },
+    {
+      "text": "because of",
+      "startFrame": 698,
+      "endFrame": 710,
+      "highlight": false
+    },
+    {
+      "text": "a clock.",
+      "startFrame": 710,
+      "endFrame": 720,
+      "highlight": false
+    },
+    {
+      "text": "So Daniel",
+      "startFrame": 722,
+      "endFrame": 733,
+      "highlight": false
+    },
+    {
+      "text": "decided to",
+      "startFrame": 733,
+      "endFrame": 746,
+      "highlight": false
+    },
+    {
+      "text": "stay awake",
+      "startFrame": 746,
+      "endFrame": 759,
+      "highlight": false
+    },
+    {
+      "text": "and prove the",
+      "startFrame": 759,
+      "endFrame": 775,
+      "highlight": false
+    },
+    {
+      "text": "whole town",
+      "startFrame": 775,
+      "endFrame": 788,
+      "highlight": false
+    },
+    {
+      "text": "wrong.",
+      "startFrame": 788,
+      "endFrame": 797,
+      "highlight": false
+    },
+    {
+      "text": "In his bedroom,",
+      "startFrame": 799,
+      "endFrame": 819,
+      "highlight": false
+    },
+    {
+      "text": "Daniel sat",
+      "startFrame": 819,
+      "endFrame": 832,
+      "highlight": false
+    },
+    {
+      "text": "by his",
+      "startFrame": 832,
+      "endFrame": 840,
+      "highlight": false
+    },
+    {
+      "text": "desk, staring",
+      "startFrame": 840,
+      "endFrame": 858,
+      "highlight": false
+    },
+    {
+      "text": "at the digital",
+      "startFrame": 858,
+      "endFrame": 876,
+      "highlight": false
+    },
+    {
+      "text": "clock.",
+      "startFrame": 876,
+      "endFrame": 885,
+      "highlight": false
+    },
+    {
+      "text": "Three",
+      "startFrame": 887,
+      "endFrame": 894,
+      "highlight": false
+    },
+    {
+      "text": "thirty-two...",
+      "startFrame": 894,
+      "endFrame": 911,
+      "highlight": false
+    },
+    {
+      "text": "let's see",
+      "startFrame": 911,
+      "endFrame": 922,
+      "highlight": false
+    },
+    {
+      "text": "what happens.",
+      "startFrame": 922,
+      "endFrame": 937,
+      "highlight": false
+    },
+    {
+      "text": "Outside his",
+      "startFrame": 940,
+      "endFrame": 954,
+      "highlight": false
+    },
+    {
+      "text": "window, the",
+      "startFrame": 954,
+      "endFrame": 969,
+      "highlight": false
+    },
+    {
+      "text": "quiet street",
+      "startFrame": 969,
+      "endFrame": 985,
+      "highlight": false
+    },
+    {
+      "text": "waited as",
+      "startFrame": 985,
+      "endFrame": 997,
+      "highlight": false
+    },
+    {
+      "text": "the final seconds",
+      "startFrame": 997,
+      "endFrame": 1019,
+      "highlight": false
+    },
+    {
+      "text": "ticked away.",
+      "startFrame": 1019,
+      "endFrame": 1035,
+      "highlight": false
+    },
+    {
+      "text": "Then the",
+      "startFrame": 1038,
+      "endFrame": 1049,
+      "highlight": false
+    },
+    {
+      "text": "clock hit",
+      "startFrame": 1049,
+      "endFrame": 1062,
+      "highlight": false
+    },
+    {
+      "text": "3:33, and",
+      "startFrame": 1062,
+      "endFrame": 1076,
+      "highlight": false
+    },
+    {
+      "text": "every",
+      "startFrame": 1076,
+      "endFrame": 1084,
+      "highlight": false
+    },
+    {
+      "text": "streetlight",
+      "startFrame": 1084,
+      "endFrame": 1102,
+      "highlight": false
+    },
+    {
+      "text": "across town",
+      "startFrame": 1102,
+      "endFrame": 1119,
+      "highlight": false
+    },
+    {
+      "text": "suddenly went",
+      "startFrame": 1119,
+      "endFrame": 1138,
+      "highlight": false
+    },
+    {
+      "text": "dark.",
+      "startFrame": 1138,
+      "endFrame": 1147,
+      "highlight": false
+    },
+    {
+      "text": "The houses went",
+      "startFrame": 1149,
+      "endFrame": 1168,
+      "highlight": false
+    },
+    {
+      "text": "black, the",
+      "startFrame": 1168,
+      "endFrame": 1180,
+      "highlight": false
+    },
+    {
+      "text": "streets fell",
+      "startFrame": 1180,
+      "endFrame": 1196,
+      "highlight": false
+    },
+    {
+      "text": "silent, and",
+      "startFrame": 1196,
+      "endFrame": 1210,
+      "highlight": false
+    },
+    {
+      "text": "every single",
+      "startFrame": 1210,
+      "endFrame": 1226,
+      "highlight": false
+    },
+    {
+      "text": "resident was",
+      "startFrame": 1226,
+      "endFrame": 1242,
+      "highlight": false
+    },
+    {
+      "text": "gone.",
+      "startFrame": 1242,
+      "endFrame": 1249,
+      "highlight": false
+    },
+    {
+      "text": "Wait... where",
+      "startFrame": 1251,
+      "endFrame": 1268,
+      "highlight": false
+    },
+    {
+      "text": "did everybody",
+      "startFrame": 1268,
+      "endFrame": 1284,
+      "highlight": false
+    },
+    {
+      "text": "go?",
+      "startFrame": 1284,
+      "endFrame": 1288,
+      "highlight": false
+    },
+    {
+      "text": "Then I",
+      "startFrame": 1290,
+      "endFrame": 1297,
+      "highlight": false
+    },
+    {
+      "text": "got a",
+      "startFrame": 1297,
+      "endFrame": 1303,
+      "highlight": false
+    },
+    {
+      "text": "message from",
+      "startFrame": 1303,
+      "endFrame": 1318,
+      "highlight": false
+    },
+    {
+      "text": "an unknown number",
+      "startFrame": 1318,
+      "endFrame": 1339,
+      "highlight": false
+    },
+    {
+      "text": "on my phone.",
+      "startFrame": 1339,
+      "endFrame": 1353,
+      "highlight": false
+    },
+    {
+      "text": "WHY",
+      "startFrame": 1356,
+      "endFrame": 1360,
+      "highlight": true
+    },
+    {
+      "text": "ARE",
+      "startFrame": 1360,
+      "endFrame": 1363,
+      "highlight": true
+    },
+    {
+      "text": "YOU",
+      "startFrame": 1363,
+      "endFrame": 1367,
+      "highlight": true
+    },
+    {
+      "text": "STILL",
+      "startFrame": 1367,
+      "endFrame": 1374,
+      "highlight": true
+    },
+    {
+      "text": "HERE?",
+      "startFrame": 1374,
+      "endFrame": 1380,
+      "highlight": true
+    },
+    {
+      "text": "Daniel slowly",
+      "startFrame": 1383,
+      "endFrame": 1400,
+      "highlight": false
+    },
+    {
+      "text": "turned",
+      "startFrame": 1400,
+      "endFrame": 1409,
+      "highlight": false
+    },
+    {
+      "text": "around... and",
+      "startFrame": 1409,
+      "endFrame": 1426,
+      "highlight": false
+    },
+    {
+      "text": "froze in",
+      "startFrame": 1426,
+      "endFrame": 1436,
+      "highlight": false
+    },
+    {
+      "text": "the dark.",
+      "startFrame": 1436,
+      "endFrame": 1448,
+      "highlight": false
+    },
+    {
+      "text": "Who... are",
+      "startFrame": 1450,
+      "endFrame": 1465,
+      "highlight": false
+    },
+    {
+      "text": "you?",
+      "startFrame": 1465,
+      "endFrame": 1471,
+      "highlight": false
+    },
+    {
+      "text": "PART",
+      "startFrame": 1473,
+      "endFrame": 1485,
+      "highlight": true
+    },
+    {
+      "text": "2?",
+      "startFrame": 1485,
+      "endFrame": 1490,
+      "highlight": false
+    }
+  ]
+}

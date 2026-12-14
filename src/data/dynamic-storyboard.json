@@ -1,0 +1,122 @@
+{
+  "title": "Principal Banned Phones, So I Hacked His Smartboard",
+  "description": "He banned phones in class... until his own smartboard exposed him. #roblox #robloxstory #shorts",
+  "characters": [
+    {
+      "id": "mc",
+      "name": "Leo",
+      "outfit": "Street_Hoodie_Green",
+      "hair": "Black_Messy_Anime",
+      "skinColor": "#F2CCA8",
+      "archetype": "human",
+      "wearingShades": true,
+      "outfitTrim": {"collar": true, "belt": true, "cuffs": true},
+      "details": {"watch": true}
+    },
+    {
+      "id": "rival",
+      "name": "Principal",
+      "outfit": "Mayor_Tuxedo",
+      "hair": "Bacon_Brown",
+      "skinColor": "#E6B891",
+      "archetype": "human",
+      "wearingShades": false,
+      "outfitTrim": {"collar": true, "belt": true}
+    },
+    {
+      "id": "ally",
+      "name": "Maya",
+      "outfit": "School_Blazer_Girl",
+      "hair": "Blonde_Bob",
+      "skinColor": "#F5DEC9",
+      "archetype": "human",
+      "wearingShades": false
+    }
+  ],
+  "beats": [
+    {
+      "id": "hook_1",
+      "location": "SchoolClassroom",
+      "mood": "day",
+      "camera": {
+        "start": {"pos": [1.2, 3.8, 7.6], "lookAt": [0, 2.2, -3.5], "fov": 56},
+        "end": {"pos": [-1.2, 3.6, 7.0], "lookAt": [0, 2.2, -3.5], "fov": 54}
+      },
+      "actors": {
+        "mc": {"pos": [0, 0, -3.5], "rotY": 0.05, "pose": "crossedArms", "face": "smug"},
+        "rival": {"pos": [3.2, 0, -2.2], "rotY": -0.45, "pose": "point", "face": "angry"},
+        "ally": {"pos": [-3.2, 0, -2.2], "rotY": 0.45, "pose": "talk", "face": "ohMy"}
+      }
+    },
+    {
+      "id": "esc_1",
+      "location": "SchoolClassroom",
+      "mood": "day",
+      "camera": {
+        "start": {"pos": [0.8, 2.9, 3.4], "lookAt": [3.2, 2.1, -2.2], "fov": 48},
+        "end": {"pos": [1.4, 2.8, 3.0], "lookAt": [3.2, 2.1, -2.2], "fov": 47}
+      },
+      "actors": {
+        "mc": {"pos": [0, 0, -3.5], "rotY": 0.25, "pose": "crossedArms", "face": "calmSmile"},
+        "rival": {"pos": [3.2, 0, -2.2], "rotY": -0.45, "pose": "angry", "face": "angry"},
+        "ally": {"pos": [-3.2, 0, -2.2], "rotY": 0.45, "pose": "idle", "face": "confused"}
+      }
+    },
+    {
+      "id": "esc_2",
+      "location": "SchoolClassroom",
+      "mood": "day",
+      "camera": {
+        "start": {"pos": [1.4, 3.0, 2.8], "lookAt": [0, 2.2, -3.5], "fov": 50},
+        "end": {"pos": [-1.0, 2.9, 2.4], "lookAt": [0, 2.2, -3.5], "fov": 49}
+      },
+      "actors": {
+        "mc": {"pos": [0, 0, -3.5], "rotY": 0.05, "pose": "talk", "face": "smug"},
+        "rival": {"pos": [3.2, 0, -2.2], "rotY": -0.45, "pose": "idle", "face": "hmph"},
+        "ally": {"pos": [-3.2, 0, -2.2], "rotY": 0.45, "pose": "nod", "face": "happy"}
+      }
+    },
+    {
+      "id": "conf_1",
+      "location": "SchoolClassroom",
+      "mood": "day",
+      "camera": {
+        "start": {"pos": [-1.0, 3.6, 7.0], "lookAt": [0, 2.2, -3.5], "fov": 55},
+        "end": {"pos": [1.0, 3.4, 6.4], "lookAt": [0, 2.2, -3.5], "fov": 53}
+      },
+      "actors": {
+        "mc": {"pos": [0, 0, -3.5], "rotY": 0.05, "pose": "point", "face": "yeah"},
+        "rival": {"pos": [3.2, 0, -2.2], "rotY": -0.65, "pose": "shocked", "face": "woah"},
+        "ally": {"pos": [-3.2, 0, -2.2], "rotY": 0.45, "pose": "laugh", "face": "bigSmile"}
+      }
+    },
+    {
+      "id": "conf_2",
+      "location": "SchoolClassroom",
+      "mood": "day",
+      "camera": {
+        "start": {"pos": [0.8, 2.9, 3.4], "lookAt": [3.2, 2.1, -2.2], "fov": 48},
+        "end": {"pos": [1.4, 2.8, 3.0], "lookAt": [3.2, 2.1, -2.2], "fov": 47}
+      },
+      "actors": {
+        "mc": {"pos": [0, 0, -3.5], "rotY": 0.25, "pose": "laugh", "face": "smug"},
+        "rival": {"pos": [3.2, 0, -2.2], "rotY": -0.45, "pose": "shocked", "face": "shocked"},
+        "ally": {"pos": [-3.2, 0, -2.2], "rotY": 0.45, "pose": "laugh", "face": "laugh"}
+      }
+    },
+    {
+      "id": "fin_1",
+      "location": "SchoolHallway",
+      "mood": "day",
+      "camera": {
+        "start": {"pos": [1.1, 2.8, 3.6], "lookAt": [0, 2.1, -2.0], "fov": 50},
+        "end": {"pos": [-0.9, 2.7, 3.2], "lookAt": [0, 2.1, -2.0], "fov": 49}
+      },
+      "actors": {
+        "mc": {"pos": [0, 0, -2.0], "rotY": 0.05, "pose": "crossedArms", "face": "yeah"},
+        "rival": {"pos": [2.7, 0, -4.2], "rotY": -0.55, "pose": "sad", "face": "tired"},
+        "ally": {"pos": [-2.7, 0, -4.2], "rotY": 0.55, "pose": "wave", "face": "bigSmile"}
+      }
+    }
+  ]
+}

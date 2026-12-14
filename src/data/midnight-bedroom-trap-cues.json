@@ -1,0 +1,699 @@
+{
+  "fps": 30,
+  "sampleRate": 24000,
+  "durationInSeconds": 38.192,
+  "durationInFrames": 1146,
+  "voice": "am_adam",
+  "baseSpeed": 1.02,
+  "pitchSpeedFactor": 1.35,
+  "beatTimings": [
+    {
+      "id": "hook_1",
+      "scene": "hook",
+      "speaker": "narrator",
+      "text": "Her billionaire dad caught me in her bedroom at midnight.",
+      "startFrame": 5,
+      "endFrame": 64,
+      "startSec": 0.16,
+      "endSec": 2.132
+    },
+    {
+      "id": "hook_2",
+      "scene": "hook",
+      "speaker": "sterling",
+      "text": "WHAT ARE YOU DOING IN MY DAUGHTER'S ROOM AT MIDNIGHT?!",
+      "startFrame": 66,
+      "endFrame": 120,
+      "startSec": 2.207,
+      "endSec": 4.012
+    },
+    {
+      "id": "hook_3",
+      "scene": "hook",
+      "speaker": "chad",
+      "text": "Caught him red-handed, Mr. Sterling! Kick this broke skater out!",
+      "startFrame": 123,
+      "endFrame": 205,
+      "startSec": 4.087,
+      "endSec": 6.841
+    },
+    {
+      "id": "stakes_1",
+      "scene": "stakes",
+      "speaker": "elena",
+      "text": "Dad, stop! Ryan didn't sneak in\u2014I begged him to come!",
+      "startFrame": 207,
+      "endFrame": 268,
+      "startSec": 6.916,
+      "endSec": 8.94
+    },
+    {
+      "id": "stakes_2",
+      "scene": "stakes",
+      "speaker": "sterling",
+      "text": "Security! Toss him out the front gates and lock the mansion!",
+      "startFrame": 270,
+      "endFrame": 342,
+      "startSec": 9.015,
+      "endSec": 11.413
+    },
+    {
+      "id": "turn_1",
+      "scene": "turn",
+      "speaker": "ryan",
+      "text": "Relax, Mr. Sterling. Before you ban me, check your own desk.",
+      "startFrame": 345,
+      "endFrame": 415,
+      "startSec": 11.488,
+      "endSec": 13.825
+    },
+    {
+      "id": "flashback_1",
+      "scene": "flashback",
+      "speaker": "narrator",
+      "text": "Ten minutes earlier, Chad snuck into Sterling's hallway to steal exam answers.",
+      "startFrame": 417,
+      "endFrame": 513,
+      "startSec": 13.9,
+      "endSec": 17.105
+    },
+    {
+      "id": "flashback_2",
+      "scene": "flashback",
+      "speaker": "narrator",
+      "text": "Elena called me upstairs\u2014not for romance, but to lock the backup drive.",
+      "startFrame": 515,
+      "endFrame": 607,
+      "startSec": 17.18,
+      "endSec": 20.227
+    },
+    {
+      "id": "confront_1",
+      "scene": "confront",
+      "speaker": "ryan",
+      "text": "Your safe's open, sir. And guess whose backpack has your golden drive?",
+      "startFrame": 609,
+      "endFrame": 689,
+      "startSec": 20.302,
+      "endSec": 22.979
+    },
+    {
+      "id": "climax_1",
+      "scene": "climax",
+      "speaker": "narrator",
+      "text": "Security unzipped Chad's bag, and Sterling's glowing gold drive dropped right out!",
+      "startFrame": 692,
+      "endFrame": 798,
+      "startSec": 23.054,
+      "endSec": 26.585
+    },
+    {
+      "id": "climax_2",
+      "scene": "climax",
+      "speaker": "chad",
+      "text": "WAIT NO! HE PLANTED THAT! YOU CAN'T BAN ME FROM THE MANSION!",
+      "startFrame": 800,
+      "endFrame": 873,
+      "startSec": 26.66,
+      "endSec": 29.1
+    },
+    {
+      "id": "climax_3",
+      "scene": "climax",
+      "speaker": "sterling",
+      "text": "My own security cameras don't lie, Chad. Guards, throw him out!",
+      "startFrame": 875,
+      "endFrame": 964,
+      "startSec": 29.175,
+      "endSec": 32.133
+    },
+    {
+      "id": "finale_1",
+      "scene": "finale",
+      "speaker": "narrator",
+      "text": "Security marched Chad straight to the curb while the whole squad cheered.",
+      "startFrame": 966,
+      "endFrame": 1042,
+      "startSec": 32.208,
+      "endSec": 34.725
+    },
+    {
+      "id": "finale_2",
+      "scene": "finale",
+      "speaker": "ryan",
+      "text": "Next time you snitch on me at midnight, zip your own backpack first.",
+      "startFrame": 1044,
+      "endFrame": 1120,
+      "startSec": 34.8,
+      "endSec": 37.317
+    }
+  ],
+  "captions": [
+    {
+      "text": "Her billionaire",
+      "startFrame": 5,
+      "endFrame": 22,
+      "highlight": false
+    },
+    {
+      "text": "dad caught",
+      "startFrame": 22,
+      "endFrame": 33,
+      "highlight": false
+    },
+    {
+      "text": "me in",
+      "startFrame": 33,
+      "endFrame": 38,
+      "highlight": false
+    },
+    {
+      "text": "her bedroom at",
+      "startFrame": 38,
+      "endFrame": 53,
+      "highlight": false
+    },
+    {
+      "text": "midnight.",
+      "startFrame": 53,
+      "endFrame": 64,
+      "highlight": false
+    },
+    {
+      "text": "WHAT",
+      "startFrame": 66,
+      "endFrame": 71,
+      "highlight": true
+    },
+    {
+      "text": "ARE",
+      "startFrame": 71,
+      "endFrame": 75,
+      "highlight": true
+    },
+    {
+      "text": "YOU",
+      "startFrame": 75,
+      "endFrame": 78,
+      "highlight": true
+    },
+    {
+      "text": "DOING",
+      "startFrame": 78,
+      "endFrame": 84,
+      "highlight": true
+    },
+    {
+      "text": "IN",
+      "startFrame": 84,
+      "endFrame": 87,
+      "highlight": true
+    },
+    {
+      "text": "MY",
+      "startFrame": 87,
+      "endFrame": 89,
+      "highlight": true
+    },
+    {
+      "text": "DAUGHTER'S",
+      "startFrame": 89,
+      "endFrame": 101,
+      "highlight": true
+    },
+    {
+      "text": "ROOM",
+      "startFrame": 101,
+      "endFrame": 106,
+      "highlight": true
+    },
+    {
+      "text": "AT",
+      "startFrame": 106,
+      "endFrame": 108,
+      "highlight": true
+    },
+    {
+      "text": "MIDNIGHT?!",
+      "startFrame": 108,
+      "endFrame": 120,
+      "highlight": true
+    },
+    {
+      "text": "Caught him",
+      "startFrame": 123,
+      "endFrame": 136,
+      "highlight": false
+    },
+    {
+      "text": "red-handed, Mr.",
+      "startFrame": 136,
+      "endFrame": 157,
+      "highlight": false
+    },
+    {
+      "text": "Sterling! Kick",
+      "startFrame": 157,
+      "endFrame": 177,
+      "highlight": false
+    },
+    {
+      "text": "this broke",
+      "startFrame": 177,
+      "endFrame": 190,
+      "highlight": false
+    },
+    {
+      "text": "skater out!",
+      "startFrame": 190,
+      "endFrame": 205,
+      "highlight": false
+    },
+    {
+      "text": "Dad, stop!",
+      "startFrame": 207,
+      "endFrame": 220,
+      "highlight": false
+    },
+    {
+      "text": "Ryan didn't",
+      "startFrame": 220,
+      "endFrame": 234,
+      "highlight": false
+    },
+    {
+      "text": "sneak in",
+      "startFrame": 234,
+      "endFrame": 244,
+      "highlight": false
+    },
+    {
+      "text": "I begged",
+      "startFrame": 244,
+      "endFrame": 254,
+      "highlight": false
+    },
+    {
+      "text": "him to",
+      "startFrame": 254,
+      "endFrame": 261,
+      "highlight": false
+    },
+    {
+      "text": "come!",
+      "startFrame": 261,
+      "endFrame": 268,
+      "highlight": false
+    },
+    {
+      "text": "Security! Toss",
+      "startFrame": 270,
+      "endFrame": 289,
+      "highlight": false
+    },
+    {
+      "text": "him out",
+      "startFrame": 289,
+      "endFrame": 298,
+      "highlight": false
+    },
+    {
+      "text": "the front gates",
+      "startFrame": 298,
+      "endFrame": 316,
+      "highlight": false
+    },
+    {
+      "text": "and lock the",
+      "startFrame": 316,
+      "endFrame": 331,
+      "highlight": false
+    },
+    {
+      "text": "mansion!",
+      "startFrame": 331,
+      "endFrame": 342,
+      "highlight": false
+    },
+    {
+      "text": "Relax, Mr.",
+      "startFrame": 345,
+      "endFrame": 357,
+      "highlight": false
+    },
+    {
+      "text": "Sterling.",
+      "startFrame": 357,
+      "endFrame": 370,
+      "highlight": false
+    },
+    {
+      "text": "Before you",
+      "startFrame": 370,
+      "endFrame": 382,
+      "highlight": false
+    },
+    {
+      "text": "ban me,",
+      "startFrame": 382,
+      "endFrame": 391,
+      "highlight": false
+    },
+    {
+      "text": "check your",
+      "startFrame": 391,
+      "endFrame": 404,
+      "highlight": false
+    },
+    {
+      "text": "own desk.",
+      "startFrame": 404,
+      "endFrame": 415,
+      "highlight": false
+    },
+    {
+      "text": "Ten minutes",
+      "startFrame": 417,
+      "endFrame": 431,
+      "highlight": false
+    },
+    {
+      "text": "earlier, Chad",
+      "startFrame": 431,
+      "endFrame": 449,
+      "highlight": false
+    },
+    {
+      "text": "snuck into",
+      "startFrame": 449,
+      "endFrame": 461,
+      "highlight": false
+    },
+    {
+      "text": "Sterling's",
+      "startFrame": 461,
+      "endFrame": 476,
+      "highlight": false
+    },
+    {
+      "text": "hallway to",
+      "startFrame": 476,
+      "endFrame": 489,
+      "highlight": false
+    },
+    {
+      "text": "steal exam",
+      "startFrame": 489,
+      "endFrame": 502,
+      "highlight": false
+    },
+    {
+      "text": "answers.",
+      "startFrame": 502,
+      "endFrame": 513,
+      "highlight": false
+    },
+    {
+      "text": "Elena called",
+      "startFrame": 515,
+      "endFrame": 532,
+      "highlight": false
+    },
+    {
+      "text": "me upstairs",
+      "startFrame": 532,
+      "endFrame": 548,
+      "highlight": false
+    },
+    {
+      "text": "not for romance,",
+      "startFrame": 548,
+      "endFrame": 570,
+      "highlight": false
+    },
+    {
+      "text": "but to lock",
+      "startFrame": 570,
+      "endFrame": 584,
+      "highlight": false
+    },
+    {
+      "text": "the backup drive.",
+      "startFrame": 584,
+      "endFrame": 607,
+      "highlight": false
+    },
+    {
+      "text": "Your safe's",
+      "startFrame": 609,
+      "endFrame": 623,
+      "highlight": false
+    },
+    {
+      "text": "open, sir.",
+      "startFrame": 623,
+      "endFrame": 635,
+      "highlight": false
+    },
+    {
+      "text": "And guess whose",
+      "startFrame": 635,
+      "endFrame": 653,
+      "highlight": false
+    },
+    {
+      "text": "backpack has",
+      "startFrame": 653,
+      "endFrame": 668,
+      "highlight": false
+    },
+    {
+      "text": "your golden",
+      "startFrame": 668,
+      "endFrame": 681,
+      "highlight": false
+    },
+    {
+      "text": "drive?",
+      "startFrame": 681,
+      "endFrame": 689,
+      "highlight": false
+    },
+    {
+      "text": "Security",
+      "startFrame": 692,
+      "endFrame": 704,
+      "highlight": false
+    },
+    {
+      "text": "unzipped Chad's",
+      "startFrame": 704,
+      "endFrame": 724,
+      "highlight": false
+    },
+    {
+      "text": "bag, and",
+      "startFrame": 724,
+      "endFrame": 735,
+      "highlight": false
+    },
+    {
+      "text": "Sterling's",
+      "startFrame": 735,
+      "endFrame": 750,
+      "highlight": false
+    },
+    {
+      "text": "glowing gold",
+      "startFrame": 750,
+      "endFrame": 766,
+      "highlight": false
+    },
+    {
+      "text": "drive dropped",
+      "startFrame": 766,
+      "endFrame": 784,
+      "highlight": false
+    },
+    {
+      "text": "right out!",
+      "startFrame": 784,
+      "endFrame": 798,
+      "highlight": false
+    },
+    {
+      "text": "WAIT",
+      "startFrame": 800,
+      "endFrame": 806,
+      "highlight": true
+    },
+    {
+      "text": "NO!",
+      "startFrame": 806,
+      "endFrame": 810,
+      "highlight": true
+    },
+    {
+      "text": "HE",
+      "startFrame": 810,
+      "endFrame": 813,
+      "highlight": true
+    },
+    {
+      "text": "PLANTED",
+      "startFrame": 813,
+      "endFrame": 824,
+      "highlight": true
+    },
+    {
+      "text": "THAT!",
+      "startFrame": 824,
+      "endFrame": 831,
+      "highlight": true
+    },
+    {
+      "text": "YOU",
+      "startFrame": 831,
+      "endFrame": 836,
+      "highlight": true
+    },
+    {
+      "text": "CAN'T",
+      "startFrame": 836,
+      "endFrame": 843,
+      "highlight": true
+    },
+    {
+      "text": "BAN",
+      "startFrame": 843,
+      "endFrame": 848,
+      "highlight": true
+    },
+    {
+      "text": "ME",
+      "startFrame": 848,
+      "endFrame": 851,
+      "highlight": true
+    },
+    {
+      "text": "FROM",
+      "startFrame": 851,
+      "endFrame": 857,
+      "highlight": true
+    },
+    {
+      "text": "THE",
+      "startFrame": 857,
+      "endFrame": 861,
+      "highlight": true
+    },
+    {
+      "text": "MANSION!",
+      "startFrame": 861,
+      "endFrame": 873,
+      "highlight": true
+    },
+    {
+      "text": "My own security",
+      "startFrame": 875,
+      "endFrame": 897,
+      "highlight": false
+    },
+    {
+      "text": "cameras don't",
+      "startFrame": 897,
+      "endFrame": 917,
+      "highlight": false
+    },
+    {
+      "text": "lie, Chad.",
+      "startFrame": 917,
+      "endFrame": 932,
+      "highlight": false
+    },
+    {
+      "text": "Guards, throw",
+      "startFrame": 932,
+      "endFrame": 952,
+      "highlight": false
+    },
+    {
+      "text": "him out!",
+      "startFrame": 952,
+      "endFrame": 964,
+      "highlight": false
+    },
+    {
+      "text": "Security",
+      "startFrame": 966,
+      "endFrame": 976,
+      "highlight": false
+    },
+    {
+      "text": "marched Chad",
+      "startFrame": 976,
+      "endFrame": 989,
+      "highlight": false
+    },
+    {
+      "text": "straight to",
+      "startFrame": 989,
+      "endFrame": 1002,
+      "highlight": false
+    },
+    {
+      "text": "the curb while",
+      "startFrame": 1002,
+      "endFrame": 1016,
+      "highlight": false
+    },
+    {
+      "text": "the whole squad",
+      "startFrame": 1016,
+      "endFrame": 1032,
+      "highlight": false
+    },
+    {
+      "text": "cheered.",
+      "startFrame": 1032,
+      "endFrame": 1042,
+      "highlight": false
+    },
+    {
+      "text": "Next time",
+      "startFrame": 1044,
+      "endFrame": 1055,
+      "highlight": false
+    },
+    {
+      "text": "you snitch",
+      "startFrame": 1055,
+      "endFrame": 1067,
+      "highlight": false
+    },
+    {
+      "text": "on me at",
+      "startFrame": 1067,
+      "endFrame": 1075,
+      "highlight": false
+    },
+    {
+      "text": "midnight, zip",
+      "startFrame": 1075,
+      "endFrame": 1091,
+      "highlight": false
+    },
+    {
+      "text": "your own",
+      "startFrame": 1091,
+      "endFrame": 1101,
+      "highlight": false
+    },
+    {
+      "text": "backpack first.",
+      "startFrame": 1101,
+      "endFrame": 1120,
+      "highlight": false
+    }
+  ]
+}

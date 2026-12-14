@@ -1,0 +1,150 @@
+{
+  "title": "I Bought the Cheapest House in Roblox... But Someone Was Already Living There",
+  "beats": [
+    {
+      "id": "hook_1",
+      "scene": "hook",
+      "speaker": "narrator",
+      "text": "I bought the cheapest house in the entire city. And I quickly learned why nobody wanted it.",
+      "sfx": "soft_drop"
+    },
+    {
+      "id": "hook_2",
+      "scene": "hook",
+      "speaker": "narrator",
+      "text": "At the very end of this quiet suburban street stood a massive, forgotten mansion.",
+      "sfx": "tick"
+    },
+    {
+      "id": "deal_1",
+      "scene": "deal",
+      "speaker": "narrator",
+      "text": "The paint was faded and the yard was overgrown, yet the agent couldn't wait to hand over the keys.",
+      "sfx": "tick"
+    },
+    {
+      "id": "deal_2",
+      "scene": "deal",
+      "speaker": "agent",
+      "text": "Congratulations. It's all yours. Just sign here.",
+      "sfx": "chime",
+      "pitchBoost": 1.03
+    },
+    {
+      "id": "deal_3",
+      "scene": "deal",
+      "speaker": "alex",
+      "text": "Seriously? This place costs less than a tiny apartment? Best deal in town!",
+      "sfx": "pop",
+      "pitchBoost": 0.98
+    },
+    {
+      "id": "impressions_1",
+      "scene": "impressions",
+      "speaker": "narrator",
+      "text": "Inside, the grand hall stretched two stories high beneath a dusty chandelier.",
+      "sfx": "tick"
+    },
+    {
+      "id": "impressions_2",
+      "scene": "impressions",
+      "speaker": "narrator",
+      "text": "The house was old, dusty, and completely empty. Or at least, that's what I thought.",
+      "sfx": "soft_drop"
+    },
+    {
+      "id": "impressions_3",
+      "scene": "impressions",
+      "speaker": "narrator",
+      "text": "Furniture was draped in white sheets, and old paintings watched from the walls.",
+      "sfx": "tick"
+    },
+    {
+      "id": "wrong_1",
+      "scene": "wrong",
+      "speaker": "narrator",
+      "text": "Then I walked into the kitchen and stopped dead in my tracks.",
+      "sfx": "chime"
+    },
+    {
+      "id": "wrong_2",
+      "scene": "wrong",
+      "speaker": "narrator",
+      "text": "On the dining table sat a fresh cup of coffee, still steaming.",
+      "sfx": "tick"
+    },
+    {
+      "id": "wrong_3",
+      "scene": "wrong",
+      "speaker": "alex",
+      "text": "Wait... I just got here. Who made this?",
+      "sfx": "warn_beep",
+      "pitchBoost": 0.98
+    },
+    {
+      "id": "wrong_4",
+      "scene": "climax",
+      "speaker": "narrator",
+      "text": "Before I could move, a heavy wooden door down the dark hallway slowly clicked shut.",
+      "sfx": "thud"
+    },
+    {
+      "id": "note_1",
+      "scene": "climax",
+      "speaker": "narrator",
+      "text": "My hands shook as I spotted a folded note beside the mug.",
+      "sfx": "tick"
+    },
+    {
+      "id": "note_2",
+      "scene": "climax",
+      "speaker": "narrator",
+      "text": "I opened it, and the ink was still wet. YOU SHOULDN'T HAVE BOUGHT THIS HOUSE.",
+      "sfx": "boom"
+    },
+    {
+      "id": "note_3",
+      "scene": "climax",
+      "speaker": "alex",
+      "text": "Okay... who's messing with me? Is somebody in here?",
+      "sfx": "soft_drop",
+      "pitchBoost": 0.98
+    },
+    {
+      "id": "reveal_1",
+      "scene": "climax",
+      "speaker": "narrator",
+      "text": "I spun toward the grand staircase, and my heart completely stopped.",
+      "sfx": "boom"
+    },
+    {
+      "id": "reveal_2",
+      "scene": "climax",
+      "speaker": "narrator",
+      "text": "At the top of the stairs, half-hidden in the darkness, a tall figure stood completely still.",
+      "sfx": "soft_drop"
+    },
+    {
+      "id": "reveal_3",
+      "scene": "climax",
+      "speaker": "owner",
+      "text": "You're in my room.",
+      "sfx": "boom",
+      "pitchBoost": 0.92
+    },
+    {
+      "id": "reveal_4",
+      "scene": "finale",
+      "speaker": "narrator",
+      "text": "I froze at the bottom, and every light in the house snapped off.",
+      "sfx": "thud"
+    },
+    {
+      "id": "cliffhanger",
+      "scene": "finale",
+      "speaker": "narrator",
+      "text": "PART 2?",
+      "sfx": "boom"
+    }
+  ]
+}

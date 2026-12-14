@@ -1,0 +1,933 @@
+{
+  "fps": 30,
+  "sampleRate": 24000,
+  "durationInSeconds": 54.103,
+  "durationInFrames": 1624,
+  "voice": "am_adam",
+  "baseSpeed": 1.02,
+  "pitchSpeedFactor": 1.35,
+  "beatTimings": [
+    {
+      "id": "hook_1",
+      "scene": "hook",
+      "speaker": "narrator",
+      "text": "I bought the cheapest house in the entire city. And I quickly learned why nobody wanted it.",
+      "startFrame": 5,
+      "endFrame": 114,
+      "startSec": 0.16,
+      "endSec": 3.796
+    },
+    {
+      "id": "hook_2",
+      "scene": "hook",
+      "speaker": "narrator",
+      "text": "At the very end of this quiet suburban street stood a massive, forgotten mansion.",
+      "startFrame": 116,
+      "endFrame": 212,
+      "startSec": 3.871,
+      "endSec": 7.069
+    },
+    {
+      "id": "deal_1",
+      "scene": "deal",
+      "speaker": "narrator",
+      "text": "The paint was faded and the yard was overgrown, yet the agent couldn't wait to hand over the keys.",
+      "startFrame": 214,
+      "endFrame": 336,
+      "startSec": 7.144,
+      "endSec": 11.216
+    },
+    {
+      "id": "deal_2",
+      "scene": "deal",
+      "speaker": "agent",
+      "text": "Congratulations. It's all yours. Just sign here.",
+      "startFrame": 339,
+      "endFrame": 397,
+      "startSec": 11.291,
+      "endSec": 13.248
+    },
+    {
+      "id": "deal_3",
+      "scene": "deal",
+      "speaker": "alex",
+      "text": "Seriously? This place costs less than a tiny apartment? Best deal in town!",
+      "startFrame": 400,
+      "endFrame": 494,
+      "startSec": 13.323,
+      "endSec": 16.456
+    },
+    {
+      "id": "impressions_1",
+      "scene": "impressions",
+      "speaker": "narrator",
+      "text": "Inside, the grand hall stretched two stories high beneath a dusty chandelier.",
+      "startFrame": 496,
+      "endFrame": 591,
+      "startSec": 16.531,
+      "endSec": 19.712
+    },
+    {
+      "id": "impressions_2",
+      "scene": "impressions",
+      "speaker": "narrator",
+      "text": "The house was old, dusty, and completely empty. Or at least, that's what I thought.",
+      "startFrame": 594,
+      "endFrame": 690,
+      "startSec": 19.787,
+      "endSec": 23.003
+    },
+    {
+      "id": "impressions_3",
+      "scene": "impressions",
+      "speaker": "narrator",
+      "text": "Furniture was draped in white sheets, and old paintings watched from the walls.",
+      "startFrame": 692,
+      "endFrame": 783,
+      "startSec": 23.078,
+      "endSec": 26.106
+    },
+    {
+      "id": "wrong_1",
+      "scene": "wrong",
+      "speaker": "narrator",
+      "text": "Then I walked into the kitchen and stopped dead in my tracks.",
+      "startFrame": 785,
+      "endFrame": 852,
+      "startSec": 26.181,
+      "endSec": 28.409
+    },
+    {
+      "id": "wrong_2",
+      "scene": "wrong",
+      "speaker": "narrator",
+      "text": "On the dining table sat a fresh cup of coffee, still steaming.",
+      "startFrame": 855,
+      "endFrame": 925,
+      "startSec": 28.484,
+      "endSec": 30.846
+    },
+    {
+      "id": "wrong_3",
+      "scene": "wrong",
+      "speaker": "alex",
+      "text": "Wait... I just got here. Who made this?",
+      "startFrame": 928,
+      "endFrame": 971,
+      "startSec": 30.921,
+      "endSec": 32.377
+    },
+    {
+      "id": "wrong_4",
+      "scene": "climax",
+      "speaker": "narrator",
+      "text": "Before I could move, a heavy wooden door down the dark hallway slowly clicked shut.",
+      "startFrame": 974,
+      "endFrame": 1071,
+      "startSec": 32.452,
+      "endSec": 35.701
+    },
+    {
+      "id": "note_1",
+      "scene": "climax",
+      "speaker": "narrator",
+      "text": "My hands shook as I spotted a folded note beside the mug.",
+      "startFrame": 1073,
+      "endFrame": 1145,
+      "startSec": 35.776,
+      "endSec": 38.168
+    },
+    {
+      "id": "note_2",
+      "scene": "climax",
+      "speaker": "narrator",
+      "text": "I opened it, and the ink was still wet. YOU SHOULDN'T HAVE BOUGHT THIS HOUSE.",
+      "startFrame": 1147,
+      "endFrame": 1227,
+      "startSec": 38.243,
+      "endSec": 40.886
+    },
+    {
+      "id": "note_3",
+      "scene": "climax",
+      "speaker": "alex",
+      "text": "Okay... who's messing with me? Is somebody in here?",
+      "startFrame": 1229,
+      "endFrame": 1292,
+      "startSec": 40.961,
+      "endSec": 43.06
+    },
+    {
+      "id": "reveal_1",
+      "scene": "climax",
+      "speaker": "narrator",
+      "text": "I spun toward the grand staircase, and my heart completely stopped.",
+      "startFrame": 1294,
+      "endFrame": 1376,
+      "startSec": 43.135,
+      "endSec": 45.856
+    },
+    {
+      "id": "reveal_2",
+      "scene": "climax",
+      "speaker": "narrator",
+      "text": "At the top of the stairs, half-hidden in the darkness, a tall figure stood completely still.",
+      "startFrame": 1378,
+      "endFrame": 1481,
+      "startSec": 45.931,
+      "endSec": 49.362
+    },
+    {
+      "id": "reveal_3",
+      "scene": "climax",
+      "speaker": "owner",
+      "text": "You're in my room.",
+      "startFrame": 1483,
+      "endFrame": 1508,
+      "startSec": 49.437,
+      "endSec": 50.257
+    },
+    {
+      "id": "reveal_4",
+      "scene": "finale",
+      "speaker": "narrator",
+      "text": "I froze at the bottom, and every light in the house snapped off.",
+      "startFrame": 1510,
+      "endFrame": 1578,
+      "startSec": 50.332,
+      "endSec": 52.594
+    },
+    {
+      "id": "cliffhanger",
+      "scene": "finale",
+      "speaker": "narrator",
+      "text": "PART 2?",
+      "startFrame": 1580,
+      "endFrame": 1597,
+      "startSec": 52.669,
+      "endSec": 53.228
+    }
+  ],
+  "captions": [
+    {
+      "text": "I bought",
+      "startFrame": 5,
+      "endFrame": 15,
+      "highlight": false
+    },
+    {
+      "text": "the cheapest",
+      "startFrame": 15,
+      "endFrame": 31,
+      "highlight": false
+    },
+    {
+      "text": "house in",
+      "startFrame": 31,
+      "endFrame": 41,
+      "highlight": false
+    },
+    {
+      "text": "the entire city.",
+      "startFrame": 41,
+      "endFrame": 62,
+      "highlight": false
+    },
+    {
+      "text": "And I quickly",
+      "startFrame": 62,
+      "endFrame": 78,
+      "highlight": false
+    },
+    {
+      "text": "learned why",
+      "startFrame": 78,
+      "endFrame": 92,
+      "highlight": false
+    },
+    {
+      "text": "nobody wanted",
+      "startFrame": 92,
+      "endFrame": 110,
+      "highlight": false
+    },
+    {
+      "text": "it.",
+      "startFrame": 110,
+      "endFrame": 114,
+      "highlight": false
+    },
+    {
+      "text": "At the very",
+      "startFrame": 116,
+      "endFrame": 129,
+      "highlight": false
+    },
+    {
+      "text": "end of",
+      "startFrame": 129,
+      "endFrame": 136,
+      "highlight": false
+    },
+    {
+      "text": "this quiet",
+      "startFrame": 136,
+      "endFrame": 149,
+      "highlight": false
+    },
+    {
+      "text": "suburban street",
+      "startFrame": 149,
+      "endFrame": 168,
+      "highlight": false
+    },
+    {
+      "text": "stood a",
+      "startFrame": 168,
+      "endFrame": 177,
+      "highlight": false
+    },
+    {
+      "text": "massive,",
+      "startFrame": 177,
+      "endFrame": 188,
+      "highlight": false
+    },
+    {
+      "text": "forgotten",
+      "startFrame": 188,
+      "endFrame": 201,
+      "highlight": false
+    },
+    {
+      "text": "mansion.",
+      "startFrame": 201,
+      "endFrame": 212,
+      "highlight": false
+    },
+    {
+      "text": "The paint was",
+      "startFrame": 214,
+      "endFrame": 231,
+      "highlight": false
+    },
+    {
+      "text": "faded and",
+      "startFrame": 231,
+      "endFrame": 243,
+      "highlight": false
+    },
+    {
+      "text": "the yard was",
+      "startFrame": 243,
+      "endFrame": 259,
+      "highlight": false
+    },
+    {
+      "text": "overgrown, yet",
+      "startFrame": 259,
+      "endFrame": 278,
+      "highlight": false
+    },
+    {
+      "text": "the agent",
+      "startFrame": 278,
+      "endFrame": 291,
+      "highlight": false
+    },
+    {
+      "text": "couldn't wait",
+      "startFrame": 291,
+      "endFrame": 309,
+      "highlight": false
+    },
+    {
+      "text": "to hand over",
+      "startFrame": 309,
+      "endFrame": 324,
+      "highlight": false
+    },
+    {
+      "text": "the keys.",
+      "startFrame": 324,
+      "endFrame": 336,
+      "highlight": false
+    },
+    {
+      "text": "Congratulations.",
+      "startFrame": 339,
+      "endFrame": 361,
+      "highlight": false
+    },
+    {
+      "text": "It's all",
+      "startFrame": 361,
+      "endFrame": 371,
+      "highlight": false
+    },
+    {
+      "text": "yours. Just",
+      "startFrame": 371,
+      "endFrame": 385,
+      "highlight": false
+    },
+    {
+      "text": "sign here.",
+      "startFrame": 385,
+      "endFrame": 397,
+      "highlight": false
+    },
+    {
+      "text": "Seriously? This",
+      "startFrame": 400,
+      "endFrame": 421,
+      "highlight": false
+    },
+    {
+      "text": "place costs",
+      "startFrame": 421,
+      "endFrame": 436,
+      "highlight": false
+    },
+    {
+      "text": "less than",
+      "startFrame": 436,
+      "endFrame": 448,
+      "highlight": false
+    },
+    {
+      "text": "a tiny apartment?",
+      "startFrame": 448,
+      "endFrame": 471,
+      "highlight": false
+    },
+    {
+      "text": "Best deal",
+      "startFrame": 471,
+      "endFrame": 483,
+      "highlight": false
+    },
+    {
+      "text": "in town!",
+      "startFrame": 483,
+      "endFrame": 494,
+      "highlight": false
+    },
+    {
+      "text": "Inside, the",
+      "startFrame": 496,
+      "endFrame": 510,
+      "highlight": false
+    },
+    {
+      "text": "grand hall",
+      "startFrame": 510,
+      "endFrame": 523,
+      "highlight": false
+    },
+    {
+      "text": "stretched two",
+      "startFrame": 523,
+      "endFrame": 541,
+      "highlight": false
+    },
+    {
+      "text": "stories high",
+      "startFrame": 541,
+      "endFrame": 557,
+      "highlight": false
+    },
+    {
+      "text": "beneath a",
+      "startFrame": 557,
+      "endFrame": 568,
+      "highlight": false
+    },
+    {
+      "text": "dusty",
+      "startFrame": 568,
+      "endFrame": 575,
+      "highlight": false
+    },
+    {
+      "text": "chandelier.",
+      "startFrame": 575,
+      "endFrame": 591,
+      "highlight": false
+    },
+    {
+      "text": "The house was",
+      "startFrame": 594,
+      "endFrame": 609,
+      "highlight": false
+    },
+    {
+      "text": "old, dusty,",
+      "startFrame": 609,
+      "endFrame": 623,
+      "highlight": false
+    },
+    {
+      "text": "and completely",
+      "startFrame": 623,
+      "endFrame": 641,
+      "highlight": false
+    },
+    {
+      "text": "empty. Or",
+      "startFrame": 641,
+      "endFrame": 652,
+      "highlight": false
+    },
+    {
+      "text": "at least, that's",
+      "startFrame": 652,
+      "endFrame": 672,
+      "highlight": false
+    },
+    {
+      "text": "what I",
+      "startFrame": 672,
+      "endFrame": 679,
+      "highlight": false
+    },
+    {
+      "text": "thought.",
+      "startFrame": 679,
+      "endFrame": 690,
+      "highlight": false
+    },
+    {
+      "text": "Furniture was",
+      "startFrame": 692,
+      "endFrame": 709,
+      "highlight": false
+    },
+    {
+      "text": "draped in",
+      "startFrame": 709,
+      "endFrame": 719,
+      "highlight": false
+    },
+    {
+      "text": "white sheets,",
+      "startFrame": 719,
+      "endFrame": 736,
+      "highlight": false
+    },
+    {
+      "text": "and old paintings",
+      "startFrame": 736,
+      "endFrame": 756,
+      "highlight": false
+    },
+    {
+      "text": "watched from",
+      "startFrame": 756,
+      "endFrame": 771,
+      "highlight": false
+    },
+    {
+      "text": "the walls.",
+      "startFrame": 771,
+      "endFrame": 783,
+      "highlight": false
+    },
+    {
+      "text": "Then I",
+      "startFrame": 785,
+      "endFrame": 792,
+      "highlight": false
+    },
+    {
+      "text": "walked into",
+      "startFrame": 792,
+      "endFrame": 805,
+      "highlight": false
+    },
+    {
+      "text": "the kitchen and",
+      "startFrame": 805,
+      "endFrame": 823,
+      "highlight": false
+    },
+    {
+      "text": "stopped dead",
+      "startFrame": 823,
+      "endFrame": 838,
+      "highlight": false
+    },
+    {
+      "text": "in my tracks.",
+      "startFrame": 838,
+      "endFrame": 852,
+      "highlight": false
+    },
+    {
+      "text": "On the dining",
+      "startFrame": 855,
+      "endFrame": 870,
+      "highlight": false
+    },
+    {
+      "text": "table sat",
+      "startFrame": 870,
+      "endFrame": 881,
+      "highlight": false
+    },
+    {
+      "text": "a fresh cup",
+      "startFrame": 881,
+      "endFrame": 893,
+      "highlight": false
+    },
+    {
+      "text": "of coffee, still",
+      "startFrame": 893,
+      "endFrame": 913,
+      "highlight": false
+    },
+    {
+      "text": "steaming.",
+      "startFrame": 913,
+      "endFrame": 925,
+      "highlight": false
+    },
+    {
+      "text": "Wait... I",
+      "startFrame": 928,
+      "endFrame": 939,
+      "highlight": false
+    },
+    {
+      "text": "just got",
+      "startFrame": 939,
+      "endFrame": 948,
+      "highlight": false
+    },
+    {
+      "text": "here. Who",
+      "startFrame": 948,
+      "endFrame": 959,
+      "highlight": false
+    },
+    {
+      "text": "made this?",
+      "startFrame": 959,
+      "endFrame": 971,
+      "highlight": false
+    },
+    {
+      "text": "Before I",
+      "startFrame": 974,
+      "endFrame": 983,
+      "highlight": false
+    },
+    {
+      "text": "could move,",
+      "startFrame": 983,
+      "endFrame": 998,
+      "highlight": false
+    },
+    {
+      "text": "a heavy wooden",
+      "startFrame": 998,
+      "endFrame": 1015,
+      "highlight": false
+    },
+    {
+      "text": "door down",
+      "startFrame": 1015,
+      "endFrame": 1026,
+      "highlight": false
+    },
+    {
+      "text": "the dark hallway",
+      "startFrame": 1026,
+      "endFrame": 1046,
+      "highlight": false
+    },
+    {
+      "text": "slowly clicked",
+      "startFrame": 1046,
+      "endFrame": 1064,
+      "highlight": false
+    },
+    {
+      "text": "shut.",
+      "startFrame": 1064,
+      "endFrame": 1071,
+      "highlight": false
+    },
+    {
+      "text": "My hands shook",
+      "startFrame": 1073,
+      "endFrame": 1092,
+      "highlight": false
+    },
+    {
+      "text": "as I",
+      "startFrame": 1092,
+      "endFrame": 1097,
+      "highlight": false
+    },
+    {
+      "text": "spotted a",
+      "startFrame": 1097,
+      "endFrame": 1109,
+      "highlight": false
+    },
+    {
+      "text": "folded note",
+      "startFrame": 1109,
+      "endFrame": 1125,
+      "highlight": false
+    },
+    {
+      "text": "beside the",
+      "startFrame": 1125,
+      "endFrame": 1139,
+      "highlight": false
+    },
+    {
+      "text": "mug.",
+      "startFrame": 1139,
+      "endFrame": 1145,
+      "highlight": false
+    },
+    {
+      "text": "I opened",
+      "startFrame": 1147,
+      "endFrame": 1156,
+      "highlight": false
+    },
+    {
+      "text": "it, and",
+      "startFrame": 1156,
+      "endFrame": 1164,
+      "highlight": false
+    },
+    {
+      "text": "the ink was",
+      "startFrame": 1164,
+      "endFrame": 1175,
+      "highlight": false
+    },
+    {
+      "text": "still wet.",
+      "startFrame": 1175,
+      "endFrame": 1186,
+      "highlight": false
+    },
+    {
+      "text": "YOU",
+      "startFrame": 1186,
+      "endFrame": 1190,
+      "highlight": true
+    },
+    {
+      "text": "SHOULDN'T",
+      "startFrame": 1190,
+      "endFrame": 1201,
+      "highlight": true
+    },
+    {
+      "text": "HAVE",
+      "startFrame": 1201,
+      "endFrame": 1206,
+      "highlight": true
+    },
+    {
+      "text": "BOUGHT",
+      "startFrame": 1206,
+      "endFrame": 1214,
+      "highlight": true
+    },
+    {
+      "text": "THIS",
+      "startFrame": 1214,
+      "endFrame": 1219,
+      "highlight": true
+    },
+    {
+      "text": "HOUSE.",
+      "startFrame": 1219,
+      "endFrame": 1227,
+      "highlight": true
+    },
+    {
+      "text": "Okay... who's",
+      "startFrame": 1229,
+      "endFrame": 1246,
+      "highlight": false
+    },
+    {
+      "text": "messing with",
+      "startFrame": 1246,
+      "endFrame": 1263,
+      "highlight": false
+    },
+    {
+      "text": "me? Is",
+      "startFrame": 1263,
+      "endFrame": 1270,
+      "highlight": false
+    },
+    {
+      "text": "somebody in",
+      "startFrame": 1270,
+      "endFrame": 1284,
+      "highlight": false
+    },
+    {
+      "text": "here?",
+      "startFrame": 1284,
+      "endFrame": 1292,
+      "highlight": false
+    },
+    {
+      "text": "I spun",
+      "startFrame": 1294,
+      "endFrame": 1301,
+      "highlight": false
+    },
+    {
+      "text": "toward the",
+      "startFrame": 1301,
+      "endFrame": 1314,
+      "highlight": false
+    },
+    {
+      "text": "grand",
+      "startFrame": 1314,
+      "endFrame": 1321,
+      "highlight": false
+    },
+    {
+      "text": "staircase, and",
+      "startFrame": 1321,
+      "endFrame": 1340,
+      "highlight": false
+    },
+    {
+      "text": "my heart",
+      "startFrame": 1340,
+      "endFrame": 1350,
+      "highlight": false
+    },
+    {
+      "text": "completely",
+      "startFrame": 1350,
+      "endFrame": 1364,
+      "highlight": false
+    },
+    {
+      "text": "stopped.",
+      "startFrame": 1364,
+      "endFrame": 1376,
+      "highlight": false
+    },
+    {
+      "text": "At the top",
+      "startFrame": 1378,
+      "endFrame": 1389,
+      "highlight": false
+    },
+    {
+      "text": "of the stairs,",
+      "startFrame": 1389,
+      "endFrame": 1405,
+      "highlight": false
+    },
+    {
+      "text": "half-hidden in",
+      "startFrame": 1405,
+      "endFrame": 1422,
+      "highlight": false
+    },
+    {
+      "text": "the darkness, a",
+      "startFrame": 1422,
+      "endFrame": 1439,
+      "highlight": false
+    },
+    {
+      "text": "tall figure",
+      "startFrame": 1439,
+      "endFrame": 1453,
+      "highlight": false
+    },
+    {
+      "text": "stood",
+      "startFrame": 1453,
+      "endFrame": 1459,
+      "highlight": false
+    },
+    {
+      "text": "completely",
+      "startFrame": 1459,
+      "endFrame": 1473,
+      "highlight": false
+    },
+    {
+      "text": "still.",
+      "startFrame": 1473,
+      "endFrame": 1481,
+      "highlight": false
+    },
+    {
+      "text": "You're in",
+      "startFrame": 1483,
+      "endFrame": 1496,
+      "highlight": false
+    },
+    {
+      "text": "my room.",
+      "startFrame": 1496,
+      "endFrame": 1508,
+      "highlight": false
+    },
+    {
+      "text": "I froze",
+      "startFrame": 1510,
+      "endFrame": 1518,
+      "highlight": false
+    },
+    {
+      "text": "at the bottom,",
+      "startFrame": 1518,
+      "endFrame": 1533,
+      "highlight": false
+    },
+    {
+      "text": "and every light",
+      "startFrame": 1533,
+      "endFrame": 1550,
+      "highlight": false
+    },
+    {
+      "text": "in the house",
+      "startFrame": 1550,
+      "endFrame": 1563,
+      "highlight": false
+    },
+    {
+      "text": "snapped off.",
+      "startFrame": 1563,
+      "endFrame": 1578,
+      "highlight": false
+    },
+    {
+      "text": "PART",
+      "startFrame": 1580,
+      "endFrame": 1591,
+      "highlight": true
+    },
+    {
+      "text": "2?",
+      "startFrame": 1591,
+      "endFrame": 1597,
+      "highlight": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "fps": 30,
+  "sampleRate": 24000,
+  "durationInSeconds": 18.0,
+  "durationInFrames": 540,
+  "voice": "am_adam",
+  "baseSpeed": 1.02,
+  "pitchSpeedFactor": 1.35,
+  "beatTimings": [
+    {"id": "hook_1", "scene": "hook", "speaker": "narrator", "text": "Principal banned phones, so I hacked his smartboard instead.", "startFrame": 0, "endFrame": 90, "startSec": 0.0, "endSec": 3.0},
+    {"id": "esc_1", "scene": "escalation", "speaker": "rival", "text": "Hand over your phone right now, Leo. Zero exceptions.", "startFrame": 90, "endFrame": 180, "startSec": 3.0, "endSec": 6.0},
+    {"id": "esc_2", "scene": "escalation", "speaker": "mc", "text": "Relax, Principal. Check your own desk drawer first.", "startFrame": 180, "endFrame": 270, "startSec": 6.0, "endSec": 9.0},
+    {"id": "conf_1", "scene": "confrontation", "speaker": "narrator", "text": "The whole class leaned forward as the smartboard flickered on.", "startFrame": 270, "endFrame": 360, "startSec": 9.0, "endSec": 12.0},
+    {"id": "conf_2", "scene": "confrontation", "speaker": "rival", "text": "WAIT—WHY IS MY SECRET GAMING ACCOUNT ON THE BIG SCREEN?!", "startFrame": 360, "endFrame": 450, "startSec": 12.0, "endSec": 15.0},
+    {"id": "fin_1", "scene": "finale", "speaker": "mc", "text": "Looks like you broke your own rule at 2 AM, sir.", "startFrame": 450, "endFrame": 540, "startSec": 15.0, "endSec": 18.0}
+  ],
+  "captions": [
+    {"text": "Principal banned phones,", "startFrame": 0, "endFrame": 45, "highlight": false},
+    {"text": "so I hacked his smartboard.", "startFrame": 45, "endFrame": 90, "highlight": true},
+    {"text": "Hand over your phone", "startFrame": 90, "endFrame": 135, "highlight": false},
+    {"text": "right now, Leo.", "startFrame": 135, "endFrame": 180, "highlight": true},
+    {"text": "Check your own desk drawer.", "startFrame": 180, "endFrame": 270, "highlight": true},
+    {"text": "The smartboard flickered on.", "startFrame": 270, "endFrame": 360, "highlight": false},
+    {"text": "MY SECRET GAMING ACCOUNT?!", "startFrame": 360, "endFrame": 450, "highlight": true},
+    {"text": "You broke your own rule.", "startFrame": 450, "endFrame": 540, "highlight": true}
+  ]
+}

@@ -1,0 +1,711 @@
+{
+  "fps": 30,
+  "sampleRate": 24000,
+  "durationInSeconds": 41.14,
+  "durationInFrames": 1235,
+  "voice": "am_adam",
+  "baseSpeed": 1.02,
+  "pitchSpeedFactor": 1.35,
+  "beatTimings": [
+    {
+      "id": "hook_1",
+      "scene": "hook",
+      "speaker": "narrator",
+      "text": "At midnight, my girlfriend read my secret text: Keep it hot, I'm sneaking over for those buns.",
+      "startFrame": 5,
+      "endFrame": 127,
+      "startSec": 0.16,
+      "endSec": 4.237
+    },
+    {
+      "id": "hook_2",
+      "scene": "hook",
+      "speaker": "narrator",
+      "text": "She kicked my bedroom door open, caught me sneaking out, and completely lost her mind.",
+      "startFrame": 129,
+      "endFrame": 233,
+      "startSec": 4.312,
+      "endSec": 7.78
+    },
+    {
+      "id": "confront_1",
+      "scene": "confront",
+      "speaker": "maya",
+      "text": "WHO IS SHE?! Who are you sneaking out to see at midnight?!",
+      "startFrame": 236,
+      "endFrame": 288,
+      "startSec": 7.855,
+      "endSec": 9.609
+    },
+    {
+      "id": "confront_2",
+      "scene": "confront",
+      "speaker": "leo",
+      "text": "Babe, wait! It's NOT what you think! Let me explain!",
+      "startFrame": 291,
+      "endFrame": 346,
+      "startSec": 9.684,
+      "endSec": 11.529
+    },
+    {
+      "id": "chase_1",
+      "scene": "chase",
+      "speaker": "narrator",
+      "text": "I bolted out into the dark street, with Maya sprinting furiously right behind me.",
+      "startFrame": 348,
+      "endFrame": 447,
+      "startSec": 11.604,
+      "endSec": 14.901
+    },
+    {
+      "id": "chase_2",
+      "scene": "chase",
+      "speaker": "maya",
+      "text": "Stop running! Show me where you're going RIGHT NOW!",
+      "startFrame": 449,
+      "endFrame": 497,
+      "startSec": 14.976,
+      "endSec": 16.58
+    },
+    {
+      "id": "arrival_1",
+      "scene": "arrival",
+      "speaker": "narrator",
+      "text": "We skidded to a stop behind the town bakery, where a warm golden light was glowing.",
+      "startFrame": 500,
+      "endFrame": 602,
+      "startSec": 16.655,
+      "endSec": 20.082
+    },
+    {
+      "id": "arrival_2",
+      "scene": "climax",
+      "speaker": "narrator",
+      "text": "Then the back door swung open, and out stepped six-foot-tall Chef Tony in an apron!",
+      "startFrame": 605,
+      "endFrame": 703,
+      "startSec": 20.157,
+      "endSec": 23.435
+    },
+    {
+      "id": "reveal_1",
+      "scene": "climax",
+      "speaker": "chef",
+      "text": "Yo Leo! Just pulled these bad boys out! Hot, glazed, and extra thick!",
+      "startFrame": 705,
+      "endFrame": 803,
+      "startSec": 23.51,
+      "endSec": 26.762
+    },
+    {
+      "id": "reveal_2",
+      "scene": "climax",
+      "speaker": "narrator",
+      "text": "Maya froze dead in her tracks, staring at the giant steaming tray in his hands.",
+      "startFrame": 805,
+      "endFrame": 900,
+      "startSec": 26.837,
+      "endSec": 30.005
+    },
+    {
+      "id": "twist_1",
+      "scene": "finale",
+      "speaker": "leo",
+      "text": "Surprise! Happy anniversary! They only bake the secret glaze batch at midnight!",
+      "startFrame": 902,
+      "endFrame": 999,
+      "startSec": 30.08,
+      "endSec": 33.289
+    },
+    {
+      "id": "twist_2",
+      "scene": "finale",
+      "speaker": "maya",
+      "text": "Wait... the buns were ACTUAL cinnamon rolls?! I almost called the cops!",
+      "startFrame": 1001,
+      "endFrame": 1079,
+      "startSec": 33.364,
+      "endSec": 35.969
+    },
+    {
+      "id": "twist_3",
+      "scene": "finale",
+      "speaker": "chef",
+      "text": "Don't worry ma'am, Leo orders extra glaze from me EVERY single Friday!",
+      "startFrame": 1081,
+      "endFrame": 1180,
+      "startSec": 36.044,
+      "endSec": 39.35
+    },
+    {
+      "id": "ending_1",
+      "scene": "finale",
+      "speaker": "maya",
+      "text": "WAIT... EVERY FRIDAY?!",
+      "startFrame": 1183,
+      "endFrame": 1208,
+      "startSec": 39.425,
+      "endSec": 40.265
+    }
+  ],
+  "captions": [
+    {
+      "text": "At midnight, my",
+      "startFrame": 5,
+      "endFrame": 25,
+      "highlight": false
+    },
+    {
+      "text": "girlfriend read",
+      "startFrame": 25,
+      "endFrame": 47,
+      "highlight": false
+    },
+    {
+      "text": "my secret text:",
+      "startFrame": 47,
+      "endFrame": 68,
+      "highlight": false
+    },
+    {
+      "text": "Keep it",
+      "startFrame": 68,
+      "endFrame": 77,
+      "highlight": false
+    },
+    {
+      "text": "hot, I'm",
+      "startFrame": 77,
+      "endFrame": 88,
+      "highlight": false
+    },
+    {
+      "text": "sneaking over",
+      "startFrame": 88,
+      "endFrame": 107,
+      "highlight": false
+    },
+    {
+      "text": "for those buns.",
+      "startFrame": 107,
+      "endFrame": 127,
+      "highlight": false
+    },
+    {
+      "text": "She kicked",
+      "startFrame": 129,
+      "endFrame": 142,
+      "highlight": false
+    },
+    {
+      "text": "my bedroom door",
+      "startFrame": 142,
+      "endFrame": 161,
+      "highlight": false
+    },
+    {
+      "text": "open, caught",
+      "startFrame": 161,
+      "endFrame": 177,
+      "highlight": false
+    },
+    {
+      "text": "me sneaking",
+      "startFrame": 177,
+      "endFrame": 191,
+      "highlight": false
+    },
+    {
+      "text": "out, and",
+      "startFrame": 191,
+      "endFrame": 202,
+      "highlight": false
+    },
+    {
+      "text": "completely lost",
+      "startFrame": 202,
+      "endFrame": 222,
+      "highlight": false
+    },
+    {
+      "text": "her mind.",
+      "startFrame": 222,
+      "endFrame": 233,
+      "highlight": false
+    },
+    {
+      "text": "WHO",
+      "startFrame": 236,
+      "endFrame": 239,
+      "highlight": true
+    },
+    {
+      "text": "IS",
+      "startFrame": 239,
+      "endFrame": 241,
+      "highlight": true
+    },
+    {
+      "text": "SHE?!",
+      "startFrame": 241,
+      "endFrame": 247,
+      "highlight": true
+    },
+    {
+      "text": "Who are",
+      "startFrame": 247,
+      "endFrame": 254,
+      "highlight": false
+    },
+    {
+      "text": "you sneaking",
+      "startFrame": 254,
+      "endFrame": 266,
+      "highlight": false
+    },
+    {
+      "text": "out to",
+      "startFrame": 266,
+      "endFrame": 271,
+      "highlight": false
+    },
+    {
+      "text": "see at",
+      "startFrame": 271,
+      "endFrame": 277,
+      "highlight": false
+    },
+    {
+      "text": "midnight?!",
+      "startFrame": 277,
+      "endFrame": 288,
+      "highlight": false
+    },
+    {
+      "text": "Babe, wait!",
+      "startFrame": 291,
+      "endFrame": 303,
+      "highlight": false
+    },
+    {
+      "text": "It's",
+      "startFrame": 303,
+      "endFrame": 309,
+      "highlight": false
+    },
+    {
+      "text": "NOT",
+      "startFrame": 309,
+      "endFrame": 312,
+      "highlight": true
+    },
+    {
+      "text": "what you",
+      "startFrame": 312,
+      "endFrame": 321,
+      "highlight": false
+    },
+    {
+      "text": "think! Let",
+      "startFrame": 321,
+      "endFrame": 333,
+      "highlight": false
+    },
+    {
+      "text": "me explain!",
+      "startFrame": 333,
+      "endFrame": 346,
+      "highlight": false
+    },
+    {
+      "text": "I bolted",
+      "startFrame": 348,
+      "endFrame": 358,
+      "highlight": false
+    },
+    {
+      "text": "out into",
+      "startFrame": 358,
+      "endFrame": 368,
+      "highlight": false
+    },
+    {
+      "text": "the dark street,",
+      "startFrame": 368,
+      "endFrame": 389,
+      "highlight": false
+    },
+    {
+      "text": "with Maya",
+      "startFrame": 389,
+      "endFrame": 400,
+      "highlight": false
+    },
+    {
+      "text": "sprinting",
+      "startFrame": 400,
+      "endFrame": 414,
+      "highlight": false
+    },
+    {
+      "text": "furiously right",
+      "startFrame": 414,
+      "endFrame": 434,
+      "highlight": false
+    },
+    {
+      "text": "behind me.",
+      "startFrame": 434,
+      "endFrame": 447,
+      "highlight": false
+    },
+    {
+      "text": "Stop running!",
+      "startFrame": 449,
+      "endFrame": 463,
+      "highlight": false
+    },
+    {
+      "text": "Show me",
+      "startFrame": 463,
+      "endFrame": 469,
+      "highlight": false
+    },
+    {
+      "text": "where you're",
+      "startFrame": 469,
+      "endFrame": 482,
+      "highlight": false
+    },
+    {
+      "text": "going",
+      "startFrame": 482,
+      "endFrame": 487,
+      "highlight": false
+    },
+    {
+      "text": "RIGHT",
+      "startFrame": 487,
+      "endFrame": 493,
+      "highlight": true
+    },
+    {
+      "text": "NOW!",
+      "startFrame": 493,
+      "endFrame": 497,
+      "highlight": true
+    },
+    {
+      "text": "We skidded",
+      "startFrame": 500,
+      "endFrame": 513,
+      "highlight": false
+    },
+    {
+      "text": "to a stop",
+      "startFrame": 513,
+      "endFrame": 524,
+      "highlight": false
+    },
+    {
+      "text": "behind the",
+      "startFrame": 524,
+      "endFrame": 537,
+      "highlight": false
+    },
+    {
+      "text": "town bakery,",
+      "startFrame": 537,
+      "endFrame": 554,
+      "highlight": false
+    },
+    {
+      "text": "where a",
+      "startFrame": 554,
+      "endFrame": 563,
+      "highlight": false
+    },
+    {
+      "text": "warm golden",
+      "startFrame": 563,
+      "endFrame": 578,
+      "highlight": false
+    },
+    {
+      "text": "light was",
+      "startFrame": 578,
+      "endFrame": 590,
+      "highlight": false
+    },
+    {
+      "text": "glowing.",
+      "startFrame": 590,
+      "endFrame": 602,
+      "highlight": false
+    },
+    {
+      "text": "Then the",
+      "startFrame": 605,
+      "endFrame": 615,
+      "highlight": false
+    },
+    {
+      "text": "back door",
+      "startFrame": 615,
+      "endFrame": 626,
+      "highlight": false
+    },
+    {
+      "text": "swung open,",
+      "startFrame": 626,
+      "endFrame": 640,
+      "highlight": false
+    },
+    {
+      "text": "and out stepped",
+      "startFrame": 640,
+      "endFrame": 659,
+      "highlight": false
+    },
+    {
+      "text": "six-foot-tall",
+      "startFrame": 659,
+      "endFrame": 677,
+      "highlight": false
+    },
+    {
+      "text": "Chef Tony",
+      "startFrame": 677,
+      "endFrame": 689,
+      "highlight": false
+    },
+    {
+      "text": "in an apron!",
+      "startFrame": 689,
+      "endFrame": 703,
+      "highlight": false
+    },
+    {
+      "text": "Yo Leo!",
+      "startFrame": 705,
+      "endFrame": 716,
+      "highlight": false
+    },
+    {
+      "text": "Just pulled",
+      "startFrame": 716,
+      "endFrame": 733,
+      "highlight": false
+    },
+    {
+      "text": "these bad",
+      "startFrame": 733,
+      "endFrame": 746,
+      "highlight": false
+    },
+    {
+      "text": "boys out!",
+      "startFrame": 746,
+      "endFrame": 760,
+      "highlight": false
+    },
+    {
+      "text": "Hot, glazed,",
+      "startFrame": 760,
+      "endFrame": 779,
+      "highlight": false
+    },
+    {
+      "text": "and extra thick!",
+      "startFrame": 779,
+      "endFrame": 803,
+      "highlight": false
+    },
+    {
+      "text": "Maya froze",
+      "startFrame": 805,
+      "endFrame": 818,
+      "highlight": false
+    },
+    {
+      "text": "dead in",
+      "startFrame": 818,
+      "endFrame": 827,
+      "highlight": false
+    },
+    {
+      "text": "her tracks,",
+      "startFrame": 827,
+      "endFrame": 842,
+      "highlight": false
+    },
+    {
+      "text": "staring at",
+      "startFrame": 842,
+      "endFrame": 855,
+      "highlight": false
+    },
+    {
+      "text": "the giant",
+      "startFrame": 855,
+      "endFrame": 867,
+      "highlight": false
+    },
+    {
+      "text": "steaming tray",
+      "startFrame": 867,
+      "endFrame": 884,
+      "highlight": false
+    },
+    {
+      "text": "in his hands.",
+      "startFrame": 884,
+      "endFrame": 900,
+      "highlight": false
+    },
+    {
+      "text": "Surprise! Happy",
+      "startFrame": 902,
+      "endFrame": 922,
+      "highlight": false
+    },
+    {
+      "text": "anniversary!",
+      "startFrame": 922,
+      "endFrame": 939,
+      "highlight": false
+    },
+    {
+      "text": "They only",
+      "startFrame": 939,
+      "endFrame": 951,
+      "highlight": false
+    },
+    {
+      "text": "bake the",
+      "startFrame": 951,
+      "endFrame": 960,
+      "highlight": false
+    },
+    {
+      "text": "secret glaze",
+      "startFrame": 960,
+      "endFrame": 976,
+      "highlight": false
+    },
+    {
+      "text": "batch at",
+      "startFrame": 976,
+      "endFrame": 986,
+      "highlight": false
+    },
+    {
+      "text": "midnight!",
+      "startFrame": 986,
+      "endFrame": 999,
+      "highlight": false
+    },
+    {
+      "text": "Wait... the",
+      "startFrame": 1001,
+      "endFrame": 1014,
+      "highlight": false
+    },
+    {
+      "text": "buns were",
+      "startFrame": 1014,
+      "endFrame": 1024,
+      "highlight": false
+    },
+    {
+      "text": "ACTUAL",
+      "startFrame": 1024,
+      "endFrame": 1032,
+      "highlight": true
+    },
+    {
+      "text": "cinnamon",
+      "startFrame": 1032,
+      "endFrame": 1043,
+      "highlight": false
+    },
+    {
+      "text": "rolls?! I",
+      "startFrame": 1043,
+      "endFrame": 1053,
+      "highlight": false
+    },
+    {
+      "text": "almost called",
+      "startFrame": 1053,
+      "endFrame": 1069,
+      "highlight": false
+    },
+    {
+      "text": "the cops!",
+      "startFrame": 1069,
+      "endFrame": 1079,
+      "highlight": false
+    },
+    {
+      "text": "Don't worry",
+      "startFrame": 1081,
+      "endFrame": 1098,
+      "highlight": false
+    },
+    {
+      "text": "ma'am, Leo",
+      "startFrame": 1098,
+      "endFrame": 1113,
+      "highlight": false
+    },
+    {
+      "text": "orders extra",
+      "startFrame": 1113,
+      "endFrame": 1132,
+      "highlight": false
+    },
+    {
+      "text": "glaze from",
+      "startFrame": 1132,
+      "endFrame": 1147,
+      "highlight": false
+    },
+    {
+      "text": "me",
+      "startFrame": 1147,
+      "endFrame": 1150,
+      "highlight": false
+    },
+    {
+      "text": "EVERY",
+      "startFrame": 1150,
+      "endFrame": 1159,
+      "highlight": true
+    },
+    {
+      "text": "single Friday!",
+      "startFrame": 1159,
+      "endFrame": 1180,
+      "highlight": false
+    },
+    {
+      "text": "WAIT...",
+      "startFrame": 1183,
+      "endFrame": 1192,
+      "highlight": true
+    },
+    {
+      "text": "EVERY",
+      "startFrame": 1192,
+      "endFrame": 1198,
+      "highlight": true
+    },
+    {
+      "text": "FRIDAY?!",
+      "startFrame": 1198,
+      "endFrame": 1208,
+      "highlight": true
+    }
+  ]
+}

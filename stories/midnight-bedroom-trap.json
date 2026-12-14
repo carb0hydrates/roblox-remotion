@@ -1,0 +1,116 @@
+{
+  "title": "Her Billionaire Dad Caught Me In Her Bedroom At Midnight",
+  "slug": "midnight-bedroom-trap",
+  "voice": "am_adam",
+  "baseSpeed": 1.02,
+  "pitchSpeedFactor": 1.35,
+  "beats": [
+    {
+      "id": "hook_1",
+      "scene": "hook",
+      "speaker": "narrator",
+      "text": "Her billionaire dad caught me in her bedroom at midnight.",
+      "sfx": "boom"
+    },
+    {
+      "id": "hook_2",
+      "scene": "hook",
+      "speaker": "sterling",
+      "text": "WHAT ARE YOU DOING IN MY DAUGHTER'S ROOM AT MIDNIGHT?!",
+      "sfx": "alarm",
+      "pitchBoost": 0.93
+    },
+    {
+      "id": "hook_3",
+      "scene": "hook",
+      "speaker": "chad",
+      "text": "Caught him red-handed, Mr. Sterling! Kick this broke skater out!",
+      "sfx": "pop",
+      "pitchBoost": 0.96
+    },
+    {
+      "id": "stakes_1",
+      "scene": "stakes",
+      "speaker": "elena",
+      "text": "Dad, stop! Ryan didn't sneak in—I begged him to come!",
+      "sfx": "warn_beep",
+      "pitchBoost": 1.07
+    },
+    {
+      "id": "stakes_2",
+      "scene": "stakes",
+      "speaker": "sterling",
+      "text": "Security! Toss him out the front gates and lock the mansion!",
+      "sfx": "thud",
+      "pitchBoost": 0.93
+    },
+    {
+      "id": "turn_1",
+      "scene": "turn",
+      "speaker": "ryan",
+      "text": "Relax, Mr. Sterling. Before you ban me, check your own desk.",
+      "sfx": "chime",
+      "pitchBoost": 1.04
+    },
+    {
+      "id": "flashback_1",
+      "scene": "flashback",
+      "speaker": "narrator",
+      "text": "Ten minutes earlier, Chad snuck into Sterling's hallway to steal exam answers.",
+      "sfx": "pop"
+    },
+    {
+      "id": "flashback_2",
+      "scene": "flashback",
+      "speaker": "narrator",
+      "text": "Elena called me upstairs—not for romance, but to lock the backup drive.",
+      "sfx": "scan"
+    },
+    {
+      "id": "confront_1",
+      "scene": "confront",
+      "speaker": "ryan",
+      "text": "Your safe's open, sir. And guess whose backpack has your golden drive?",
+      "sfx": "chime",
+      "pitchBoost": 1.05
+    },
+    {
+      "id": "climax_1",
+      "scene": "climax",
+      "speaker": "narrator",
+      "text": "Security unzipped Chad's bag, and Sterling's glowing gold drive dropped right out!",
+      "sfx": "siren_short"
+    },
+    {
+      "id": "climax_2",
+      "scene": "climax",
+      "speaker": "chad",
+      "text": "WAIT NO! HE PLANTED THAT! YOU CAN'T BAN ME FROM THE MANSION!",
+      "sfx": "alarm_mayor",
+      "pitchBoost": 0.94
+    },
+    {
+      "id": "climax_3",
+      "scene": "climax",
+      "speaker": "sterling",
+      "text": "My own security cameras don't lie, Chad. Guards, throw him out!",
+      "sfx": "boom",
+      "pitchBoost": 0.92
+    },
+    {
+      "id": "finale_1",
+      "scene": "finale",
+      "speaker": "narrator",
+      "text": "Security marched Chad straight to the curb while the whole squad cheered.",
+      "sfx": "finale_swell"
+    },
+    {
+      "id": "finale_2",
+      "scene": "finale",
+      "speaker": "ryan",
+      "text": "Next time you snitch on me at midnight, zip your own backpack first.",
+      "sfx": "pop",
+      "pitchBoost": 1.04
+    }
+  ]
+}

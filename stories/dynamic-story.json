@@ -1,0 +1,11 @@
+{
+  "title": "Principal Banned Phones, So I Hacked His Smartboard",
+  "beats": [
+    {"id": "hook_1", "scene": "hook", "speaker": "narrator", "text": "Principal banned phones, so I hacked his smartboard instead.", "sfx": "boom"},
+    {"id": "esc_1", "scene": "escalation", "speaker": "rival", "text": "Hand over your phone right now, Leo. Zero exceptions.", "sfx": "gavel", "pitchBoost": 0.96},
+    {"id": "esc_2", "scene": "escalation", "speaker": "mc", "text": "Relax, Principal. Check your own desk drawer first.", "sfx": "pop", "pitchBoost": 1.03},
+    {"id": "conf_1", "scene": "confrontation", "speaker": "narrator", "text": "The whole class leaned forward as the smartboard flickered on.", "sfx": "scan"},
+    {"id": "conf_2", "scene": "confrontation", "speaker": "rival", "text": "WAIT—WHY IS MY SECRET GAMING ACCOUNT ON THE BIG SCREEN?!", "sfx": "alarm", "pitchBoost": 0.95},
+    {"id": "fin_1", "scene": "finale", "speaker": "mc", "text": "Looks like you broke your own rule at 2 AM, sir.", "sfx": "finale_swell", "pitchBoost": 1.05}
+  ]
+}

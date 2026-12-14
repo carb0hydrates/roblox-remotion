@@ -1,0 +1,115 @@
+{
+  "title": "She Caught My Midnight Text... About Those Buns",
+  "slug": "midnight-buns",
+  "voice": "am_adam",
+  "baseSpeed": 1.02,
+  "pitchSpeedFactor": 1.35,
+  "beats": [
+    {
+      "id": "hook_1",
+      "scene": "hook",
+      "speaker": "narrator",
+      "text": "At midnight, my girlfriend read my secret text: Keep it hot, I'm sneaking over for those buns.",
+      "sfx": "warn_beep"
+    },
+    {
+      "id": "hook_2",
+      "scene": "hook",
+      "speaker": "narrator",
+      "text": "She kicked my bedroom door open, caught me sneaking out, and completely lost her mind.",
+      "sfx": "boom"
+    },
+    {
+      "id": "confront_1",
+      "scene": "confront",
+      "speaker": "maya",
+      "text": "WHO IS SHE?! Who are you sneaking out to see at midnight?!",
+      "sfx": "alarm",
+      "pitchBoost": 1.08
+    },
+    {
+      "id": "confront_2",
+      "scene": "confront",
+      "speaker": "leo",
+      "text": "Babe, wait! It's NOT what you think! Let me explain!",
+      "sfx": "pop",
+      "pitchBoost": 1.03
+    },
+    {
+      "id": "chase_1",
+      "scene": "chase",
+      "speaker": "narrator",
+      "text": "I bolted out into the dark street, with Maya sprinting furiously right behind me.",
+      "sfx": "thud"
+    },
+    {
+      "id": "chase_2",
+      "scene": "chase",
+      "speaker": "maya",
+      "text": "Stop running! Show me where you're going RIGHT NOW!",
+      "sfx": "siren_short",
+      "pitchBoost": 1.07
+    },
+    {
+      "id": "arrival_1",
+      "scene": "arrival",
+      "speaker": "narrator",
+      "text": "We skidded to a stop behind the town bakery, where a warm golden light was glowing.",
+      "sfx": "chime"
+    },
+    {
+      "id": "arrival_2",
+      "scene": "climax",
+      "speaker": "narrator",
+      "text": "Then the back door swung open, and out stepped six-foot-tall Chef Tony in an apron!",
+      "sfx": "pop"
+    },
+    {
+      "id": "reveal_1",
+      "scene": "climax",
+      "speaker": "chef",
+      "text": "Yo Leo! Just pulled these bad boys out! Hot, glazed, and extra thick!",
+      "sfx": "chime",
+      "pitchBoost": 0.94
+    },
+    {
+      "id": "reveal_2",
+      "scene": "climax",
+      "speaker": "narrator",
+      "text": "Maya froze dead in her tracks, staring at the giant steaming tray in his hands.",
+      "sfx": "soft_drop"
+    },
+    {
+      "id": "twist_1",
+      "scene": "finale",
+      "speaker": "leo",
+      "text": "Surprise! Happy anniversary! They only bake the secret glaze batch at midnight!",
+      "sfx": "finale_swell",
+      "pitchBoost": 1.04
+    },
+    {
+      "id": "twist_2",
+      "scene": "finale",
+      "speaker": "maya",
+      "text": "Wait... the buns were ACTUAL cinnamon rolls?! I almost called the cops!",
+      "sfx": "pop",
+      "pitchBoost": 1.07
+    },
+    {
+      "id": "twist_3",
+      "scene": "finale",
+      "speaker": "chef",
+      "text": "Don't worry ma'am, Leo orders extra glaze from me EVERY single Friday!",
+      "sfx": "chime",
+      "pitchBoost": 0.94
+    },
+    {
+      "id": "ending_1",
+      "scene": "finale",
+      "speaker": "maya",
+      "text": "WAIT... EVERY FRIDAY?!",
+      "sfx": "alarm_mayor",
+      "pitchBoost": 1.09
+    }
+  ]
+}

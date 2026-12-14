@@ -75,7 +75,7 @@ jobs:
       - name: Render 9:16 3D Roblox Short
         run: |
           mkdir -p out
-          xvfb-run -a npx remotion render DynamicStoryShort out/dynamic-story.mp4 --gl=angle
+          npx remotion render DynamicStoryShort out/dynamic-story.mp4 --gl=swiftshader --concurrency=2
 
       - name: Upload rendered MP4 as workflow artifact
         uses: actions/upload-artifact@v4

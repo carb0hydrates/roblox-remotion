@@ -93,25 +93,34 @@ jobs:
         run: node scripts/upload-youtube.mjs
 
       - name: Host temporary MP4 for Instagram Graph API
-        if: ${{ secrets.IG_ACCESS_TOKEN != '' && secrets.IG_USER_ID != '' }}
         env:
           GH_TOKEN: ${{ github.token }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
         run: |
+          if [ -z "$IG_ACCESS_TOKEN" ] || [ -z "$IG_USER_ID" ]; then
+            echo "Instagram secrets not set — skipping temporary release."
+            exit 0
+          fi
           TAG="temp-reel-${{ github.run_id }}"
           gh release create "$TAG" out/dynamic-story.mp4 --title "Temp Reel ${{ github.run_id }}" --notes "Temporary hosting for Instagram upload"
           echo "VIDEO_PUBLIC_URL=https://github.com/${{ github.repository }}/releases/download/${TAG}/dynamic-story.mp4" >> $GITHUB_ENV
 
       - name: Upload to Instagram Reels
-        if: ${{ secrets.IG_ACCESS_TOKEN != '' && secrets.IG_USER_ID != '' }}
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
         run: node scripts/upload-instagram.mjs
 
       - name: Cleanup temporary GitHub Release
-        if: ${{ always() && secrets.IG_ACCESS_TOKEN != '' && secrets.IG_USER_ID != '' }}
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
         run: |
+          if [ -z "$IG_ACCESS_TOKEN" ] || [ -z "$IG_USER_ID" ]; then
+            exit 0
+          fi
           TAG="temp-reel-${{ github.run_id }}"
           gh release delete "$TAG" --yes --cleanup-tag || true

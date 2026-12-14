@@ -152,22 +152,34 @@ Return ONLY valid JSON matching this exact structure (no markdown fences):
   ]
 }`;
 
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({
-      contents: [{parts: [{text: prompt}]}],
-      generationConfig: {
-        temperature: 0.9,
-        responseMimeType: 'application/json',
-      },
-    }),
-  });
+  const modelsToTry = process.env.GEMINI_MODEL
+    ? [process.env.GEMINI_MODEL]
+    : ['gemini-4-hydrogen', 'gemini-3.5-flash-lite'];
 
-  if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`Gemini API failed (${res.status}): ${errText}`);
+  let res;
+  let lastErr = '';
+  for (const model of modelsToTry) {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+    console.log(`Calling Gemini model: ${model}`);
+    res = await fetch(url, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        contents: [{parts: [{text: prompt}]}],
+        generationConfig: {
+          temperature: 0.9,
+          responseMimeType: 'application/json',
+        },
+      }),
+    });
+
+    if (res.ok) break;
+    lastErr = `Gemini API failed for ${model} (${res.status}): ${await res.text()}`;
+    console.warn(lastErr);
+  }
+
+  if (!res || !res.ok) {
+    throw new Error(lastErr || 'Gemini API failed');
   }
 
   const data = await res.json();

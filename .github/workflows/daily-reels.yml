@@ -38,8 +38,10 @@ jobs:
       - name: Install Node dependencies
         run: npm ci
 
-      - name: Install Python TTS dependencies
-        run: pip install -r requirements.txt
+      - name: Install Python TTS & Colab CLI dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install google-colab-cli
 
       - name: Cache Kokoro ONNX models
         id: cache-models
@@ -66,24 +68,6 @@ jobs:
             mv models/voices-v1.0.bin.tmp models/voices-v1.0.bin
           fi
 
-      - name: Install Chromium & SwiftShader system dependencies
-        timeout-minutes: 5
-        run: |
-          sudo apt-get update
-          PACKAGES="libnss3 libnspr4 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libpango-1.0-0 libpangocairo-1.0-0 libcairo2 libxshmfence1 libegl1 libgles2 libglu1-mesa libvulkan1 fonts-liberation ca-certificates libsndfile1"
-          for pkg in libatk1.0-0 libatk-bridge2.0-0 libcups2 libasound2 libgtk-3-0; do
-            if apt-cache show "${pkg}t64" >/dev/null 2>&1; then
-              PACKAGES="$PACKAGES ${pkg}t64"
-            else
-              PACKAGES="$PACKAGES ${pkg}"
-            fi
-          done
-          sudo apt-get install -y --no-install-recommends $PACKAGES
-
-      - name: Ensure Remotion headless browser
-        timeout-minutes: 5
-        run: npx remotion browser ensure
-
       - name: Generate daily story & storyboard (Gemini API)
         timeout-minutes: 5
         env:
@@ -100,13 +84,43 @@ jobs:
             --out-wav public/audio/dynamic-story.wav \
             --out-json src/data/dynamic-cues.json
 
-      - name: Render 9:16 3D Roblox Short
-        timeout-minutes: 30
+      - name: Bundle Remotion project
+        timeout-minutes: 5
         run: |
-          mkdir -p out
-          npx remotion render DynamicStoryShort out/dynamic-story-540.mp4 --gl=swangle --chromium-flags='{"enable-unsafe-swiftshader":true}' --scale=0.5 --concurrency=3 --crf=21
-          ffmpeg -y -i out/dynamic-story-540.mp4 -vf "scale=1080:1920:flags=lanczos" -c:v libx264 -preset veryfast -crf 20 -c:a copy out/dynamic-story.mp4
+          npx remotion bundle src/index.ts --out-dir build
+          tar -czf build.tar.gz build
+
+      - name: Render 9:16 3D Roblox Short on Google Colab T4 GPU
+        timeout-minutes: 25
+        env:
+          COLAB_ADC_JSON: ${{ secrets.COLAB_ADC_JSON }}
+        run: |
+          if [ -z "$COLAB_ADC_JSON" ]; then
+            echo "ERROR: COLAB_ADC_JSON secret is not set."
+            exit 1
+          fi
+          mkdir -p ~/.config/gcloud out
+          printf '%s' "$COLAB_ADC_JSON" > ~/.config/gcloud/application_default_credentials.json
+          export GOOGLE_APPLICATION_CREDENTIALS="$HOME/.config/gcloud/application_default_credentials.json"
+
+          SESSION="remotion-${{ github.run_id }}-${{ github.run_attempt }}"
+          colab --auth=adc new --gpu T4 --session "$SESSION"
+          colab --auth=adc upload -s "$SESSION" build.tar.gz
+          colab --auth=adc exec -s "$SESSION" -f scripts/colab_remote_render.py --timeout 1200
+          colab --auth=adc download -s "$SESSION" out/dynamic-story.mp4 out/dynamic-story.mp4
           test -s out/dynamic-story.mp4
+
+      - name: Stop Colab GPU session
+        if: always()
+        env:
+          COLAB_ADC_JSON: ${{ secrets.COLAB_ADC_JSON }}
+        run: |
+          if [ -z "$COLAB_ADC_JSON" ]; then
+            exit 0
+          fi
+          export GOOGLE_APPLICATION_CREDENTIALS="$HOME/.config/gcloud/application_default_credentials.json"
+          SESSION="remotion-${{ github.run_id }}-${{ github.run_attempt }}"
+          colab --auth=adc stop -s "$SESSION" || true
 
       - name: Upload rendered MP4 as workflow artifact
         uses: actions/upload-artifact@v4

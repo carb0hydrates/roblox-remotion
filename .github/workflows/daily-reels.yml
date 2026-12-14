@@ -46,25 +46,53 @@ jobs:
         uses: actions/cache@v4
         with:
           path: models
-          key: kokoro-v1.0-models
+          key: kokoro-v1.0-models-v2
 
       - name: Download Kokoro ONNX models (if not cached)
         if: steps.cache-models.outputs.cache-hit != 'true'
+        timeout-minutes: 10
         run: |
           mkdir -p models
-          curl -L -o models/kokoro-v1.0.onnx "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx"
-          curl -L -o models/voices-v1.0.bin "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin"
+          if [ ! -s models/kokoro-v1.0.onnx ]; then
+            curl -fSL --retry 3 --retry-delay 5 --connect-timeout 30 --max-time 300 \
+              -o models/kokoro-v1.0.onnx.tmp \
+              "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx"
+            mv models/kokoro-v1.0.onnx.tmp models/kokoro-v1.0.onnx
+          fi
+          if [ ! -s models/voices-v1.0.bin ]; then
+            curl -fSL --retry 3 --retry-delay 5 --connect-timeout 30 --max-time 300 \
+              -o models/voices-v1.0.bin.tmp \
+              "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin"
+            mv models/voices-v1.0.bin.tmp models/voices-v1.0.bin
+          fi
+
+      - name: Install Chromium & SwiftShader system dependencies
+        timeout-minutes: 5
+        run: |
+          sudo apt-get update
+          PACKAGES="libnss3 libnspr4 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libpango-1.0-0 libpangocairo-1.0-0 libcairo2 libxshmfence1 libegl1 libgles2 libglu1-mesa libvulkan1 fonts-liberation ca-certificates libsndfile1"
+          for pkg in libatk1.0-0 libatk-bridge2.0-0 libcups2 libasound2 libgtk-3-0; do
+            if apt-cache show "${pkg}t64" >/dev/null 2>&1; then
+              PACKAGES="$PACKAGES ${pkg}t64"
+            else
+              PACKAGES="$PACKAGES ${pkg}"
+            fi
+          done
+          sudo apt-get install -y --no-install-recommends $PACKAGES
 
       - name: Ensure Remotion headless browser
+        timeout-minutes: 5
         run: npx remotion browser ensure
 
       - name: Generate daily story & storyboard (Gemini API)
+        timeout-minutes: 5
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           CUSTOM_TOPIC: ${{ github.event.inputs.custom_topic }}
         run: node scripts/generate-daily-story.mjs
 
       - name: Generate Kokoro am_adam helium voiceover
+        timeout-minutes: 5
         run: |
           mkdir -p public/audio
           python scripts/generate-kokoro-tts.py \
@@ -73,9 +101,11 @@ jobs:
             --out-json src/data/dynamic-cues.json
 
       - name: Render 9:16 3D Roblox Short
+        timeout-minutes: 25
         run: |
           mkdir -p out
-          npx remotion render DynamicStoryShort out/dynamic-story.mp4 --gl=swiftshader --concurrency=2
+          npx remotion render DynamicStoryShort out/dynamic-story.mp4 --gl=swangle --chromium-flags="--enable-unsafe-swiftshader" --concurrency=2
+          test -s out/dynamic-story.mp4
 
       - name: Upload rendered MP4 as workflow artifact
         uses: actions/upload-artifact@v4
@@ -85,6 +115,8 @@ jobs:
           retention-days: 7
 
       - name: Upload to YouTube Shorts
+        continue-on-error: true
+        timeout-minutes: 5
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
@@ -93,6 +125,7 @@ jobs:
         run: node scripts/upload-youtube.mjs
 
       - name: Host temporary MP4 for Instagram Graph API
+        timeout-minutes: 5
         env:
           GH_TOKEN: ${{ github.token }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
@@ -102,11 +135,12 @@ jobs:
             echo "Instagram secrets not set — skipping temporary release."
             exit 0
           fi
-          TAG="temp-reel-${{ github.run_id }}"
-          gh release create "$TAG" out/dynamic-story.mp4 --title "Temp Reel ${{ github.run_id }}" --notes "Temporary hosting for Instagram upload"
-          echo "VIDEO_PUBLIC_URL=https://github.com/${{ github.repository }}/releases/download/${TAG}/dynamic-story.mp4" >> $GITHUB_ENV
+          TAG="temp-reel-${{ github.run_id }}-${{ github.run_attempt }}"
+          gh release create "$TAG" out/dynamic-story.mp4 --target "${{ github.sha }}" --title "Temp Reel ${{ github.run_id }}-${{ github.run_attempt }}" --notes "Temporary hosting for Instagram upload"
+          echo "VIDEO_PUBLIC_URL=https://github.com/${{ github.repository }}/releases/download/${TAG}/dynamic-story.mp4" >> "$GITHUB_ENV"
 
       - name: Upload to Instagram Reels
+        timeout-minutes: 5
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
@@ -114,6 +148,7 @@ jobs:
 
       - name: Cleanup temporary GitHub Release
         if: always()
+        timeout-minutes: 2
         env:
           GH_TOKEN: ${{ github.token }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
@@ -122,5 +157,5 @@ jobs:
           if [ -z "$IG_ACCESS_TOKEN" ] || [ -z "$IG_USER_ID" ]; then
             exit 0
           fi
-          TAG="temp-reel-${{ github.run_id }}"
+          TAG="temp-reel-${{ github.run_id }}-${{ github.run_attempt }}"
           gh release delete "$TAG" --yes --cleanup-tag || true

@@ -47,6 +47,9 @@ DEFAULT_BEATS = [
 
 
 def trim_silence(samples: np.ndarray, threshold: float = 0.012, pad: int = 720) -> np.ndarray:
+    samples = np.asarray(samples, dtype=np.float32).reshape(-1)
+    if len(samples) == 0:
+        return samples
     idx = np.where(np.abs(samples) > threshold)[0]
     if len(idx) == 0:
         return samples
@@ -56,13 +59,16 @@ def trim_silence(samples: np.ndarray, threshold: float = 0.012, pad: int = 720) 
 
 
 def pitch_and_speed_shift(samples: np.ndarray, factor: float) -> np.ndarray:
+    if len(samples) == 0:
+        return samples.astype(np.float32)
+    safe_factor = factor if (math.isfinite(factor) and factor > 0) else DEFAULT_PITCH_SPEED_FACTOR
     up = 100
-    down = int(round(100 * factor))
+    down = max(1, int(round(100 * safe_factor)))
     return resample_poly(samples.astype(np.float64), up, down).astype(np.float32)
 
 
 def split_caption_chunks(text: str) -> list[str]:
-    raw_words = text.replace("—", " ").split()
+    raw_words = re.sub(r"[—–]+", " ", text).split()
     chunks: list[str] = []
     short_glue = {
         "in", "the", "a", "an", "to", "of", "on", "at", "for", "my",
@@ -194,7 +200,8 @@ def generate_bgm(total_samples: int, climax_sample: int, finale_sample: int) -> 
         pos = end
         step_i += 1
     fade_n = min(int(SR * 0.8), total_samples)
-    out[-fade_n:] *= np.linspace(1.0, 0.0, fade_n, dtype=np.float32)
+    if fade_n > 0:
+        out[-fade_n:] *= np.linspace(1.0, 0.0, fade_n, dtype=np.float32)
     return out
 
 
@@ -214,6 +221,13 @@ def main():
         raw_cfg = json.loads(Path(args.script).read_text(encoding="utf-8"))
         beats = raw_cfg["beats"] if isinstance(raw_cfg, dict) else raw_cfg
 
+    if not beats:
+        raise ValueError("No beats found in TTS script")
+
+    for p in (MODEL_PATH, VOICES_PATH):
+        if not p.is_file() or p.stat().st_size < 1024:
+            raise FileNotFoundError(f"Missing or corrupted Kokoro model file: {p}")
+
     print(f"Loading Kokoro ONNX ({args.voice}, base_speed={args.base_speed}, pitch_factor={args.pitch_factor})...")
     kokoro = Kokoro(str(MODEL_PATH), str(VOICES_PATH))
 
@@ -227,27 +241,35 @@ def main():
     sfx_events = []
     cursor = lead_in_samples
 
-    for beat in beats:
-        extra_pitch = float(beat.get("pitchBoost", 1.04 if beat.get("id") == "twist_2" else 1.0))
+    for idx, beat in enumerate(beats):
+        beat_id = str(beat.get("id") or f"beat_{idx + 1}")
+        beat_text = str(beat.get("text") or "").strip() or "Wait until you see what happened next."
+        extra_pitch = float(beat.get("pitchBoost", 1.04 if beat_id == "twist_2" else 1.0))
         raw, sample_rate = kokoro.create(
-            beat["text"],
+            beat_text,
             voice=beat.get("voice", args.voice),
             speed=float(beat.get("baseSpeed", args.base_speed)),
             lang="en-us",
         )
-        assert sample_rate == SR
-        trimmed = trim_silence(raw)
+        raw_arr = np.asarray(raw, dtype=np.float32).reshape(-1)
+        if sample_rate != SR and len(raw_arr) > 0:
+            raw_arr = resample_poly(raw_arr.astype(np.float64), SR, int(sample_rate)).astype(np.float32)
+
+        trimmed = trim_silence(raw_arr)
         shifted = pitch_and_speed_shift(trimmed, args.pitch_factor * extra_pitch)
-        peak = float(np.max(np.abs(shifted))) or 1.0
-        shifted = (shifted / peak) * 0.86
+        if len(shifted) == 0:
+            shifted = np.zeros(int(SR * 0.3), dtype=np.float32)
+        peak = float(np.max(np.abs(shifted)))
+        if peak > 0:
+            shifted = (shifted / peak) * 0.86
 
         start_sample = cursor
         end_sample = cursor + len(shifted)
         beat_timings.append({
-            "id": beat["id"],
+            "id": beat_id,
             "scene": beat.get("scene", "main"),
             "speaker": beat.get("speaker", "narrator"),
-            "text": beat["text"],
+            "text": beat_text,
             "startFrame": int(round((start_sample / SR) * FPS)),
             "endFrame": int(round((end_sample / SR) * FPS)),
             "startSec": round(start_sample / SR, 3),
@@ -257,7 +279,7 @@ def main():
         if beat.get("sfx"):
             sfx_events.append((start_sample, beat["sfx"]))
 
-        chunks = split_caption_chunks(beat["text"])
+        chunks = split_caption_chunks(beat_text)
         weights = [max(2, len(re.sub(r"\s+", "", c))) for c in chunks]
         total_w = sum(weights)
         sub_cursor = start_sample

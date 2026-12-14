@@ -25,6 +25,9 @@ import {
 } from '../components/RobloxSeedCharacter';
 import {ShortsHUD, type CaptionCue} from '../components/ShortsHUD';
 import {
+  FACE_EMOTIONS,
+  HAIRSTYLES,
+  OUTFITS,
   createCharacterFromSeed,
   type FaceId,
   type HairId,
@@ -41,11 +44,99 @@ import {
 } from '../camera/shotSystem';
 
 const HOLD_END_FRAMES = 15;
+const rawDuration = Number(cuesData?.durationInFrames);
 export const DYNAMIC_STORY_DURATION =
-  (cuesData.durationInFrames || 540) + HOLD_END_FRAMES;
+  (Number.isFinite(rawDuration) && rawDuration > 0 ? rawDuration : 540) +
+  HOLD_END_FRAMES;
 
-const CAPTIONS = (cuesData.captions ?? []) as CaptionCue[];
-const TIMINGS = cuesData.beatTimings ?? [];
+const CAPTIONS = (Array.isArray(cuesData?.captions) ? cuesData.captions : []) as CaptionCue[];
+const TIMINGS = Array.isArray(cuesData?.beatTimings) ? cuesData.beatTimings : [];
+
+const SUPPORTED_LOCATIONS = new Set([
+  'RobloxTown',
+  'SchoolExterior',
+  'SchoolHallway',
+  'SchoolClassroom',
+  'DanielBedroom',
+  'MansionInterior',
+  'VIPLounge',
+  'MayorsVault',
+]);
+
+const VALID_POSES = new Set<PoseName>([
+  'idle',
+  'walk',
+  'run',
+  'talk',
+  'wave',
+  'shocked',
+  'point',
+  'sit',
+  'think',
+  'scared',
+  'laugh',
+  'angry',
+  'sad',
+  'nod',
+  'crossedArms',
+]);
+
+const DEFAULT_CAMERA_SHOT: CameraShot = {
+  pos: [0.8, 4.2, 7.6],
+  lookAt: [0, 2.0, -2.0],
+  fov: 54,
+};
+
+function sanitizeVec3(
+  v: unknown,
+  fallback: [number, number, number],
+): [number, number, number] {
+  if (
+    Array.isArray(v) &&
+    v.length === 3 &&
+    v.every((n) => typeof n === 'number' && Number.isFinite(n))
+  ) {
+    return [v[0], v[1], v[2]];
+  }
+  return fallback;
+}
+
+function sanitizeCameraShot(shot: unknown, fallback: CameraShot): CameraShot {
+  if (!shot || typeof shot !== 'object') return fallback;
+  const s = shot as Partial<CameraShot>;
+  return {
+    pos: sanitizeVec3(s.pos, fallback.pos),
+    lookAt: sanitizeVec3(s.lookAt, fallback.lookAt),
+    fov:
+      typeof s.fov === 'number' && Number.isFinite(s.fov) && s.fov > 10 && s.fov < 120
+        ? s.fov
+        : fallback.fov,
+  };
+}
+
+function sanitizePose(pose: unknown): PoseName {
+  return typeof pose === 'string' && VALID_POSES.has(pose as PoseName)
+    ? (pose as PoseName)
+    : 'idle';
+}
+
+function sanitizeFace(face: unknown): FaceId {
+  return typeof face === 'string' && face in FACE_EMOTIONS
+    ? (face as FaceId)
+    : 'neutral';
+}
+
+function sanitizeOutfit(outfit: unknown): OutfitId {
+  return typeof outfit === 'string' && outfit in OUTFITS
+    ? (outfit as OutfitId)
+    : 'Street_Hoodie_Green';
+}
+
+function sanitizeHair(hair: unknown): HairId {
+  return typeof hair === 'string' && hair in HAIRSTYLES
+    ? (hair as HairId)
+    : 'Bacon_Brown';
+}
 
 interface CharacterDef {
   id: string;
@@ -166,49 +257,76 @@ export const DynamicStoryShort: React.FC = () => {
   const frame = useCurrentFrame();
   const {width, height} = useVideoConfig();
 
-  // Determine active beat index from audio beatTimings
-  let beatIdx = 0;
-  for (let i = 0; i < TIMINGS.length; i++) {
-    if (frame >= TIMINGS[i].startFrame) {
-      beatIdx = i;
-    }
-  }
-  const safeBeatIdx = Math.min(beatIdx, STORYBOARD.beats.length - 1);
-  const beat = STORYBOARD.beats[safeBeatIdx] ?? STORYBOARD.beats[0];
-  const timing = TIMINGS[safeBeatIdx] ?? {startFrame: 0, endFrame: 90};
-  const beatDuration = Math.max(1, timing.endFrame - timing.startFrame);
-  const progress = Math.max(0, Math.min(1, (frame - timing.startFrame) / beatDuration));
+  const beats = Array.isArray(STORYBOARD?.beats) ? STORYBOARD.beats : [];
+  const characters = Array.isArray(STORYBOARD?.characters) ? STORYBOARD.characters : [];
 
   // Build smooth pose timelines per character across all beats
   const poseTimelines = useMemo(() => {
     const map: Record<string, PoseKeyframeSpec[]> = {};
-    for (const char of STORYBOARD.characters) {
+    for (const char of characters) {
+      if (!char?.id) continue;
       const keyframes: PoseKeyframeSpec[] = [];
-      STORYBOARD.beats.forEach((b, idx) => {
-        const actor = b.actors[char.id];
+      beats.forEach((b, idx) => {
+        const actor = b?.actors?.[char.id];
         if (!actor) return;
-        const startFrame = TIMINGS[idx]?.startFrame ?? idx * 90;
+        const rawStart = TIMINGS[idx]?.startFrame;
+        const startFrame =
+          typeof rawStart === 'number' && Number.isFinite(rawStart) ? rawStart : idx * 90;
         keyframes.push({
           atFrame: idx === 0 ? 0 : startFrame,
-          pose: actor.pose,
+          pose: sanitizePose(actor.pose),
           blendFrames: idx === 0 ? 0 : 12,
         });
       });
       map[char.id] = keyframes.length > 0 ? keyframes : [{atFrame: 0, pose: 'idle', blendFrames: 0}];
     }
     return map;
-  }, []);
+  }, [beats, characters]);
+
+  if (beats.length === 0) {
+    return (
+      <AbsoluteFill style={{backgroundColor: '#000000'}}>
+        <Audio src={staticFile('audio/dynamic-story.wav')} />
+        <ShortsHUD captions={CAPTIONS} />
+      </AbsoluteFill>
+    );
+  }
+
+  // Determine active beat index from audio beatTimings
+  let beatIdx = 0;
+  for (let i = 0; i < TIMINGS.length; i++) {
+    const t = TIMINGS[i];
+    if (t && typeof t.startFrame === 'number' && Number.isFinite(t.startFrame) && frame >= t.startFrame) {
+      beatIdx = i;
+    }
+  }
+  const safeBeatIdx = Math.max(0, Math.min(beatIdx, beats.length - 1));
+  const beat = beats[safeBeatIdx] ?? beats[0];
+  const timing = TIMINGS[safeBeatIdx];
+  const startFrame =
+    timing && typeof timing.startFrame === 'number' && Number.isFinite(timing.startFrame)
+      ? timing.startFrame
+      : safeBeatIdx * 90;
+  const endFrame =
+    timing && typeof timing.endFrame === 'number' && Number.isFinite(timing.endFrame)
+      ? timing.endFrame
+      : startFrame + 90;
+  const beatDuration = Math.max(1, endFrame - startFrame);
+  const progress = Math.max(0, Math.min(1, (frame - startFrame) / beatDuration));
 
   // Smoothly interpolate camera & clamp interior rooms to prevent wall occlusion
-  let cam = interpolateShot(beat.camera.start, beat.camera.end, progress, {
+  const camStart = sanitizeCameraShot(beat.camera?.start, DEFAULT_CAMERA_SHOT);
+  const camEnd = sanitizeCameraShot(beat.camera?.end, camStart);
+  let cam = interpolateShot(camStart, camEnd, progress, {
     easing: 'smootherstep',
   });
-  const boundsKey = INTERIOR_BOUNDS_KEYS[beat.location];
+  const location = SUPPORTED_LOCATIONS.has(beat.location) ? beat.location : 'RobloxTown';
+  const boundsKey = INTERIOR_BOUNDS_KEYS[location];
   if (boundsKey) {
     cam = clampCameraShot(cam, {...ROOM_CAMERA_BOUNDS[boundsKey], margin: 0.45});
   }
 
-  const bgSlots = BG_SLOTS_BY_LOCATION[beat.location] ?? BG_SLOTS_BY_LOCATION.RobloxTown;
+  const bgSlots = BG_SLOTS_BY_LOCATION[location] ?? BG_SLOTS_BY_LOCATION.RobloxTown;
   const mood = beat.mood ?? 'day';
 
   return (
@@ -219,21 +337,21 @@ export const DynamicStoryShort: React.FC = () => {
         <CinematicCamera {...cam} />
 
         {/* === ACTIVE 3D LOCATION === */}
-        {beat.location === 'RobloxTown' && <RobloxTown mood={mood === 'night' ? 'night' : mood === 'sunset' ? 'golden' : mood === 'alert' ? 'alert' : 'day'} hideSigns />}
-        {beat.location === 'SchoolExterior' && <SchoolExterior mood={mood === 'sunset' ? 'sunset' : 'day'} />}
-        {beat.location === 'SchoolHallway' && <SchoolHallway tense={mood === 'alert'} />}
-        {beat.location === 'SchoolClassroom' && <SchoolClassroom dimmed={mood === 'night'} />}
-        {beat.location === 'DanielBedroom' && <DanielBedroom clockTime="12:04" phoneLit />}
-        {beat.location === 'MansionInterior' && <MansionInterior lightsOn showNoteOnTable />}
-        {beat.location === 'VIPLounge' && <VIPLounge alertLights={mood === 'alert'} />}
-        {beat.location === 'MayorsVault' && <MayorsVault alertLights={mood === 'alert'} />}
+        {location === 'RobloxTown' && <RobloxTown mood={mood === 'night' ? 'night' : mood === 'sunset' ? 'golden' : mood === 'alert' ? 'alert' : 'day'} hideSigns />}
+        {location === 'SchoolExterior' && <SchoolExterior mood={mood === 'sunset' ? 'sunset' : 'day'} />}
+        {location === 'SchoolHallway' && <SchoolHallway tense={mood === 'alert'} />}
+        {location === 'SchoolClassroom' && <SchoolClassroom dimmed={mood === 'night'} />}
+        {location === 'DanielBedroom' && <DanielBedroom clockTime="12:04" phoneLit />}
+        {location === 'MansionInterior' && <MansionInterior lightsOn showNoteOnTable />}
+        {location === 'VIPLounge' && <VIPLounge alertLights={mood === 'alert'} />}
+        {location === 'MayorsVault' && <MayorsVault alertLights={mood === 'alert'} />}
 
         {/* === SEEDED BACKGROUND CHARACTERS (3-4 per scene) === */}
         {bgSlots.map((slot, idx) => {
           const peer = BG_PEERS[idx % BG_PEERS.length];
           return (
             <RobloxSeedCharacter
-              key={`bg-${beat.location}-${idx}`}
+              key={`bg-${location}-${idx}`}
               {...peer}
               poses={[{atFrame: 0, pose: slot.pose, blendFrames: 0}]}
               face={slot.face}
@@ -245,23 +363,27 @@ export const DynamicStoryShort: React.FC = () => {
         })}
 
         {/* === MAIN CAST === */}
-        {STORYBOARD.characters.map((char) => {
-          const actor = beat.actors[char.id];
+        {characters.map((char) => {
+          if (!char?.id) return null;
+          const actor = beat.actors?.[char.id];
           if (!actor) return null;
+          const safePos = sanitizeVec3(actor.pos, [0, 0, 0]);
+          const safeRotY =
+            typeof actor.rotY === 'number' && Number.isFinite(actor.rotY) ? actor.rotY : 0;
           return (
             <RobloxSeedCharacter
               key={char.id}
-              outfit={char.outfit}
-              hair={char.hair}
+              outfit={sanitizeOutfit(char.outfit)}
+              hair={sanitizeHair(char.hair)}
               skinColor={char.skinColor ?? '#F5DEC9'}
               archetype={char.archetype ?? 'human'}
               wearingShades={char.wearingShades ?? false}
               outfitTrim={char.outfitTrim}
               details={char.details}
               poses={poseTimelines[char.id]}
-              face={actor.face}
-              position={actor.pos}
-              rotation={[0, actor.rotY, 0]}
+              face={sanitizeFace(actor.face)}
+              position={safePos}
+              rotation={[0, safeRotY, 0]}
               rimLight
             />
           );

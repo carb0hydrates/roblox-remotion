@@ -106,6 +106,37 @@ function stripEmojis(text) {
     .trim();
 }
 
+function sanitizeText(text, fallback = '') {
+  const cleaned = stripEmojis(text).replace(/[<>]/g, '').trim();
+  return cleaned || fallback;
+}
+
+function countWords(text) {
+  const trimmed = String(text ?? '').trim();
+  return trimmed ? trimmed.split(/\s+/).length : 0;
+}
+
+function parseGeminiJson(rawText) {
+  const withoutFences = String(rawText ?? '')
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/```\s*$/i, '')
+    .trim();
+  try {
+    return JSON.parse(withoutFences);
+  } catch {
+    const start = withoutFences.indexOf('{');
+    const end = withoutFences.lastIndexOf('}');
+    if (start !== -1 && end > start) {
+      return JSON.parse(withoutFences.slice(start, end + 1));
+    }
+    throw new Error('Gemini returned invalid JSON');
+  }
+}
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 function pick(val, allowed, fallback) {
   return allowed.includes(val) ? val : fallback;
 }
@@ -118,7 +149,7 @@ STRICT RULES:
 1. Beat 1 ("hook_1") MUST be < 12 words, dropping straight into action/conflict or a cheeky PG-13 Instagram-safe hook. NO slow "In this town..." or "It started like a normal day..." setups.
 2. Main Character ("mc") MUST be confident, composed, clever, or overpowered (smug, crossedArms, yeah, calmSmile) who outsmarts the rival/bully/authority.
 3. NO Unicode emojis anywhere. Clean English dialogue & narration only.
-4. Keep each beat text punchy (7 to 16 words) so total video is 35 to 52 seconds.
+4. Keep each beat text punchy (9 to 15 words) and generate 12 to 14 beats so total video is 35 to 52 seconds.
 5. Use ONLY these location IDs: ${LOCATION_IDS.join(', ')}.
 6. Use ONLY these camera presets per beat: "establishingWide", "centerMedium", "leftMedium", "rightMedium". (Whenever a character speaks, frame that character's slot!)
 7. Use ONLY these character slots: "center", "left", "right", "back". Each actor in a beat MUST have a DIFFERENT slot!
@@ -152,53 +183,100 @@ Return ONLY valid JSON matching this exact structure (no markdown fences):
   ]
 }`;
 
-  const modelsToTry = process.env.GEMINI_MODEL
-    ? [process.env.GEMINI_MODEL]
-    : ['gemini-4-hydrogen', 'gemini-3.5-flash-lite'];
+  const modelsToTry = process.env.GEMINI_MODEL?.trim()
+    ? [process.env.GEMINI_MODEL.trim()]
+    : [
+        'gemini-4-hydrogen',
+        'gemini-3.5-flash-lite',
+        'gemini-2.5-flash',
+        'gemini-2.0-flash',
+      ];
 
-  let res;
+  const maxAttemptsPerModel = 3;
   let lastErr = '';
+
   for (const model of modelsToTry) {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-    console.log(`Calling Gemini model: ${model}`);
-    res = await fetch(url, {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({
-        contents: [{parts: [{text: prompt}]}],
-        generationConfig: {
-          temperature: 0.9,
-          responseMimeType: 'application/json',
-        },
-      }),
-    });
 
-    if (res.ok) break;
-    lastErr = `Gemini API failed for ${model} (${res.status}): ${await res.text()}`;
-    console.warn(lastErr);
+    for (let attempt = 0; attempt < maxAttemptsPerModel; attempt++) {
+      console.log(`Calling Gemini model: ${model} (attempt ${attempt + 1}/${maxAttemptsPerModel})`);
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          signal: AbortSignal.timeout(60000),
+          body: JSON.stringify({
+            contents: [{parts: [{text: prompt}]}],
+            generationConfig: {
+              temperature: 0.9,
+              maxOutputTokens: 4096,
+              responseMimeType: 'application/json',
+            },
+          }),
+        });
+
+        if (!res.ok) {
+          const errBody = await res.text();
+          lastErr = `Gemini API failed for ${model} (${res.status}): ${errBody.slice(0, 400)}`;
+          console.warn(lastErr);
+
+          // Non-retryable client/model errors: move to next model immediately
+          if (res.status === 400 || res.status === 401 || res.status === 403 || res.status === 404) {
+            break;
+          }
+
+          if (attempt < maxAttemptsPerModel - 1) {
+            const retryAfterSec = Number(res.headers.get('retry-after'));
+            const delayMs =
+              Number.isFinite(retryAfterSec) && retryAfterSec > 0
+                ? Math.min(retryAfterSec * 1000, 30000)
+                : 2000 * 2 ** attempt + Math.floor(Math.random() * 500);
+            await sleep(delayMs);
+          }
+          continue;
+        }
+
+        const data = await res.json();
+        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!rawText) {
+          lastErr = `Gemini returned empty response for ${model}`;
+          console.warn(lastErr);
+          if (attempt < maxAttemptsPerModel - 1) {
+            await sleep(1500 * 2 ** attempt);
+          }
+          continue;
+        }
+
+        const parsed = parseGeminiJson(rawText);
+        // Validate structure & duration bounds before accepting
+        return buildFilesFromGenerated(parsed);
+      } catch (err) {
+        lastErr = `Gemini request/validation error for ${model}: ${err?.message || err}`;
+        console.warn(lastErr);
+        if (attempt < maxAttemptsPerModel - 1) {
+          await sleep(2000 * 2 ** attempt);
+        }
+      }
+    }
   }
 
-  if (!res || !res.ok) {
-    throw new Error(lastErr || 'Gemini API failed');
-  }
-
-  const data = await res.json();
-  const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-  if (!rawText) {
-    throw new Error('Gemini returned empty response');
-  }
-
-  const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
-  return JSON.parse(cleaned);
+  throw new Error(lastErr || 'Gemini API failed');
 }
 
 function buildFilesFromGenerated(gen) {
-  const title = stripEmojis(gen.title || 'He Tried To Ban Me... Big Mistake').slice(0, 90);
-  const description = stripEmojis(
-    gen.description || `${title} #roblox #robloxstory #shorts #reels`
-  );
+  if (!gen || typeof gen !== 'object' || Array.isArray(gen)) {
+    throw new Error('Generated story payload is not a JSON object');
+  }
 
-  const rawChars = Array.isArray(gen.characters) ? gen.characters : [];
+  const title = sanitizeText(gen.title, 'He Tried To Ban Me... Big Mistake').slice(0, 90);
+  const description = sanitizeText(
+    gen.description,
+    `${title} #roblox #robloxstory #shorts #reels`
+  ).slice(0, 4000);
+
+  const rawChars = Array.isArray(gen.characters)
+    ? gen.characters.filter((c) => c && typeof c === 'object')
+    : [];
   const mcDef = rawChars.find((c) => c.id === 'mc') || {};
   const rivalDef = rawChars.find((c) => c.id === 'rival') || {};
   const allyDef = rawChars.find((c) => c.id === 'ally') || {};
@@ -206,28 +284,28 @@ function buildFilesFromGenerated(gen) {
   const characters = [
     {
       id: 'mc',
-      name: stripEmojis(mcDef.name || 'Leo'),
+      name: sanitizeText(mcDef.name, 'Leo'),
       outfit: pick(mcDef.outfit, VALID_OUTFITS, 'Street_Hoodie_Green'),
       hair: pick(mcDef.hair, VALID_HAIRS, 'Black_Messy_Anime'),
       skinColor: '#F2CCA8',
       archetype: 'human',
-      wearingShades: Boolean(mcDef.wearingShades ?? true),
+      wearingShades: typeof mcDef.wearingShades === 'boolean' ? mcDef.wearingShades : true,
       outfitTrim: {collar: true, belt: true, cuffs: true},
       details: {watch: true},
     },
     {
       id: 'rival',
-      name: stripEmojis(rivalDef.name || 'Bryce'),
+      name: sanitizeText(rivalDef.name, 'Bryce'),
       outfit: pick(rivalDef.outfit, VALID_OUTFITS, 'Mayor_Tuxedo'),
       hair: pick(rivalDef.hair, VALID_HAIRS, 'Bacon_Brown'),
       skinColor: '#E6B891',
       archetype: 'human',
-      wearingShades: Boolean(rivalDef.wearingShades ?? false),
+      wearingShades: typeof rivalDef.wearingShades === 'boolean' ? rivalDef.wearingShades : false,
       outfitTrim: {collar: true, belt: true},
     },
     {
       id: 'ally',
-      name: stripEmojis(allyDef.name || 'Maya'),
+      name: sanitizeText(allyDef.name, 'Maya'),
       outfit: pick(allyDef.outfit, VALID_OUTFITS, 'School_Blazer_Girl'),
       hair: pick(allyDef.hair, VALID_HAIRS, 'Blonde_Bob'),
       skinColor: '#F5DEC9',
@@ -239,12 +317,31 @@ function buildFilesFromGenerated(gen) {
   const ttsBeats = [];
   const storyboardBeats = [];
 
-  const rawBeats = Array.isArray(gen.beats) ? gen.beats.slice(0, 16) : [];
-  if (rawBeats.length < 6) {
-    throw new Error(`Too few beats generated: ${rawBeats.length}`);
+  const validBeats = Array.isArray(gen.beats)
+    ? gen.beats.filter((b) => b && typeof b === 'object')
+    : [];
+  const rawBeats = validBeats.slice(0, 16);
+  if (rawBeats.length < 9) {
+    throw new Error(`Too few beats generated: ${rawBeats.length} (need 9-16 for 30-60s)`);
   }
 
-  rawBeats.forEach((b, idx) => {
+  // Keep total word count inside ~100-205 words so helium Kokoro TTS stays within 30-60s
+  let runningWords = 0;
+  const boundedBeats = [];
+  for (const b of rawBeats) {
+    const text = sanitizeText(b.text, 'Wait until you see what happened next.');
+    const wc = countWords(text);
+    if (boundedBeats.length >= 9 && runningWords + wc > 205) {
+      break;
+    }
+    boundedBeats.push({...b, _sanitizedText: text});
+    runningWords += wc;
+  }
+  if (runningWords < 95) {
+    throw new Error(`Story too short (${runningWords} words; need >= 95 words for 30-60s)`);
+  }
+
+  boundedBeats.forEach((b, idx) => {
     const id = `beat_${idx + 1}`;
     const locId = LOCATION_IDS.includes(b.location) ? b.location : 'SchoolHallway';
     const preset = LOCATION_PRESETS[locId];
@@ -277,7 +374,7 @@ function buildFilesFromGenerated(gen) {
       id,
       scene: String(b.scene || (idx === 0 ? 'hook' : 'escalation')),
       speaker,
-      text: stripEmojis(b.text || 'Wait until you see what happened next.'),
+      text: b._sanitizedText,
       sfx: pick(b.sfx, VALID_SFX, 'pop'),
       pitchBoost,
     });
@@ -317,7 +414,7 @@ function buildFilesFromGenerated(gen) {
 }
 
 async function main() {
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey) {
     console.log('GEMINI_API_KEY not set — keeping existing stories/dynamic-story.json');
     return;
@@ -328,8 +425,10 @@ async function main() {
     customTopic || THEME_SEEDS[Math.floor(Math.random() * THEME_SEEDS.length)];
 
   console.log(`Generating Roblox Short story for topic: "${topic}"`);
-  const generated = await callGemini(apiKey, topic);
-  const {ttsScript, storyboard} = buildFilesFromGenerated(generated);
+  const {ttsScript, storyboard} = await callGemini(apiKey, topic);
+
+  await fs.mkdir(path.join(ROOT, 'stories'), {recursive: true});
+  await fs.mkdir(path.join(ROOT, 'src', 'data'), {recursive: true});
 
   await fs.writeFile(
     path.join(ROOT, 'stories', 'dynamic-story.json'),

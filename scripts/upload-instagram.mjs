@@ -5,16 +5,17 @@ import {fileURLToPath} from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 
-const GRAPH_BASE = 'https://graph.facebook.com/v21.0';
+const GRAPH_FB_BASE = 'https://graph.facebook.com/v21.0';
+const GRAPH_IG_BASE = 'https://graph.instagram.com/v21.0';
 
 async function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 async function main() {
-  const accessToken = process.env.IG_ACCESS_TOKEN;
-  const igUserId = process.env.IG_USER_ID;
-  const videoUrl = process.env.VIDEO_PUBLIC_URL;
+  const accessToken = process.env.IG_ACCESS_TOKEN?.trim();
+  const igUserId = process.env.IG_USER_ID?.trim();
+  const videoUrl = process.env.VIDEO_PUBLIC_URL?.trim();
 
   if (!accessToken || !igUserId || !videoUrl) {
     console.log(
@@ -26,11 +27,15 @@ async function main() {
   const storyboard = JSON.parse(
     await fs.readFile(path.join(ROOT, 'src', 'data', 'dynamic-storyboard.json'), 'utf8')
   );
-  const caption =
-    storyboard.description || `${storyboard.title} #roblox #robloxstory #reels`;
+  const rawCaption =
+    storyboard.description || `${storyboard.title || 'Roblox Story'} #roblox #robloxstory #reels`;
+  const caption = String(rawCaption).trim().slice(0, 2200);
+
+  const graphBase = accessToken.startsWith('IG') ? GRAPH_IG_BASE : GRAPH_FB_BASE;
+  console.log(`Using Instagram Graph endpoint: ${graphBase}`);
 
   // Step 1: Create Reels media container
-  const createRes = await fetch(`${GRAPH_BASE}/${igUserId}/media`, {
+  const createRes = await fetch(`${graphBase}/${encodeURIComponent(igUserId)}/media`, {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
     body: JSON.stringify({
@@ -40,43 +45,92 @@ async function main() {
       share_to_feed: true,
       access_token: accessToken,
     }),
+    signal: AbortSignal.timeout(30_000),
   });
 
   if (!createRes.ok) {
     throw new Error(`IG media container failed (${createRes.status}): ${await createRes.text()}`);
   }
-  const {id: creationId} = await createRes.json();
+  const createData = await createRes.json();
+  const creationId = createData?.id;
+  if (!creationId) {
+    throw new Error(`IG media container response missing id: ${JSON.stringify(createData)}`);
+  }
   console.log(`Created IG media container: ${creationId}`);
 
   // Step 2: Poll until processing finishes
-  for (let attempt = 0; attempt < 30; attempt++) {
+  const maxAttempts = 30;
+  let lastStatus = 'UNKNOWN';
+  let finished = false;
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
     await sleep(5000);
     const statusRes = await fetch(
-      `${GRAPH_BASE}/${creationId}?fields=status_code,status&access_token=${encodeURIComponent(accessToken)}`
+      `${graphBase}/${encodeURIComponent(creationId)}?fields=status_code,status&access_token=${encodeURIComponent(accessToken)}`,
+      {signal: AbortSignal.timeout(30_000)}
     );
-    if (!statusRes.ok) continue;
+    if (!statusRes.ok) {
+      const errBody = await statusRes.text();
+      console.warn(
+        `IG status check failed (${attempt + 1}/${maxAttempts}) HTTP ${statusRes.status}: ${errBody}`
+      );
+      if (statusRes.status === 401 || statusRes.status === 403) {
+        throw new Error(`IG status check unauthorized (${statusRes.status}): ${errBody}`);
+      }
+      continue;
+    }
     const statusData = await statusRes.json();
-    console.log(`IG container status (${attempt + 1}/30): ${statusData.status_code}`);
-    if (statusData.status_code === 'FINISHED') break;
-    if (statusData.status_code === 'ERROR') {
-      throw new Error(`IG container processing failed: ${JSON.stringify(statusData)}`);
+    lastStatus = statusData?.status_code || 'UNKNOWN';
+    console.log(`IG container status (${attempt + 1}/${maxAttempts}): ${lastStatus}`);
+    if (lastStatus === 'FINISHED') {
+      finished = true;
+      break;
+    }
+    if (lastStatus === 'PUBLISHED') {
+      console.log(`IG container ${creationId} is already PUBLISHED.`);
+      return;
+    }
+    if (lastStatus === 'ERROR' || lastStatus === 'EXPIRED') {
+      throw new Error(`IG container processing failed (${lastStatus}): ${JSON.stringify(statusData)}`);
     }
   }
 
-  // Step 3: Publish Reel
-  const pubRes = await fetch(`${GRAPH_BASE}/${igUserId}/media_publish`, {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({
-      creation_id: creationId,
-      access_token: accessToken,
-    }),
-  });
-
-  if (!pubRes.ok) {
-    throw new Error(`IG publish failed (${pubRes.status}): ${await pubRes.text()}`);
+  if (!finished) {
+    throw new Error(
+      `IG container ${creationId} did not finish processing within ${(maxAttempts * 5)}s (last status: ${lastStatus})`
+    );
   }
-  const pubData = await pubRes.json();
+
+  // Step 3: Publish Reel (retry briefly for transient propagation delays right after FINISHED)
+  let pubData = null;
+  let lastPublishErr = null;
+  for (let pubAttempt = 1; pubAttempt <= 3; pubAttempt++) {
+    const pubRes = await fetch(`${graphBase}/${encodeURIComponent(igUserId)}/media_publish`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        creation_id: creationId,
+        access_token: accessToken,
+      }),
+      signal: AbortSignal.timeout(30_000),
+    });
+
+    if (pubRes.ok) {
+      pubData = await pubRes.json();
+      break;
+    }
+
+    const errText = await pubRes.text();
+    lastPublishErr = `IG publish failed (${pubRes.status}): ${errText}`;
+    if (pubRes.status === 401 || pubRes.status === 403 || pubAttempt === 3) {
+      throw new Error(lastPublishErr);
+    }
+    console.warn(`${lastPublishErr} — retrying publish (${pubAttempt}/3)...`);
+    await sleep(4000);
+  }
+
+  if (!pubData?.id) {
+    throw new Error(`IG publish succeeded but response missing id: ${JSON.stringify(pubData)}`);
+  }
   console.log(`Published Instagram Reel! Media ID: ${pubData.id}`);
 }
 

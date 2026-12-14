@@ -15,12 +15,65 @@ async function getAccessToken(clientId, clientSecret, refreshToken) {
       refresh_token: refreshToken,
       grant_type: 'refresh_token',
     }),
+    signal: AbortSignal.timeout(30_000),
   });
   if (!res.ok) {
     throw new Error(`YouTube OAuth token refresh failed (${res.status}): ${await res.text()}`);
   }
   const data = await res.json();
+  if (!data?.access_token) {
+    throw new Error('YouTube OAuth token refresh succeeded but access_token was missing.');
+  }
   return data.access_token;
+}
+
+function sanitizeTitle(rawTitle) {
+  const cleaned = String(rawTitle || '')
+    .replace(/[<>]/g, '')
+    .replace(/[\u0000-\u001F\u007F]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  const base = cleaned || 'Roblox Story';
+  if (/#shorts\b/i.test(base)) {
+    return base.slice(0, 100).trim();
+  }
+  const suffix = ' #Shorts';
+  const maxBaseLen = 100 - suffix.length;
+  return `${base.slice(0, maxBaseLen).trim()}${suffix}`;
+}
+
+function sanitizeDescription(rawDescription, fallbackTitle) {
+  const cleaned = String(rawDescription || '')
+    .replace(/[<>]/g, '')
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+    .trim();
+
+  const fallback = `${fallbackTitle} #roblox #robloxstory #shorts`;
+  return (cleaned || fallback).slice(0, 4900);
+}
+
+async function initiateResumableUpload(accessToken, videoLength, snippet, privacyStatus) {
+  return fetch(
+    'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',
+    {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        'Content-Type': 'application/json; charset=UTF-8',
+        'X-Upload-Content-Length': String(videoLength),
+        'X-Upload-Content-Type': 'video/mp4',
+      },
+      body: JSON.stringify({
+        snippet,
+        status: {
+          privacyStatus,
+          selfDeclaredMadeForKids: false,
+        },
+      }),
+      signal: AbortSignal.timeout(30_000),
+    }
+  );
 }
 
 async function main() {
@@ -38,39 +91,48 @@ async function main() {
     await fs.readFile(path.join(ROOT, 'src', 'data', 'dynamic-storyboard.json'), 'utf8')
   );
   const videoBytes = await fs.readFile(videoPath);
+  if (videoBytes.length === 0) {
+    throw new Error(`YouTube upload aborted: ${videoPath} is empty (0 bytes).`);
+  }
 
-  const title = `${storyboard.title || 'Roblox Story'} #Shorts`.slice(0, 100);
-  const description =
-    storyboard.description || `${storyboard.title} #roblox #robloxstory #shorts`;
-  const privacyStatus = process.env.YOUTUBE_PRIVACY_STATUS || 'public';
+  const title = sanitizeTitle(storyboard.title);
+  const description = sanitizeDescription(storyboard.description, title);
+  const requestedPrivacy = (process.env.YOUTUBE_PRIVACY_STATUS || 'public').trim().toLowerCase();
+  let privacyStatus = ['public', 'unlisted', 'private'].includes(requestedPrivacy)
+    ? requestedPrivacy
+    : 'public';
+
+  const snippet = {
+    title,
+    description,
+    categoryId: '20', // Gaming
+    tags: ['roblox', 'robloxstory', 'shorts', 'robloxshorts'],
+  };
 
   const accessToken = await getAccessToken(clientId, clientSecret, refreshToken);
 
-  // Step 1: Initiate resumable upload
-  const initRes = await fetch(
-    'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',
-    {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${accessToken}`,
-        'Content-Type': 'application/json; charset=UTF-8',
-        'X-Upload-Content-Length': String(videoBytes.length),
-        'X-Upload-Content-Type': 'video/mp4',
-      },
-      body: JSON.stringify({
-        snippet: {
-          title,
-          description,
-          categoryId: '20', // Gaming
-          tags: ['roblox', 'robloxstory', 'shorts', 'robloxshorts'],
-        },
-        status: {
-          privacyStatus,
-          selfDeclaredMadeForKids: false,
-        },
-      }),
-    }
+  // Step 1: Initiate resumable upload (with private fallback for unverified OAuth apps)
+  let initRes = await initiateResumableUpload(
+    accessToken,
+    videoBytes.length,
+    snippet,
+    privacyStatus
   );
+
+  if (!initRes.ok && privacyStatus !== 'private' && (initRes.status === 400 || initRes.status === 403)) {
+    const errText = await initRes.text();
+    console.warn(
+      `YouTube init failed with privacyStatus="${privacyStatus}" (${initRes.status}): ${errText}. ` +
+        'Retrying with privacyStatus="private" (unverified OAuth app fallback)...'
+    );
+    privacyStatus = 'private';
+    initRes = await initiateResumableUpload(
+      accessToken,
+      videoBytes.length,
+      snippet,
+      privacyStatus
+    );
+  }
 
   if (!initRes.ok) {
     throw new Error(`YouTube upload init failed (${initRes.status}): ${await initRes.text()}`);
@@ -89,6 +151,7 @@ async function main() {
       'Content-Length': String(videoBytes.length),
     },
     body: videoBytes,
+    signal: AbortSignal.timeout(300_000),
   });
 
   if (!uploadRes.ok) {
@@ -96,6 +159,9 @@ async function main() {
   }
 
   const result = await uploadRes.json();
+  if (!result?.id) {
+    throw new Error(`YouTube upload succeeded but response did not include video id: ${JSON.stringify(result)}`);
+  }
   console.log(`Uploaded YouTube Short: https://youtube.com/shorts/${result.id} (${privacyStatus})`);
 }
 

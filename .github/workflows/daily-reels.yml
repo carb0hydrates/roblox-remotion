@@ -39,7 +39,7 @@ jobs:
         run: npm ci
 
       - name: Install Python TTS dependencies
-        run: pip install kokoro-onnx soundfile scipy numpy
+        run: pip install -r requirements.txt
 
       - name: Cache Kokoro ONNX models
         id: cache-models

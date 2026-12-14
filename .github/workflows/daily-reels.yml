@@ -105,7 +105,7 @@ jobs:
 
           SESSION="remotion-${{ github.run_id }}-${{ github.run_attempt }}"
           colab --auth=adc new --gpu T4 --session "$SESSION"
-          colab --auth=adc upload -s "$SESSION" build.tar.gz
+          colab --auth=adc upload -s "$SESSION" build.tar.gz build.tar.gz
           colab --auth=adc exec -s "$SESSION" -f scripts/colab_remote_render.py --timeout 1200
           colab --auth=adc download -s "$SESSION" out/dynamic-story.mp4 out/dynamic-story.mp4
           test -s out/dynamic-story.mp4

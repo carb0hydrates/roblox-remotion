@@ -333,7 +333,13 @@ export const DynamicStoryShort: React.FC = () => {
     <AbsoluteFill style={{backgroundColor: '#000000'}}>
       <Audio src={staticFile('audio/dynamic-story.wav')} />
 
-      <ThreeCanvas width={width} height={height} shadows dpr={[1, 2]}>
+      <ThreeCanvas
+        width={width}
+        height={height}
+        dpr={1}
+        shadows={false}
+        gl={{antialias: false, powerPreference: 'high-performance'}}
+      >
         <CinematicCamera {...cam} />
 
         {/* === ACTIVE 3D LOCATION === */}

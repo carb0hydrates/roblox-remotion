@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {useThree} from '@react-three/fiber';
 import {continueRender, delayRender, staticFile, useCurrentFrame} from 'remotion';
+import {FAST_SHADOW_MAP_SIZE, IS_FAST_RENDER} from '../config/renderMode';
 
 export type SkyMode = 'day' | 'night' | 'sunset' | 'alert';
 
@@ -85,6 +86,10 @@ export const RobloxSkybox: React.FC<RobloxSkyboxProps> = ({
   }, [url, mode]);
 
   useEffect(() => {
+    if (IS_FAST_RENDER) {
+      scene.environment = null;
+      return;
+    }
     const pmremGenerator = new THREE.PMREMGenerator(gl);
     const roomEnv = new RoomEnvironment();
     const envRT = pmremGenerator.fromScene(roomEnv, 0.04);
@@ -228,8 +233,8 @@ export const RobloxSkybox: React.FC<RobloxSkyboxProps> = ({
         position={preset.sunPos}
         intensity={preset.sunInt}
         color={preset.sunColor}
-        castShadow
-        shadow-mapSize={[4096, 4096]}
+        castShadow={!IS_FAST_RENDER}
+        shadow-mapSize={FAST_SHADOW_MAP_SIZE}
         shadow-camera-left={-38}
         shadow-camera-right={38}
         shadow-camera-top={38}

@@ -1,6 +1,7 @@
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import {FAST_PROP_SEGMENTS} from '../config/renderMode';
 import {useCurrentFrame} from 'remotion';
 import {RobloxSkybox, type SkyMode} from '../components/RobloxSkybox';
 import {NoiseMaterial} from '../materials/robloxMaterials';
@@ -153,7 +154,7 @@ const RoundedMesh: React.FC<{
 }> = ({
   args,
   radius = 0.1,
-  segments = 4,
+  segments = FAST_PROP_SEGMENTS,
   position,
   rotation,
   castShadow = false,

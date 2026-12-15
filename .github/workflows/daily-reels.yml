@@ -10,14 +10,21 @@ on:
         description: 'Optional custom story topic (leave blank for random)'
         required: false
         default: ''
+      skip_upload:
+        description: 'Skip YouTube & Instagram uploads (benchmark/test mode)'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
 
 jobs:
-  generate-and-post:
+  prepare:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 20
+    outputs:
+      chunks: ${{ steps.compute-chunks.outputs.chunks }}
 
     steps:
       - name: Checkout repository
@@ -38,10 +45,8 @@ jobs:
       - name: Install Node dependencies
         run: npm ci
 
-      - name: Install Python TTS & Colab CLI dependencies
-        run: |
-          pip install -r requirements.txt
-          pip install google-colab-cli
+      - name: Install Python TTS dependencies
+        run: pip install -r requirements.txt
 
       - name: Cache Kokoro ONNX models
         id: cache-models
@@ -84,43 +89,138 @@ jobs:
             --out-wav public/audio/dynamic-story.wav \
             --out-json src/data/dynamic-cues.json
 
-      - name: Bundle Remotion project
+      - name: Bundle Remotion project once (REMOTION_FAST_RENDER=1)
         timeout-minutes: 5
-        run: |
-          npx remotion bundle src/index.ts --out-dir build
-          tar -czf build.tar.gz build
-
-      - name: Render 9:16 3D Roblox Short on Google Colab T4 GPU
-        timeout-minutes: 25
         env:
-          COLAB_ADC_JSON: ${{ secrets.COLAB_ADC_JSON }}
-        run: |
-          if [ -z "$COLAB_ADC_JSON" ]; then
-            echo "ERROR: COLAB_ADC_JSON secret is not set."
-            exit 1
-          fi
-          mkdir -p ~/.config/gcloud out
-          printf '%s' "$COLAB_ADC_JSON" > ~/.config/gcloud/application_default_credentials.json
-          export GOOGLE_APPLICATION_CREDENTIALS="$HOME/.config/gcloud/application_default_credentials.json"
+          REMOTION_FAST_RENDER: '1'
+        run: npx remotion bundle src/index.ts --out-dir build
 
-          SESSION="remotion-${{ github.run_id }}-${{ github.run_attempt }}"
-          colab --auth=adc new --gpu T4 --session "$SESSION"
-          colab --auth=adc upload -s "$SESSION" build.tar.gz build.tar.gz
-          colab --auth=adc exec -s "$SESSION" -f scripts/colab_remote_render.py --timeout 1200
-          colab --auth=adc download -s "$SESSION" out/dynamic-story.mp4 out/dynamic-story.mp4
+      - name: Compute 10 parallel frame chunks
+        id: compute-chunks
+        run: |
+          node -e '
+            const fs = require("fs");
+            const cues = JSON.parse(fs.readFileSync("src/data/dynamic-cues.json", "utf8"));
+            const raw = Number(cues.durationInFrames);
+            const total = (Number.isFinite(raw) && raw > 0 ? raw : 540) + 15;
+            const numChunks = 10;
+            const step = Math.ceil(total / numChunks);
+            const chunks = [];
+            for (let i = 0; i < numChunks; i++) {
+              const start = i * step;
+              if (start >= total) break;
+              const end = Math.min(total - 1, (i + 1) * step - 1);
+              chunks.push({ index: i, start, end });
+            }
+            console.log("Total frames:", total, "Chunks:", JSON.stringify(chunks));
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, "chunks=" + JSON.stringify(chunks) + "\n");
+          '
+
+      - name: Upload bundle & story assets for workers
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-bundle-${{ github.run_id }}
+          path: |
+            build
+            public/audio/dynamic-story.wav
+            stories/dynamic-story.json
+            src/data/dynamic-cues.json
+          retention-days: 1
+
+  render-chunk:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: ${{ fromJson(needs.prepare.outputs.chunks) }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Download pre-built Remotion bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: render-bundle-${{ github.run_id }}
+
+      - name: Install Chromium headless-shell dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            libnss3 libnspr4 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 \
+            libxfixes3 libxrandr2 libgbm1 libpango-1.0-0 libcairo2 libegl1 libgles2 \
+            libasound2t64 || sudo apt-get install -y -qq --no-install-recommends libasound2
+          npx remotion browser ensure
+
+      - name: Render chunk ${{ matrix.chunk.index }} (frames ${{ matrix.chunk.start }}-${{ matrix.chunk.end }})
+        env:
+          REMOTION_FAST_RENDER: '1'
+        run: |
+          mkdir -p out
+          npx remotion render build DynamicStoryShort "out/chunk-${{ matrix.chunk.index }}.mp4" \
+            --frames="${{ matrix.chunk.start }}-${{ matrix.chunk.end }}" \
+            --gl=swangle \
+            --chromium-flags='{"enable-unsafe-swiftshader":true}' \
+            --scale=0.5 \
+            --concurrency=2 \
+            --crf=22 \
+            --muted
+
+      - name: Upload rendered chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ github.run_id }}-${{ matrix.chunk.index }}
+          path: out/chunk-${{ matrix.chunk.index }}.mp4
+          retention-days: 1
+
+  merge-and-publish:
+    needs: [prepare, render-chunk]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install Node dependencies
+        if: github.event.inputs.skip_upload != 'true'
+        run: npm ci
+
+      - name: Download bundle assets & rendered chunks
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Concatenate chunks, upscale to 1080x1920, and mux audio
+        run: |
+          mkdir -p out
+          ls -v artifacts/chunk-${{ github.run_id }}-*/chunk-*.mp4 | sed "s|^|file '|;s|$|'|" > chunks.txt
+          cat chunks.txt
+          ffmpeg -y -f concat -safe 0 -i chunks.txt \
+            -i "artifacts/render-bundle-${{ github.run_id }}/public/audio/dynamic-story.wav" \
+            -vf "scale=1080:1920:flags=lanczos" \
+            -c:v libx264 -preset veryfast -crf 21 \
+            -c:a aac -b:a 192k -shortest \
+            out/dynamic-story.mp4
           test -s out/dynamic-story.mp4
-
-      - name: Stop Colab GPU session
-        if: always()
-        env:
-          COLAB_ADC_JSON: ${{ secrets.COLAB_ADC_JSON }}
-        run: |
-          if [ -z "$COLAB_ADC_JSON" ]; then
-            exit 0
-          fi
-          export GOOGLE_APPLICATION_CREDENTIALS="$HOME/.config/gcloud/application_default_credentials.json"
-          SESSION="remotion-${{ github.run_id }}-${{ github.run_attempt }}"
-          colab --auth=adc stop -s "$SESSION" || true
+          ls -lh out/dynamic-story.mp4
 
       - name: Upload rendered MP4 as workflow artifact
         uses: actions/upload-artifact@v4
@@ -129,7 +229,15 @@ jobs:
           path: out/dynamic-story.mp4
           retention-days: 7
 
+      - name: Restore story metadata for upload scripts
+        if: github.event.inputs.skip_upload != 'true'
+        run: |
+          mkdir -p stories src/data
+          cp "artifacts/render-bundle-${{ github.run_id }}/stories/dynamic-story.json" stories/dynamic-story.json
+          cp "artifacts/render-bundle-${{ github.run_id }}/src/data/dynamic-cues.json" src/data/dynamic-cues.json
+
       - name: Upload to YouTube Shorts
+        if: github.event.inputs.skip_upload != 'true'
         continue-on-error: true
         timeout-minutes: 5
         env:
@@ -140,6 +248,7 @@ jobs:
         run: node scripts/upload-youtube.mjs
 
       - name: Host temporary MP4 for Instagram Graph API
+        if: github.event.inputs.skip_upload != 'true'
         timeout-minutes: 5
         env:
           GH_TOKEN: ${{ github.token }}
@@ -155,6 +264,7 @@ jobs:
           echo "VIDEO_PUBLIC_URL=https://github.com/${{ github.repository }}/releases/download/${TAG}/dynamic-story.mp4" >> "$GITHUB_ENV"
 
       - name: Upload to Instagram Reels
+        if: github.event.inputs.skip_upload != 'true'
         timeout-minutes: 5
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
@@ -162,7 +272,7 @@ jobs:
         run: node scripts/upload-instagram.mjs
 
       - name: Cleanup temporary GitHub Release
-        if: always()
+        if: always() && github.event.inputs.skip_upload != 'true'
         timeout-minutes: 2
         env:
           GH_TOKEN: ${{ github.token }}

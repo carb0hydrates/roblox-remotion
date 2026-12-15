@@ -2,6 +2,7 @@ import React, {useEffect, useLayoutEffect, useRef} from 'react';
 import * as THREE from 'three';
 import {useThree} from '@react-three/fiber';
 import {useCurrentFrame} from 'remotion';
+import {IS_FAST_RENDER} from '../config/renderMode';
 import {EffectComposer} from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/examples/jsm/postprocessing/RenderPass.js';
 import {SSAOPass} from 'three/examples/jsm/postprocessing/SSAOPass.js';
@@ -82,7 +83,7 @@ interface ComposerRig {
  * camera and character joint updates.
  */
 export const CinematicPostProcessing: React.FC<CinematicPostProcessingProps> = ({
-  enabled = true,
+  enabled = !IS_FAST_RENDER,
   focusTarget,
   focusDistance,
   dofAperture = 0.00018,

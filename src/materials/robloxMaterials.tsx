@@ -1,5 +1,6 @@
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
+import {IS_FAST_RENDER} from '../config/renderMode';
 
 export type SurfaceKind =
   | 'grass'
@@ -328,7 +329,7 @@ export function getSurfaceTextures(
   map.wrapT = THREE.RepeatWrapping;
   map.repeat.set(repeat[0], repeat[1]);
   map.colorSpace = THREE.SRGBColorSpace;
-  map.anisotropy = 4;
+  map.anisotropy = IS_FAST_RENDER ? 1 : 4;
   map.needsUpdate = true;
 
   const bumpMap = new THREE.CanvasTexture(bumpCanvas);
@@ -384,6 +385,19 @@ export const NoiseMaterial: React.FC<NoiseMaterialProps> = ({
     [kind, repeat[0], repeat[1]],
   );
   const normalScale = useMemo(() => new THREE.Vector2(0.45, 0.45), []);
+
+  if (IS_FAST_RENDER) {
+    return (
+      <meshStandardMaterial
+        color={color}
+        map={map}
+        roughness={roughness}
+        metalness={metalness}
+        emissive={emissive}
+        emissiveIntensity={emissiveIntensity}
+      />
+    );
+  }
 
   return (
     <meshStandardMaterial

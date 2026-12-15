@@ -24,9 +24,22 @@ import {
   evaluatePose,
   type PoseName,
 } from '../animation/poses';
+import {
+  CustomCharacterRig,
+  type CustomAnatomySpec,
+  type CustomArchetype,
+} from './CustomCharacterRig';
+import {FAST_ROUNDED_SEGMENTS, IS_FAST_RENDER} from '../config/renderMode';
 
-/** Global default character scale so R6 characters (~3.7 units tall) fit naturally inside environments */
-export const DEFAULT_CHARACTER_SCALE = 0.68;
+const CUSTOM_RIG_ARCHETYPES = new Set<CharacterArchetype>([
+  'demon',
+  'robot',
+  'shadow_entity',
+  'beast',
+]);
+
+/** Global default character scale so R6 characters (~2.96 units tall) fit naturally inside environments */
+export const DEFAULT_CHARACTER_SCALE = 0.544;
 
 const BEVEL_MESH_NAMES = new Set([
   'Torso',
@@ -82,8 +95,8 @@ function dominantAxisFace(nx: number, ny: number, nz: number): AxisFace {
  */
 function bevelizeBoxGeometryWithUVs(
   origGeo: THREE.BufferGeometry,
-  radius = 0.15,
-  segments = 5,
+  radius = 0.20,
+  segments = 6,
 ): THREE.BufferGeometry {
   const posAttr = origGeo.getAttribute('position');
   const normAttr = origGeo.getAttribute('normal');
@@ -177,7 +190,7 @@ function bevelizeBoxGeometryWithUVs(
     };
   });
 
-  const safeRadius = Math.min(radius, size.x * 0.42, size.y * 0.42, size.z * 0.42);
+  const safeRadius = Math.min(radius, size.x * 0.44, size.y * 0.44, size.z * 0.44);
   const rounded = new RoundedBoxGeometry(size.x, size.y, size.z, segments, safeRadius);
   rounded.translate(center.x, center.y, center.z);
 
@@ -303,7 +316,14 @@ export interface CharacterDetailsConfig {
   headphones?: boolean;
 }
 
-export type CharacterArchetype = 'human' | 'demon' | 'robot' | 'shadow_entity' | 'beast';
+export type CharacterArchetype =
+  | 'human'
+  | 'angel'
+  | 'superhero'
+  | 'demon'
+  | 'robot'
+  | 'shadow_entity'
+  | 'beast';
 
 export interface RobloxSeedCharacterProps {
   outfit: OutfitId;
@@ -339,6 +359,10 @@ export interface RobloxSeedCharacterProps {
   details?: CharacterDetailsConfig;
   /** Optional character archetype transforming geometry/materials while keeping R6 poses */
   archetype?: CharacterArchetype;
+  /** Optional lightweight raised 3D seam/piping lines on torso, sleeves, and trousers (default true) */
+  surfaceLines?: boolean;
+  /** Optional custom anatomy overrides routed directly to CustomCharacterRig */
+  customAnatomy?: Partial<CustomAnatomySpec>;
 }
 
 function resolveActiveFace(
@@ -394,7 +418,10 @@ export const RobloxSeedCharacter: React.FC<RobloxSeedCharacterProps> = ({
   outfitTrim,
   details,
   archetype = 'human',
+  surfaceLines = !IS_FAST_RENDER,
+  customAnatomy,
 }) => {
+  const useCustomRig = CUSTOM_RIG_ARCHETYPES.has(archetype) || Boolean(customAnatomy);
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const {gl, scene, camera} = useThree();
@@ -406,8 +433,10 @@ export const RobloxSeedCharacter: React.FC<RobloxSeedCharacterProps> = ({
   const faceUrl = activeFace ? staticFile(FACE_EMOTIONS[activeFace]) : null;
 
   // Synchronous delayRender on mount so Remotion waits until GLBs + textures are drawn
-  const [initHandle] = useState(() =>
-    delayRender(`Init RobloxSeedCharacter(${outfit}, ${hair ?? 'none'}, ${activeFace})`),
+  const [initHandle] = useState<number | null>(() =>
+    useCustomRig
+      ? null
+      : delayRender(`Init RobloxSeedCharacter(${outfit}, ${hair ?? 'none'}, ${activeFace})`),
   );
   const pendingHandleRef = useRef<number | null>(initHandle);
 
@@ -425,9 +454,10 @@ export const RobloxSeedCharacter: React.FC<RobloxSeedCharacterProps> = ({
   // Body GLB key excludes faceUrl so mid-scene facial acting swaps textures without reloading the whole rig
   const outfitTrimKey = outfitTrim ? JSON.stringify(outfitTrim) : '';
   const detailsKey = details ? JSON.stringify(details) : '';
-  const bodyAssetKey = `${outfitUrl}|${hairUrl ?? ''}|${hatUrl ?? ''}|${skinColor}|${hairOffset.join(',')}|${wearingShades}|${outfitTrimKey}|${detailsKey}|${archetype}`;
+  const bodyAssetKey = `${outfitUrl}|${hairUrl ?? ''}|${hatUrl ?? ''}|${skinColor}|${hairOffset.join(',')}|${wearingShades}|${outfitTrimKey}|${detailsKey}|${archetype}|${surfaceLines}`;
 
   useEffect(() => {
+    if (useCustomRig) return;
     let cancelled = false;
     if (pendingHandleRef.current === null) {
       pendingHandleRef.current = delayRender(`Reload RobloxSeedCharacter(${outfit})`);
@@ -449,11 +479,11 @@ export const RobloxSeedCharacter: React.FC<RobloxSeedCharacterProps> = ({
             obj.castShadow = true;
             obj.receiveShadow = true;
             if (BEVEL_MESH_NAMES.has(obj.name) && obj.geometry instanceof THREE.BufferGeometry) {
-              obj.geometry = bevelizeBoxGeometryWithUVs(obj.geometry, 0.15, 5);
+              obj.geometry = bevelizeBoxGeometryWithUVs(obj.geometry, 0.20, FAST_ROUNDED_SEGMENTS);
             } else if (obj.name === 'Head' && obj.geometry instanceof THREE.BufferGeometry) {
               const posAttr = obj.geometry.getAttribute('position');
               if (posAttr && posAttr.count <= 36) {
-                obj.geometry = bevelizeBoxGeometryWithUVs(obj.geometry, 0.16, 5);
+                obj.geometry = bevelizeBoxGeometryWithUVs(obj.geometry, 0.16, Math.min(5, FAST_ROUNDED_SEGMENTS));
               } else {
                 obj.geometry = obj.geometry.clone();
                 obj.geometry.computeVertexNormals();
@@ -461,33 +491,39 @@ export const RobloxSeedCharacter: React.FC<RobloxSeedCharacterProps> = ({
             }
             if (obj.material instanceof THREE.MeshStandardMaterial) {
               const mat = obj.material.clone();
-              if (archetype === 'robot') {
-                mat.map = null;
-                mat.color = new THREE.Color(obj.name === 'Head' ? '#7c8ea3' : '#4b5563');
-                mat.roughness = 0.25;
-                mat.metalness = 0.8;
-                mat.envMapIntensity = 0.9;
-              } else if (archetype === 'demon') {
-                mat.map = null;
-                mat.color = new THREE.Color(obj.name === 'Head' ? '#3b0a0f' : '#1c1014');
-                mat.roughness = 0.62;
-                mat.metalness = 0.15;
-                mat.envMapIntensity = 0.35;
-              } else if (archetype === 'shadow_entity') {
-                mat.map = null;
-                mat.color = new THREE.Color('#09090b');
-                mat.roughness = 0.45;
-                mat.metalness = 0.18;
-                mat.envMapIntensity = 0.35;
-              } else if (archetype === 'beast') {
-                mat.map = null;
-                mat.color = new THREE.Color(obj.name === 'Head' ? '#4a3728' : '#36261a');
-                mat.roughness = 0.92;
-                mat.metalness = 0.0;
-                mat.envMapIntensity = 0.2;
-                if (clothBump) {
-                  mat.bumpMap = clothBump;
-                  mat.bumpScale = 0.028;
+              if (archetype === 'angel') {
+                if (obj.name === 'Head') {
+                  mat.color = new THREE.Color(skinColor);
+                  mat.roughness = 0.52;
+                  mat.metalness = 0.0;
+                  mat.envMapIntensity = 0.35;
+                } else {
+                  mat.map = null;
+                  mat.color = new THREE.Color('#f8fafc');
+                  mat.roughness = 0.72;
+                  mat.metalness = 0.08;
+                  mat.envMapIntensity = 0.38;
+                  if (clothBump) {
+                    mat.bumpMap = clothBump;
+                    mat.bumpScale = 0.015;
+                  }
+                }
+              } else if (archetype === 'superhero') {
+                if (obj.name === 'Head') {
+                  mat.color = new THREE.Color(skinColor);
+                  mat.roughness = 0.54;
+                  mat.metalness = 0.0;
+                  mat.envMapIntensity = 0.32;
+                } else {
+                  mat.map = null;
+                  mat.color = new THREE.Color(obj.name === 'Torso' ? '#1d4ed8' : '#0f172a');
+                  mat.roughness = 0.62;
+                  mat.metalness = 0.14;
+                  mat.envMapIntensity = 0.42;
+                  if (clothBump) {
+                    mat.bumpMap = clothBump;
+                    mat.bumpScale = 0.012;
+                  }
                 }
               } else if (obj.name === 'Head') {
                 mat.color = new THREE.Color(skinColor);
@@ -822,7 +858,199 @@ export const RobloxSeedCharacter: React.FC<RobloxSeedCharacterProps> = ({
           const leftArm = body.getObjectByName('Left Arm') ?? body.getObjectByName('LeftArm');
           const rightArm = body.getObjectByName('Right Arm') ?? body.getObjectByName('RightArm');
 
-          if (archetype === 'demon') {
+          if (archetype === 'angel') {
+            const wingFeatherMat = new THREE.MeshStandardMaterial({
+              color: '#f8fafc',
+              roughness: 0.68,
+              metalness: 0.06,
+              emissive: '#fef9c3',
+              emissiveIntensity: 0.08,
+            });
+            const goldTrimMat = new THREE.MeshStandardMaterial({
+              color: '#f59e0b',
+              roughness: 0.28,
+              metalness: 0.82,
+            });
+            const haloMat = new THREE.MeshStandardMaterial({
+              color: '#fde047',
+              emissive: '#fbbf24',
+              emissiveIntensity: 2.4,
+              toneMapped: false,
+            });
+            if (headMesh) {
+              addDetailMesh(
+                headMesh,
+                new THREE.TorusGeometry(0.48, 0.055, 12, 32),
+                haloMat,
+                [0, 0.96, -0.02],
+                [Math.PI * 0.5 - 0.1, 0, 0],
+              );
+            }
+            if (torsoMesh) {
+              addDetailMesh(
+                torsoMesh,
+                new RoundedBoxGeometry(0.42, 0.42, 0.08, 3, 0.03),
+                goldTrimMat,
+                [0, 0.2, 0.52],
+                [0, 0, Math.PI * 0.25],
+              );
+              addDetailMesh(
+                torsoMesh,
+                new RoundedBoxGeometry(2.04, 0.18, 1.06, 3, 0.04),
+                goldTrimMat,
+                [0, -0.78, 0],
+              );
+              for (const side of [-1, 1]) {
+                addDetailMesh(
+                  torsoMesh,
+                  new RoundedBoxGeometry(0.28, 0.32, 0.16, 3, 0.05),
+                  goldTrimMat,
+                  [side * 0.34, 0.48, -0.58],
+                  [0.08, -side * 0.25, -side * 0.15],
+                );
+                const wingBlades: Array<{
+                  w: number;
+                  h: number;
+                  pos: [number, number, number];
+                  rot: [number, number, number];
+                }> = [
+                  {
+                    w: 0.28,
+                    h: 1.45,
+                    pos: [side * 1.15, 0.88, -0.82],
+                    rot: [0.18, -side * 0.34, -side * 0.62],
+                  },
+                  {
+                    w: 0.26,
+                    h: 1.25,
+                    pos: [side * 1.02, 0.52, -0.78],
+                    rot: [0.16, -side * 0.32, -side * 0.48],
+                  },
+                  {
+                    w: 0.24,
+                    h: 1.02,
+                    pos: [side * 0.84, 0.2, -0.74],
+                    rot: [0.14, -side * 0.28, -side * 0.34],
+                  },
+                  {
+                    w: 0.22,
+                    h: 0.78,
+                    pos: [side * 0.62, -0.04, -0.7],
+                    rot: [0.12, -side * 0.24, -side * 0.2],
+                  },
+                ];
+                for (const blade of wingBlades) {
+                  addDetailMesh(
+                    torsoMesh,
+                    new RoundedBoxGeometry(blade.w, blade.h, 0.08, 3, 0.035),
+                    wingFeatherMat,
+                    blade.pos,
+                    blade.rot,
+                  );
+                }
+              }
+            }
+            for (const arm of [leftArm, rightArm]) {
+              if (arm) {
+                addDetailMesh(
+                  arm,
+                  new RoundedBoxGeometry(1.06, 0.22, 1.06, 3, 0.05),
+                  goldTrimMat,
+                  [0, -0.68, 0],
+                );
+              }
+            }
+          } else if (archetype === 'superhero') {
+            const capeMat = new THREE.MeshStandardMaterial({
+              color: '#dc2626',
+              roughness: 0.72,
+              metalness: 0.06,
+            });
+            const heroGoldMat = new THREE.MeshStandardMaterial({
+              color: '#facc15',
+              roughness: 0.26,
+              metalness: 0.82,
+            });
+            const heroAccentMat = new THREE.MeshStandardMaterial({
+              color: '#0f172a',
+              roughness: 0.45,
+              metalness: 0.35,
+            });
+            const crestGlowMat = new THREE.MeshStandardMaterial({
+              color: '#38bdf8',
+              emissive: '#38bdf8',
+              emissiveIntensity: 2.2,
+              toneMapped: false,
+            });
+            if (torsoMesh) {
+              addDetailMesh(
+                torsoMesh,
+                new RoundedBoxGeometry(0.56, 0.56, 0.08, 3, 0.03),
+                heroGoldMat,
+                [0, 0.24, 0.52],
+                [0, 0, Math.PI * 0.25],
+              );
+              addDetailMesh(
+                torsoMesh,
+                new RoundedBoxGeometry(0.32, 0.32, 0.1, 3, 0.025),
+                crestGlowMat,
+                [0, 0.24, 0.53],
+                [0, 0, Math.PI * 0.25],
+              );
+              addDetailMesh(
+                torsoMesh,
+                new RoundedBoxGeometry(2.06, 0.2, 1.08, 3, 0.04),
+                heroGoldMat,
+                [0, -0.78, 0],
+              );
+              addDetailMesh(
+                torsoMesh,
+                new RoundedBoxGeometry(1.42, 0.18, 0.14, 3, 0.04),
+                heroGoldMat,
+                [0, 0.82, -0.54],
+              );
+              addDetailMesh(
+                torsoMesh,
+                new RoundedBoxGeometry(1.68, 2.55, 0.08, 4, 0.035),
+                capeMat,
+                [0, -0.36, -0.82],
+                [0.22, 0, 0],
+              );
+              addDetailMesh(
+                torsoMesh,
+                new RoundedBoxGeometry(1.86, 0.45, 0.08, 3, 0.035),
+                capeMat,
+                [0, -1.48, -1.08],
+                [0.32, 0, 0],
+              );
+            }
+            for (const [arm, side] of [
+              [leftArm, 1],
+              [rightArm, -1],
+            ] as const) {
+              if (arm) {
+                addDetailMesh(
+                  arm,
+                  new RoundedBoxGeometry(1.18, 0.38, 1.18, 3, 0.09),
+                  heroGoldMat,
+                  [0, 0.72, 0],
+                  [0, 0, side * 0.16],
+                );
+                addDetailMesh(
+                  arm,
+                  new RoundedBoxGeometry(1.1, 0.64, 1.1, 3, 0.06),
+                  heroAccentMat,
+                  [0, -0.36, 0],
+                );
+                addDetailMesh(
+                  arm,
+                  new RoundedBoxGeometry(1.14, 0.14, 1.14, 3, 0.04),
+                  heroGoldMat,
+                  [0, -0.08, 0],
+                );
+              }
+            }
+          } else if (archetype === 'demon') {
             const hornMat = new THREE.MeshStandardMaterial({
               color: '#1f1215',
               roughness: 0.35,
@@ -1005,6 +1233,122 @@ export const RobloxSeedCharacter: React.FC<RobloxSeedCharacterProps> = ({
           }
         }
 
+        // Rounded 3D hand end-caps and shoe/foot caps so wrists, hands, ankles, and feet have zero sharp corners
+        const handCapMat = new THREE.MeshStandardMaterial({
+          color: skinColor,
+          roughness: 0.54,
+          metalness: 0.0,
+          envMapIntensity: 0.32,
+        });
+        const shoeCapMat = new THREE.MeshStandardMaterial({
+          color: '#18181b',
+          roughness: 0.58,
+          metalness: 0.08,
+          envMapIntensity: 0.28,
+        });
+        const seamMat = new THREE.MeshStandardMaterial({
+          color: '#1e293b',
+          roughness: 0.78,
+          metalness: 0.02,
+          envMapIntensity: 0.22,
+        });
+
+        for (const [armName, side] of [
+          ['Left Arm', -1],
+          ['LeftArm', -1],
+          ['Right Arm', 1],
+          ['RightArm', 1],
+        ] as const) {
+          const armMesh = body.getObjectByName(armName);
+          if (armMesh instanceof THREE.Mesh) {
+            armMesh.geometry.computeBoundingBox();
+            const ab = armMesh.geometry.boundingBox;
+            if (ab) {
+              const aSize = new THREE.Vector3();
+              const aCenter = new THREE.Vector3();
+              ab.getSize(aSize);
+              ab.getCenter(aCenter);
+              const handR = Math.min(aSize.x, aSize.z) * 0.36;
+              addDetailMesh(
+                armMesh,
+                new RoundedBoxGeometry(aSize.x * 0.9, 0.28, aSize.z * 0.9, 4, handR),
+                handCapMat,
+                [aCenter.x, aCenter.y - aSize.y * 0.5 + 0.06, aCenter.z],
+              );
+              if (surfaceLines) {
+                addDetailMesh(
+                  armMesh,
+                  new RoundedBoxGeometry(0.03, aSize.y * 0.66, 0.03, 1, 0.008),
+                  seamMat,
+                  [aCenter.x + side * (aSize.x * 0.5 + 0.012), aCenter.y + aSize.y * 0.06, aCenter.z],
+                );
+              }
+            }
+          }
+        }
+
+        for (const [legName, side] of [
+          ['Left Leg', -1],
+          ['LeftLeg', -1],
+          ['Right Leg', 1],
+          ['RightLeg', 1],
+        ] as const) {
+          const legMesh = body.getObjectByName(legName);
+          if (legMesh instanceof THREE.Mesh) {
+            legMesh.geometry.computeBoundingBox();
+            const lb = legMesh.geometry.boundingBox;
+            if (lb) {
+              const lSize = new THREE.Vector3();
+              const lCenter = new THREE.Vector3();
+              lb.getSize(lSize);
+              lb.getCenter(lCenter);
+              addDetailMesh(
+                legMesh,
+                new RoundedBoxGeometry(lSize.x * 1.02, 0.24, lSize.z * 1.14, 4, 0.08),
+                shoeCapMat,
+                [lCenter.x, lCenter.y - lSize.y * 0.5 + 0.09, lCenter.z + 0.05],
+              );
+              if (surfaceLines) {
+                addDetailMesh(
+                  legMesh,
+                  new RoundedBoxGeometry(0.03, lSize.y * 0.7, 0.03, 1, 0.008),
+                  seamMat,
+                  [lCenter.x + side * (lSize.x * 0.5 + 0.012), lCenter.y + lSize.y * 0.04, lCenter.z],
+                );
+              }
+            }
+          }
+        }
+
+        if (surfaceLines) {
+          const torsoMesh = body.getObjectByName('Torso');
+          if (torsoMesh instanceof THREE.Mesh) {
+            torsoMesh.geometry.computeBoundingBox();
+            const tb = torsoMesh.geometry.boundingBox;
+            if (tb) {
+              const tSize = new THREE.Vector3();
+              const tCenter = new THREE.Vector3();
+              tb.getSize(tSize);
+              tb.getCenter(tCenter);
+              // Front center placket seam + left/right side seams
+              addDetailMesh(
+                torsoMesh,
+                new RoundedBoxGeometry(0.032, tSize.y * 0.84, 0.028, 1, 0.008),
+                seamMat,
+                [tCenter.x, tCenter.y, tCenter.z + tSize.z * 0.5 + 0.012],
+              );
+              for (const side of [-1, 1]) {
+                addDetailMesh(
+                  torsoMesh,
+                  new RoundedBoxGeometry(0.028, tSize.y * 0.82, 0.03, 1, 0.008),
+                  seamMat,
+                  [tCenter.x + side * (tSize.x * 0.5 + 0.01), tCenter.y, tCenter.z],
+                );
+              }
+            }
+          }
+        }
+
         setLoaded({key: bodyAssetKey, body, faceMount});
       })
       .catch((err) => {
@@ -1021,6 +1365,7 @@ export const RobloxSeedCharacter: React.FC<RobloxSeedCharacterProps> = ({
 
   // Load face texture independently for instant, distortion-free facial acting
   useEffect(() => {
+    if (useCustomRig) return;
     let cancelled = false;
     if (!faceUrl) {
       setLoadedFace({url: null, tex: null});
@@ -1104,7 +1449,11 @@ export const RobloxSeedCharacter: React.FC<RobloxSeedCharacterProps> = ({
             ? '#a855f7'
             : archetype === 'beast'
               ? '#f59e0b'
-              : undefined);
+              : archetype === 'angel'
+                ? '#fde047'
+                : archetype === 'superhero'
+                  ? '#38bdf8'
+                  : undefined);
     if (effectiveGlowColor) {
       const glowGroup = new THREE.Group();
       glowGroup.name = 'AttachedEmissiveEyes';
@@ -1239,19 +1588,42 @@ export const RobloxSeedCharacter: React.FC<RobloxSeedCharacterProps> = ({
     camera,
   ]);
 
+  if (useCustomRig) {
+    const customArchetype: CustomArchetype =
+      archetype === 'demon' ||
+      archetype === 'robot' ||
+      archetype === 'shadow_entity' ||
+      archetype === 'beast'
+        ? archetype
+        : 'demon';
+    const mergedAnatomy: Partial<CustomAnatomySpec> = {
+      surfaceLines,
+      ...customAnatomy,
+    };
+    return (
+      <CustomCharacterRig
+        archetype={customArchetype}
+        customAnatomy={mergedAnatomy}
+        pose={pose}
+        poses={poses}
+        phaseOffset={phaseOffset}
+        position={position}
+        rotation={rotation}
+        scale={scale}
+        headRotOffset={headRotOffset}
+        bodyLean={bodyLean}
+        emissiveEyes={emissiveEyes}
+        rimLight={rimLight}
+      />
+    );
+  }
+
   if (!loaded) {
     return null;
   }
 
-  const effectiveScale =
-    archetype === 'shadow_entity'
-      ? scale * 1.12
-      : archetype === 'beast'
-        ? scale * 1.15
-        : scale;
-
   return (
-    <group position={position} rotation={rotation} scale={effectiveScale}>
+    <group position={position} rotation={rotation} scale={scale}>
       <primitive object={loaded.body} />
       {rimLight && (
         <pointLight position={[0, 4.6, -2.2]} color="#dbeafe" intensity={6.5} distance={6.5} />

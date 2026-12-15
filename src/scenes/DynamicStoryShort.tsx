@@ -24,6 +24,7 @@ import {
   type CharacterArchetype,
 } from '../components/RobloxSeedCharacter';
 import {ShortsHUD, type CaptionCue} from '../components/ShortsHUD';
+import {IS_FAST_RENDER} from '../config/renderMode';
 import {
   FACE_EMOTIONS,
   HAIRSTYLES,
@@ -326,7 +327,8 @@ export const DynamicStoryShort: React.FC = () => {
     cam = clampCameraShot(cam, {...ROOM_CAMERA_BOUNDS[boundsKey], margin: 0.45});
   }
 
-  const bgSlots = BG_SLOTS_BY_LOCATION[location] ?? BG_SLOTS_BY_LOCATION.RobloxTown;
+  const rawBgSlots = BG_SLOTS_BY_LOCATION[location] ?? BG_SLOTS_BY_LOCATION.RobloxTown;
+  const bgSlots = IS_FAST_RENDER ? rawBgSlots.slice(0, 2) : rawBgSlots;
   const mood = beat.mood ?? 'day';
 
   return (

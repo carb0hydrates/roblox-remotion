@@ -210,6 +210,8 @@ jobs:
 
       - name: Concatenate chunks, upscale to 1080x1920, and mux audio
         run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg
           mkdir -p out
           ls -v artifacts/chunk-${{ github.run_id }}-*/chunk-*.mp4 | sed "s|^|file '|;s|$|'|" > chunks.txt
           cat chunks.txt

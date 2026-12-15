@@ -101,7 +101,7 @@ jobs:
           REMOTION_FAST_RENDER: '1'
         run: npx remotion bundle src/index.ts --out-dir build
 
-      - name: Compute 10 parallel frame chunks
+      - name: Compute 16 parallel frame chunks
         id: compute-chunks
         run: |
           node -e '
@@ -109,7 +109,7 @@ jobs:
             const cues = JSON.parse(fs.readFileSync("src/data/dynamic-cues.json", "utf8"));
             const raw = Number(cues.durationInFrames);
             const total = (Number.isFinite(raw) && raw > 0 ? raw : 540) + 15;
-            const numChunks = 10;
+            const numChunks = 16;
             const step = Math.ceil(total / numChunks);
             const chunks = [];
             for (let i = 0; i < numChunks; i++) {

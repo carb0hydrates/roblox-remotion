@@ -143,19 +143,21 @@ function pick(val, allowed, fallback) {
 
 async function callGemini(apiKey, topicHint) {
   const prompt = `You are a viral 9:16 Roblox Shorts director for ages 13-18.
-Generate a 12-to-14 beat story JSON about: ${topicHint}.
+Generate a 20-to-24 beat story JSON about: ${topicHint}.
 
 STRICT RULES:
 1. Beat 1 ("hook_1") MUST be < 12 words, dropping straight into action/conflict or a cheeky PG-13 Instagram-safe hook. NO slow "In this town..." or "It started like a normal day..." setups.
 2. Main Character ("mc") MUST be confident, composed, clever, or overpowered (smug, crossedArms, yeah, calmSmile) who outsmarts the rival/bully/authority.
-3. NO Unicode emojis anywhere. Clean English dialogue & narration only.
-4. Keep each beat text punchy (9 to 15 words) and generate 12 to 14 beats so total video is 35 to 52 seconds.
-5. Use ONLY these location IDs: ${LOCATION_IDS.join(', ')}.
-6. Use ONLY these camera presets per beat: "establishingWide", "centerMedium", "leftMedium", "rightMedium". (Whenever a character speaks, frame that character's slot!)
-7. Use ONLY these character slots: "center", "left", "right", "back". Each actor in a beat MUST have a DIFFERENT slot!
-8. Use ONLY these poses: ${VALID_POSES.join(', ')}.
-9. Use ONLY these faces: ${VALID_FACES.join(', ')}.
-10. Use ONLY these sfx: ${VALID_SFX.join(', ')}.
+3. SIMPLE, EASY ENGLISH ONLY: Use short, everyday words that teens actually say out loud. NO complex, formal, or fancy vocabulary (no words like "extort", "sabotage", "orchestrate", "retaliate", "humiliate", "unbeknownst"). Keep sentences clear, punchy, and easy to read fast.
+4. NO Unicode emojis anywhere. Clean English dialogue & narration only.
+5. Keep each beat text punchy (9 to 16 words) and generate 20 to 24 beats so total video is 80 to 88 seconds (fits both YouTube Shorts and 90s Instagram Reels).
+6. Build a richer 5-part arc across multiple locations: Hook (beats 1-3) -> Escalation (beats 4-9) -> Twist/Trap (beats 10-15) -> Confrontation (beats 16-20) -> Payoff/Ending (beats 21-24).
+7. Use ONLY these location IDs: ${LOCATION_IDS.join(', ')}.
+8. Use ONLY these camera presets per beat: "establishingWide", "centerMedium", "leftMedium", "rightMedium". (Whenever a character speaks, frame that character's slot!)
+9. Use ONLY these character slots: "center", "left", "right", "back". Each actor in a beat MUST have a DIFFERENT slot!
+10. Use ONLY these poses: ${VALID_POSES.join(', ')}.
+11. Use ONLY these faces: ${VALID_FACES.join(', ')}.
+12. Use ONLY these sfx: ${VALID_SFX.join(', ')}.
 
 Return ONLY valid JSON matching this exact structure (no markdown fences):
 {
@@ -209,7 +211,7 @@ Return ONLY valid JSON matching this exact structure (no markdown fences):
             contents: [{parts: [{text: prompt}]}],
             generationConfig: {
               temperature: 0.9,
-              maxOutputTokens: 4096,
+              maxOutputTokens: 8192,
               responseMimeType: 'application/json',
             },
           }),

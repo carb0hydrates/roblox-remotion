@@ -15,12 +15,18 @@ on:
         type: boolean
         required: false
         default: false
+      reuse_run_id:
+        description: 'Optional: reuse chunks from a previous run ID (skips render, tests merge & upload in ~1 min)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   prepare:
+    if: github.event.inputs.reuse_run_id == ''
     runs-on: ubuntu-latest
     timeout-minutes: 20
     outputs:
@@ -125,6 +131,7 @@ jobs:
             public/audio/dynamic-story.wav
             stories/dynamic-story.json
             src/data/dynamic-cues.json
+            src/data/dynamic-storyboard.json
           retention-days: 1
 
   render-chunk:
@@ -186,6 +193,7 @@ jobs:
 
   merge-and-publish:
     needs: [prepare, render-chunk]
+    if: always() && (needs.render-chunk.result == 'success' || github.event.inputs.reuse_run_id != '')
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
@@ -207,16 +215,19 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           path: artifacts
+          run-id: ${{ github.event.inputs.reuse_run_id || github.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Concatenate chunks, upscale to 1080x1920, and mux audio
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends ffmpeg
           mkdir -p out
-          ls -v artifacts/chunk-${{ github.run_id }}-*/chunk-*.mp4 | sed "s|^|file '|;s|$|'|" > chunks.txt
+          TARGET_RUN_ID="${{ github.event.inputs.reuse_run_id || github.run_id }}"
+          ls -v artifacts/chunk-${TARGET_RUN_ID}-*/chunk-*.mp4 | sed "s|^|file '|;s|$|'|" > chunks.txt
           cat chunks.txt
           ffmpeg -y -f concat -safe 0 -i chunks.txt \
-            -i "artifacts/render-bundle-${{ github.run_id }}/public/audio/dynamic-story.wav" \
+            -i "artifacts/render-bundle-${TARGET_RUN_ID}/public/audio/dynamic-story.wav" \
             -vf "scale=1080:1920:flags=lanczos" \
             -c:v libx264 -preset veryfast -crf 21 \
             -c:a aac -b:a 192k -shortest \
@@ -235,8 +246,12 @@ jobs:
         if: github.event.inputs.skip_upload != 'true'
         run: |
           mkdir -p stories src/data
-          cp "artifacts/render-bundle-${{ github.run_id }}/stories/dynamic-story.json" stories/dynamic-story.json
-          cp "artifacts/render-bundle-${{ github.run_id }}/src/data/dynamic-cues.json" src/data/dynamic-cues.json
+          TARGET_RUN_ID="${{ github.event.inputs.reuse_run_id || github.run_id }}"
+          cp "artifacts/render-bundle-${TARGET_RUN_ID}/stories/dynamic-story.json" stories/dynamic-story.json
+          cp "artifacts/render-bundle-${TARGET_RUN_ID}/src/data/dynamic-cues.json" src/data/dynamic-cues.json
+          if [ -f "artifacts/render-bundle-${TARGET_RUN_ID}/src/data/dynamic-storyboard.json" ]; then
+            cp "artifacts/render-bundle-${TARGET_RUN_ID}/src/data/dynamic-storyboard.json" src/data/dynamic-storyboard.json
+          fi
 
       - name: Upload to YouTube Shorts
         if: github.event.inputs.skip_upload != 'true'

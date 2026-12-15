@@ -1,9 +1,9 @@
-name: Daily Roblox Shorts & Reels (3x/day)
+name: Daily Roblox Shorts & Reels (4x/day)
 
 on:
   schedule:
-    # Runs 3 times daily at 08:00, 14:00, and 20:00 UTC
-    - cron: '0 8,14,20 * * *'
+    # Runs 4 times daily at 02:00, 08:00, 14:00, and 20:00 UTC (07:30, 13:30, 19:30, 01:30 IST)
+    - cron: '0 2,8,14,20 * * *'
   workflow_dispatch:
     inputs:
       custom_topic:

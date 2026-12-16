@@ -2,8 +2,9 @@ name: Daily Roblox Shorts & Reels (4x/day)
 
 on:
   schedule:
-    # Runs 4 times daily at 02:00, 08:00, 14:00, and 20:00 UTC (07:30, 13:30, 19:30, 01:30 IST)
-    - cron: '0 2,8,14,20 * * *'
+    # Runs 4 times daily at :17 past 02, 08, 14, 20 UTC (07:47, 13:47, 19:47, 01:47 IST)
+    # Off-minute (:17) avoids GitHub Actions :00 top-of-hour scheduler drops/delays
+    - cron: '17 2,8,14,20 * * *'
   workflow_dispatch:
     inputs:
       custom_topic:
@@ -26,7 +27,7 @@ permissions:
 
 jobs:
   prepare:
-    if: github.event.inputs.reuse_run_id == ''
+    if: github.event_name != 'workflow_dispatch' || github.event.inputs.reuse_run_id == ''
     runs-on: ubuntu-latest
     timeout-minutes: 20
     outputs:
@@ -193,7 +194,7 @@ jobs:
 
   merge-and-publish:
     needs: [prepare, render-chunk]
-    if: always() && (needs.render-chunk.result == 'success' || github.event.inputs.reuse_run_id != '')
+    if: always() && (needs.render-chunk.result == 'success' || (github.event_name == 'workflow_dispatch' && github.event.inputs.reuse_run_id != ''))
     runs-on: ubuntu-latest
     timeout-minutes: 15
 

@@ -10,6 +10,28 @@ on:
         description: 'Optional custom story topic (leave blank for random)'
         required: false
         default: ''
+      genre:
+        description: 'Optional genre override (auto-rotates away from recent reels if blank)'
+        type: choice
+        required: false
+        default: ''
+        options:
+          - ''
+          - scp_containment
+          - celestial_war
+          - cyber_sci_fi
+          - abyss_fantasy
+          - superhero_clash
+          - teen_outsmart
+      start_location:
+        description: 'Optional starting 3D location ID (leave blank for genre-matched auto)'
+        required: false
+        default: ''
+      force_nonhuman:
+        description: 'Force at least 2 non-human/angel/SCP/monster archetypes in cast'
+        type: boolean
+        required: false
+        default: false
       skip_upload:
         description: 'Skip YouTube & Instagram uploads (benchmark/test mode)'
         type: boolean
@@ -84,6 +106,9 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           CUSTOM_TOPIC: ${{ github.event.inputs.custom_topic }}
+          FORCE_GENRE: ${{ github.event.inputs.genre }}
+          FORCE_LOCATION: ${{ github.event.inputs.start_location }}
+          FORCE_NONHUMAN: ${{ github.event.inputs.force_nonhuman }}
         run: node scripts/generate-daily-story.mjs
 
       - name: Generate Kokoro am_adam helium voiceover
@@ -130,6 +155,7 @@ jobs:
             build
             public/audio/dynamic-story.wav
             stories/dynamic-story.json
+            stories/history.json
             src/data/dynamic-cues.json
             src/data/dynamic-storyboard.json
           retention-days: 1
@@ -301,3 +327,20 @@ jobs:
           fi
           TAG="temp-reel-${{ github.run_id }}-${{ github.run_attempt }}"
           gh release delete "$TAG" --yes --cleanup-tag || true
+
+      - name: Persist reel history for anti-repetition & keep schedule active
+        if: github.event.inputs.reuse_run_id == '' && github.event.inputs.skip_upload != 'true'
+        run: |
+          TARGET_RUN_ID="${{ github.run_id }}"
+          if [ -f "artifacts/render-bundle-${TARGET_RUN_ID}/stories/history.json" ]; then
+            mkdir -p stories
+            cp "artifacts/render-bundle-${TARGET_RUN_ID}/stories/history.json" stories/history.json
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add stories/history.json
+            if ! git diff --cached --quiet; then
+              git commit -m "chore: update reel anti-repetition history [skip ci]"
+              git pull --rebase origin "${{ github.ref_name }}" || true
+              git push origin "HEAD:${{ github.ref_name }}" || true
+            fi
+          fi

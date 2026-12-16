@@ -39,7 +39,9 @@ export type RoomCameraId =
   | 'SecretSleepBunker'
   | 'IndoorLoungeCorner'
   | 'SchoolBasement'
-  | 'VIPLounge';
+  | 'VIPLounge'
+  | 'CrystalAbyss'
+  | 'SCPContainmentLab';
 
 /**
  * Verified interior camera bounds derived directly from the wall, floor, and ceiling
@@ -163,6 +165,24 @@ export const ROOM_CAMERA_BOUNDS: Record<RoomCameraId, CameraBounds> = {
     minZ: -9.5,
     maxZ: 9.5,
   },
+  // CrystalAbyss: obsidian cavern walls at x=+-15.0 (pillars inner edge +-11.35), z=+-15.5 (crystals +-13.2), ceiling y=14.0 (stalactites >= 11.2)
+  CrystalAbyss: {
+    minX: -10.8,
+    maxX: 10.8,
+    minY: 0.9,
+    maxY: 10.4,
+    minZ: -12.2,
+    maxZ: 12.2,
+  },
+  // SCPContainmentLab: blast walls at x=+-11.5 (ribs +-10.6), z=-11.5..+12.5 (tubes -8.8), ceiling y=10.2
+  SCPContainmentLab: {
+    minX: -9.6,
+    maxX: 9.6,
+    minY: 0.9,
+    maxY: 9.0,
+    minZ: -8.2,
+    maxZ: 10.5,
+  },
 };
 
 export type CameraEasing = 'linear' | 'smoothstep' | 'smootherstep';
@@ -194,7 +214,7 @@ export interface ShotPresetConfig {
 }
 
 /**
- * Calibrated 9:16 Environment-First framing presets for DEFAULT_CHARACTER_SCALE = 0.68 (~3.7 units tall).
+ * Calibrated 9:16 Environment-First framing presets for DEFAULT_CHARACTER_SCALE = 0.544 (~2.96 units tall).
  * Targets:
  * - veryWideEstablishing: 8–15% character frame height
  * - establishingWide:     12–22% character frame height
@@ -205,37 +225,37 @@ export interface ShotPresetConfig {
 export const SHOT_PRESETS: Record<ShotType, ShotPresetConfig> = {
   veryWideEstablishing: {
     distance: 38.0,
-    targetYOffset: 2.3,
+    targetYOffset: 1.84,
     cameraYOffset: 10.5,
     fov: 48,
   },
   establishingWide: {
     distance: 26.0,
-    targetYOffset: 2.2,
+    targetYOffset: 1.76,
     cameraYOffset: 7.2,
     fov: 46,
   },
   fullBody: {
     distance: 17.5,
-    targetYOffset: 1.9,
+    targetYOffset: 1.52,
     cameraYOffset: 2.7,
     fov: 44,
   },
   medium: {
     distance: 11.6,
-    targetYOffset: 2.35,
+    targetYOffset: 1.88,
     cameraYOffset: 2.75,
     fov: 42,
   },
   mediumCloseUp: {
     distance: 9.8,
-    targetYOffset: 2.55,
+    targetYOffset: 2.04,
     cameraYOffset: 2.85,
     fov: 40,
   },
   closeUp: {
     distance: 8.6,
-    targetYOffset: 2.75,
+    targetYOffset: 2.2,
     cameraYOffset: 2.9,
     fov: 38,
   },

@@ -471,9 +471,10 @@ Return ONLY valid JSON matching this structure (no markdown fences):
     ? [process.env.GEMINI_MODEL.trim()]
     : [
         'gemini-4-hydrogen',
+        'gemini-3.8-flash',
+        'gemini-3.6-flash',
         'gemini-3.5-flash-lite',
-        'gemini-2.5-flash',
-        'gemini-2.0-flash',
+        'gemini-3.1-flash-lite',
       ];
 
   const maxAttemptsPerModel = 3;

@@ -5,7 +5,15 @@ import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeomet
 import {useCurrentFrame, useVideoConfig} from 'remotion';
 import {blendPose, evaluatePose, type PoseKeyframeSpec, type PoseName} from '../animation/poses';
 
-export type CustomArchetype = 'demon' | 'robot' | 'shadow_entity' | 'beast' | 'angel' | 'superhero';
+export type CustomArchetype =
+  | 'demon'
+  | 'robot'
+  | 'shadow_entity'
+  | 'beast'
+  | 'angel'
+  | 'superhero'
+  | 'scp_anomaly'
+  | 'cyborg';
 
 export interface CustomAnatomySpec {
   torsoSize: [number, number, number];
@@ -20,6 +28,14 @@ export interface CustomAnatomySpec {
   spines?: boolean;
   visor?: boolean;
   surfaceLines?: boolean;
+  wings?: 'angel' | 'demon' | 'cyber' | 'none';
+  halo?: boolean;
+  multiEyes?: number;
+  tentacles?: number;
+  tail?: boolean;
+  cape?: boolean;
+  auraRing?: boolean;
+  containmentCollar?: boolean;
   roughness?: number;
   metalness?: number;
   heightScale?: number;
@@ -107,9 +123,12 @@ export const ARCHETYPE_ANATOMIES: Record<CustomArchetype, CustomAnatomySpec> = {
     spines: false,
     visor: false,
     surfaceLines: true,
+    wings: 'angel',
+    halo: true,
+    auraRing: true,
     roughness: 0.45,
     metalness: 0.15,
-    heightScale: 1.1,
+    heightScale: 1.12,
   },
   superhero: {
     torsoSize: [1.95, 2.15, 1.05],
@@ -124,9 +143,48 @@ export const ARCHETYPE_ANATOMIES: Record<CustomArchetype, CustomAnatomySpec> = {
     spines: false,
     visor: true,
     surfaceLines: true,
+    cape: true,
     roughness: 0.55,
     metalness: 0.2,
     heightScale: 1.06,
+  },
+  scp_anomaly: {
+    torsoSize: [1.12, 2.45, 0.64],
+    headSize: [0.84, 1.48, 0.84],
+    armSize: [0.42, 3.25, 0.42],
+    legSize: [0.48, 3.15, 0.48],
+    skinColor: '#d6d3d1',
+    accentColor: '#991b1b',
+    glowColor: '#ef4444',
+    horns: false,
+    claws: true,
+    spines: true,
+    visor: false,
+    surfaceLines: true,
+    multiEyes: 4,
+    tentacles: 3,
+    containmentCollar: true,
+    roughness: 0.78,
+    metalness: 0.08,
+    heightScale: 1.24,
+  },
+  cyborg: {
+    torsoSize: [1.72, 2.1, 0.96],
+    headSize: [1.0, 1.04, 1.0],
+    armSize: [0.68, 2.15, 0.68],
+    legSize: [0.72, 2.2, 0.72],
+    skinColor: '#334155',
+    accentColor: '#0f172a',
+    glowColor: '#22d3ee',
+    horns: false,
+    claws: false,
+    spines: false,
+    visor: true,
+    surfaceLines: true,
+    wings: 'cyber',
+    roughness: 0.34,
+    metalness: 0.68,
+    heightScale: 1.05,
   },
 };
 
@@ -204,7 +262,13 @@ export const CustomCharacterRig: React.FC<CustomCharacterRigProps> = ({
       head: makeRoundedBox(hw, hh, hd, 0.18, 5),
       arm: makeRoundedBox(aw, ah, ad, 0.14, 5),
       leg: makeRoundedBox(lw, lh, ld, 0.14, 5),
-      handCap: makeRoundedBox(aw * 0.9, aw * 0.85, ad * 0.9, 0.16, 5),
+      handCap: makeRoundedBox(
+        aw * 0.88,
+        aw * 0.62,
+        ad * 0.86,
+        Math.min(aw * 0.88, aw * 0.62, ad * 0.86) * 0.44,
+        6,
+      ),
       footCap: makeRoundedBox(lw * 1.05, lw * 0.65, ld * 1.35, 0.16, 5),
       jaw: makeRoundedBox(hw * 0.72, hh * 0.34, hd * 0.78, 0.12, 4),
       visor: makeRoundedBox(hw * 0.92, hh * 0.22, 0.12, 0.04, 3),
@@ -327,8 +391,11 @@ export const CustomCharacterRig: React.FC<CustomCharacterRigProps> = ({
             </mesh>
           ))}
 
-        {/* Emissive Chest Core (Demon / Robot / Shadow Entity) */}
-        {(archetype === 'demon' || archetype === 'robot' || archetype === 'shadow_entity') && (
+        {/* Emissive Chest Core (Demon / Robot / Shadow Entity / Cyborg) */}
+        {(archetype === 'demon' ||
+          archetype === 'robot' ||
+          archetype === 'shadow_entity' ||
+          archetype === 'cyborg') && (
           <mesh position={[0, th * 0.16, td * 0.52]}>
             <octahedronGeometry args={[0.18, 0]} />
             <meshStandardMaterial
@@ -337,6 +404,123 @@ export const CustomCharacterRig: React.FC<CustomCharacterRigProps> = ({
               emissiveIntensity={2.6}
               toneMapped={false}
             />
+          </mesh>
+        )}
+
+        {/* Containment Collar (SCP Anomaly or custom) */}
+        {spec.containmentCollar && (
+          <group position={[0, th * 0.48, 0]}>
+            <mesh castShadow>
+              <cylinderGeometry args={[tw * 0.38, tw * 0.42, 0.24, 14]} />
+              <meshStandardMaterial color="#f59e0b" roughness={0.35} metalness={0.65} />
+            </mesh>
+            <mesh position={[0, 0, tw * 0.4]}>
+              <sphereGeometry args={[0.09, 10, 10]} />
+              <meshStandardMaterial
+                color={spec.glowColor}
+                emissive={spec.glowColor}
+                emissiveIntensity={2.8}
+                toneMapped={false}
+              />
+            </mesh>
+          </group>
+        )}
+
+        {/* Modular 3D Wings (Angel / Demon / Cyber) */}
+        {spec.wings &&
+          spec.wings !== 'none' &&
+          [-1, 1].map((side) => (
+            <group
+              key={`wing-${side}`}
+              position={[side * (tw * 0.45), th * 0.28, -td * 0.52]}
+              rotation={[0.18, side * -0.42, side * 0.14]}
+            >
+              {[0, 1, 2].map((featherIdx) => {
+                const len = 1.65 - featherIdx * 0.34;
+                const yOff = 0.22 - featherIdx * 0.38;
+                const xOff = side * (0.72 - featherIdx * 0.12);
+                const wingColor =
+                  spec.wings === 'angel'
+                    ? '#f8fafc'
+                    : spec.wings === 'cyber'
+                      ? spec.glowColor
+                      : spec.accentColor;
+                const isEmissive = spec.wings === 'cyber';
+                return (
+                  <mesh
+                    key={featherIdx}
+                    position={[xOff, yOff, -0.08 * featherIdx]}
+                    rotation={[0, 0, side * (-0.25 - featherIdx * 0.14)]}
+                    castShadow
+                  >
+                    <boxGeometry args={[len, 0.24, 0.08]} />
+                    <meshStandardMaterial
+                      color={wingColor}
+                      emissive={isEmissive ? spec.glowColor : spec.wings === 'angel' ? '#fef9c3' : '#000000'}
+                      emissiveIntensity={isEmissive ? 1.8 : spec.wings === 'angel' ? 0.35 : 0}
+                      roughness={spec.wings === 'cyber' ? 0.25 : 0.6}
+                      metalness={spec.wings === 'cyber' ? 0.7 : 0.1}
+                    />
+                  </mesh>
+                );
+              })}
+            </group>
+          ))}
+
+        {/* Draped Cape */}
+        {spec.cape && (
+          <mesh position={[0, -th * 0.18, -td * 0.56]} rotation={[0.14, 0, 0]} castShadow>
+            <boxGeometry args={[tw * 0.92, th * 1.25, 0.08]} />
+            <meshStandardMaterial color={spec.accentColor} roughness={0.78} metalness={0.05} />
+          </mesh>
+        )}
+
+        {/* Dorsal Tendrils / Tentacles (SCP / Shadow) */}
+        {spec.tentacles &&
+          spec.tentacles > 0 &&
+          Array.from({length: Math.min(4, spec.tentacles)}).map((_, idx) => {
+            const side = idx % 2 === 0 ? -1 : 1;
+            const row = Math.floor(idx / 2);
+            return (
+              <group
+                key={`tent-${idx}`}
+                position={[side * (tw * 0.35), th * (0.15 - row * 0.32), -td * 0.5]}
+                rotation={[-0.35 - row * 0.15, side * 0.45, side * 0.32]}
+              >
+                <mesh position={[0, 0.55, -0.25]} castShadow>
+                  <cylinderGeometry args={[0.07, 0.13, 1.25, 8]} />
+                  <meshStandardMaterial color={spec.accentColor} roughness={0.6} metalness={0.15} />
+                </mesh>
+                <mesh position={[0, 1.15, -0.55]} rotation={[-0.45, 0, 0]} castShadow>
+                  <coneGeometry args={[0.07, 0.85, 8]} />
+                  <meshStandardMaterial
+                    color={spec.glowColor}
+                    emissive={spec.glowColor}
+                    emissiveIntensity={1.4}
+                  />
+                </mesh>
+              </group>
+            );
+          })}
+
+        {/* Floating Geometric Aura Ring */}
+        {spec.auraRing && (
+          <mesh position={[0, th * 0.25, -td * 0.68]}>
+            <torusGeometry args={[tw * 0.85, 0.05, 8, 28]} />
+            <meshStandardMaterial
+              color={spec.glowColor}
+              emissive={spec.glowColor}
+              emissiveIntensity={2.0}
+              toneMapped={false}
+            />
+          </mesh>
+        )}
+
+        {/* Articulated Tail */}
+        {spec.tail && (
+          <mesh position={[0, -th * 0.42, -td * 0.65]} rotation={[-0.75, 0, 0]} castShadow>
+            <coneGeometry args={[0.12, 1.35, 8]} />
+            <meshStandardMaterial color={spec.accentColor} roughness={0.55} metalness={0.2} />
           </mesh>
         )}
 
@@ -371,7 +555,7 @@ export const CustomCharacterRig: React.FC<CustomCharacterRigProps> = ({
             </mesh>
           )}
 
-          {/* Glowing Eyes or Robot Visor */}
+          {/* Glowing Eyes, Multi-Eyes (SCP/Seraphim), or Robot Visor */}
           {spec.visor ? (
             <mesh geometry={geos.visor} position={[0, hh * 0.08, hd * 0.49]}>
               <meshStandardMaterial
@@ -381,6 +565,29 @@ export const CustomCharacterRig: React.FC<CustomCharacterRigProps> = ({
                 toneMapped={false}
               />
             </mesh>
+          ) : spec.multiEyes && spec.multiEyes > 2 ? (
+            Array.from({length: Math.min(6, spec.multiEyes)}).map((_, idx) => {
+              const row = Math.floor(idx / 2);
+              const side = idx % 2 === 0 ? -1 : 1;
+              return (
+                <mesh
+                  key={`eye-${idx}`}
+                  position={[
+                    side * hw * (0.24 - row * 0.04),
+                    hh * (0.22 - row * 0.18),
+                    hd * 0.5,
+                  ]}
+                >
+                  <sphereGeometry args={[hw * 0.09, 10, 10]} />
+                  <meshStandardMaterial
+                    color={spec.glowColor}
+                    emissive={spec.glowColor}
+                    emissiveIntensity={2.8}
+                    toneMapped={false}
+                  />
+                </mesh>
+              );
+            })
           ) : (
             [-1, 1].map((side) => (
               <mesh
@@ -397,6 +604,19 @@ export const CustomCharacterRig: React.FC<CustomCharacterRigProps> = ({
                 />
               </mesh>
             ))
+          )}
+
+          {/* Floating Angel Halo */}
+          {spec.halo && (
+            <mesh position={[0, hh * 0.78, 0]} rotation={[Math.PI * 0.48, 0, 0]}>
+              <torusGeometry args={[hw * 0.62, 0.055, 10, 28]} />
+              <meshStandardMaterial
+                color={spec.glowColor}
+                emissive={spec.glowColor}
+                emissiveIntensity={2.5}
+                toneMapped={false}
+              />
+            </mesh>
           )}
 
           {/* Robot Antenna */}

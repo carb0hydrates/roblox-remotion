@@ -36,6 +36,10 @@ const CUSTOM_RIG_ARCHETYPES = new Set<CharacterArchetype>([
   'robot',
   'shadow_entity',
   'beast',
+  'angel',
+  'superhero',
+  'scp_anomaly',
+  'cyborg',
 ]);
 
 /** Global default character scale so R6 characters (~2.96 units tall) fit naturally inside environments */
@@ -323,7 +327,9 @@ export type CharacterArchetype =
   | 'demon'
   | 'robot'
   | 'shadow_entity'
-  | 'beast';
+  | 'beast'
+  | 'scp_anomaly'
+  | 'cyborg';
 
 export interface RobloxSeedCharacterProps {
   outfit: OutfitId;
@@ -363,6 +369,8 @@ export interface RobloxSeedCharacterProps {
   surfaceLines?: boolean;
   /** Optional custom anatomy overrides routed directly to CustomCharacterRig */
   customAnatomy?: Partial<CustomAnatomySpec>;
+  /** Optional vertical/overall height multiplier for human characters (default 1.0) */
+  heightScale?: number;
 }
 
 function resolveActiveFace(
@@ -420,6 +428,7 @@ export const RobloxSeedCharacter: React.FC<RobloxSeedCharacterProps> = ({
   archetype = 'human',
   surfaceLines = !IS_FAST_RENDER,
   customAnatomy,
+  heightScale = 1.0,
 }) => {
   const useCustomRig = CUSTOM_RIG_ARCHETYPES.has(archetype) || Boolean(customAnatomy);
   const frame = useCurrentFrame();
@@ -1268,12 +1277,15 @@ export const RobloxSeedCharacter: React.FC<RobloxSeedCharacterProps> = ({
               const aCenter = new THREE.Vector3();
               ab.getSize(aSize);
               ab.getCenter(aCenter);
-              const handR = Math.min(aSize.x, aSize.z) * 0.36;
+              const handW = aSize.x * 0.94;
+              const handH = aSize.x * 0.72;
+              const handD = aSize.z * 0.92;
+              const handR = Math.min(handW, handH, handD) * 0.46;
               addDetailMesh(
                 armMesh,
-                new RoundedBoxGeometry(aSize.x * 0.9, 0.28, aSize.z * 0.9, 4, handR),
+                new RoundedBoxGeometry(handW, handH, handD, 6, handR),
                 handCapMat,
-                [aCenter.x, aCenter.y - aSize.y * 0.5 + 0.06, aCenter.z],
+                [aCenter.x, aCenter.y - aSize.y * 0.5 - 0.04, aCenter.z],
               );
               if (surfaceLines) {
                 addDetailMesh(
@@ -1590,12 +1602,7 @@ export const RobloxSeedCharacter: React.FC<RobloxSeedCharacterProps> = ({
 
   if (useCustomRig) {
     const customArchetype: CustomArchetype =
-      archetype === 'demon' ||
-      archetype === 'robot' ||
-      archetype === 'shadow_entity' ||
-      archetype === 'beast'
-        ? archetype
-        : 'demon';
+      archetype !== 'human' ? (archetype as CustomArchetype) : 'demon';
     const mergedAnatomy: Partial<CustomAnatomySpec> = {
       surfaceLines,
       ...customAnatomy,
@@ -1623,7 +1630,7 @@ export const RobloxSeedCharacter: React.FC<RobloxSeedCharacterProps> = ({
   }
 
   return (
-    <group position={position} rotation={rotation} scale={scale}>
+    <group position={position} rotation={rotation} scale={scale * heightScale}>
       <primitive object={loaded.body} />
       {rimLight && (
         <pointLight position={[0, 4.6, -2.2]} color="#dbeafe" intensity={6.5} distance={6.5} />

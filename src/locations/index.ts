@@ -20,3 +20,8 @@ export {
   type VIPLoungeScreenMode,
   type VIPScannerStatus,
 } from './VIPLounge';
+export {CelestialSanctuary, type CelestialSanctuaryProps} from './CelestialSanctuary';
+export {CrystalAbyss, type CrystalAbyssProps} from './CrystalAbyss';
+export {SCPContainmentLab, type SCPContainmentLabProps} from './SCPContainmentLab';
+export {CyberNeonArena, type CyberNeonArenaProps} from './CyberNeonArena';
+export {ShadowForest, type ShadowForestProps} from './ShadowForest';

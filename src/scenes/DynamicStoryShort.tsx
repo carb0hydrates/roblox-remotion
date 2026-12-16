@@ -10,19 +10,32 @@ import {ThreeCanvas} from '@remotion/three';
 import storyboardData from '../data/dynamic-storyboard.json';
 import cuesData from '../data/dynamic-cues.json';
 import {
+  BakeryInterior,
+  CelestialSanctuary,
+  CrystalAbyss,
+  CyberNeonArena,
   DanielBedroom,
   MansionInterior,
+  MansionNeighborhood,
   MayorsVault,
   RobloxTown,
+  SCPContainmentLab,
+  SchoolBasement,
   SchoolClassroom,
   SchoolExterior,
   SchoolHallway,
+  SecretAuraFarm,
+  SecretSleepBunker,
+  ShadowForest,
   VIPLounge,
 } from '../locations';
 import {
   RobloxSeedCharacter,
   type CharacterArchetype,
 } from '../components/RobloxSeedCharacter';
+import {type CustomAnatomySpec} from '../components/CustomCharacterRig';
+import {ModularSceneProps, type ModularPropSpec} from '../components/ModularSceneProps';
+import {FloatingHeadNumber} from '../components/FloatingHeadNumber';
 import {ShortsHUD, type CaptionCue} from '../components/ShortsHUD';
 import {IS_FAST_RENDER} from '../config/renderMode';
 import {
@@ -62,6 +75,16 @@ const SUPPORTED_LOCATIONS = new Set([
   'MansionInterior',
   'VIPLounge',
   'MayorsVault',
+  'CelestialSanctuary',
+  'CrystalAbyss',
+  'SchoolBasement',
+  'BakeryInterior',
+  'MansionNeighborhood',
+  'SecretAuraFarm',
+  'SecretSleepBunker',
+  'SCPContainmentLab',
+  'CyberNeonArena',
+  'ShadowForest',
 ]);
 
 const VALID_POSES = new Set<PoseName>([
@@ -144,8 +167,12 @@ interface CharacterDef {
   name: string;
   outfit: OutfitId;
   hair: HairId;
+  hatPath?: string | null;
   skinColor?: string;
   archetype?: CharacterArchetype;
+  customAnatomy?: Partial<CustomAnatomySpec>;
+  heightScale?: number;
+  emissiveEyes?: string;
   wearingShades?: boolean;
   outfitTrim?: {
     collar?: boolean;
@@ -166,6 +193,8 @@ interface ActorBeatState {
   rotY: number;
   pose: PoseName;
   face: FaceId;
+  headNumber?: string | number;
+  headNumberColor?: string;
 }
 
 interface BeatSpec {
@@ -176,12 +205,15 @@ interface BeatSpec {
     start: CameraShot;
     end: CameraShot;
   };
+  sceneProps?: ModularPropSpec[];
   actors: Record<string, ActorBeatState>;
 }
 
 const STORYBOARD = storyboardData as unknown as {
   title: string;
   description?: string;
+  bgSeedBase?: number;
+  sceneProps?: ModularPropSpec[];
   characters: CharacterDef[];
   beats: BeatSpec[];
 };
@@ -236,13 +268,70 @@ const BG_SLOTS_BY_LOCATION: Record<
     {pos: [6.4, 0, -3.5], rotY: -0.5, pose: 'crossedArms', face: 'hmph'},
     {pos: [-6.2, 0, 2.8], rotY: 0.9, pose: 'shocked', face: 'woah'},
   ],
+  CelestialSanctuary: [
+    {pos: [-6.4, 0.05, -2.5], rotY: 0.5, pose: 'crossedArms', face: 'calmSmile'},
+    {pos: [6.4, 0.05, -2.5], rotY: -0.5, pose: 'idle', face: 'neutral'},
+    {pos: [-5.0, 0.05, -6.2], rotY: 0.3, pose: 'think', face: 'hmph'},
+    {pos: [5.0, 0.05, -6.2], rotY: -0.3, pose: 'wave', face: 'happy'},
+  ],
+  CrystalAbyss: [
+    {pos: [-6.6, 0.02, -3.5], rotY: 0.5, pose: 'crossedArms', face: 'scared'},
+    {pos: [6.6, 0.02, -3.5], rotY: -0.5, pose: 'idle', face: 'ohMy'},
+    {pos: [-5.8, 0.02, 3.2], rotY: 0.9, pose: 'shocked', face: 'woah'},
+  ],
+  SCPContainmentLab: [
+    {pos: [-6.4, 0.02, -3.2], rotY: 0.6, pose: 'crossedArms', face: 'neutral'},
+    {pos: [6.4, 0.02, -3.2], rotY: -0.6, pose: 'talk', face: 'hmph'},
+    {pos: [-6.0, 0.02, 3.0], rotY: 1.0, pose: 'shocked', face: 'ohMy'},
+  ],
+  CyberNeonArena: [
+    {pos: [-6.5, 0.02, -2.6], rotY: 0.6, pose: 'crossedArms', face: 'smug'},
+    {pos: [6.5, 0.02, -2.6], rotY: -0.6, pose: 'talk', face: 'neutral'},
+    {pos: [-5.6, 0.02, 3.2], rotY: 0.9, pose: 'wave', face: 'happy'},
+  ],
+  ShadowForest: [
+    {pos: [-6.4, 0.02, -2.0], rotY: 0.5, pose: 'scared', face: 'ohMy'},
+    {pos: [6.4, 0.02, -2.0], rotY: -0.5, pose: 'crossedArms', face: 'neutral'},
+    {pos: [-5.2, 0.02, 3.4], rotY: 0.8, pose: 'think', face: 'confused'},
+  ],
+  SchoolBasement: [
+    {pos: [-6.2, 0.02, -3.5], rotY: 0.5, pose: 'scared', face: 'ohMy'},
+    {pos: [6.2, 0.02, -3.5], rotY: -0.5, pose: 'crossedArms', face: 'neutral'},
+    {pos: [-5.8, 0.02, 2.8], rotY: 0.9, pose: 'idle', face: 'hmph'},
+  ],
+  BakeryInterior: [
+    {pos: [-5.6, 0.02, -2.5], rotY: 0.4, pose: 'talk', face: 'happy'},
+    {pos: [5.6, 0.02, -2.5], rotY: -0.4, pose: 'crossedArms', face: 'closedSmile'},
+    {pos: [-5.4, 0.02, 4.5], rotY: 0.8, pose: 'wave', face: 'bigSmile'},
+  ],
+  MansionNeighborhood: [
+    {pos: [-6.4, 0.02, -1.8], rotY: 0.5, pose: 'crossedArms', face: 'smug'},
+    {pos: [6.4, 0.02, -1.8], rotY: -0.5, pose: 'talk', face: 'happy'},
+    {pos: [-5.2, 0.02, 3.8], rotY: 0.8, pose: 'wave', face: 'closedSmile'},
+  ],
+  SecretAuraFarm: [
+    {pos: [-6.4, 0.02, -3.2], rotY: 0.5, pose: 'think', face: 'woah'},
+    {pos: [6.4, 0.02, -3.2], rotY: -0.5, pose: 'crossedArms', face: 'smug'},
+    {pos: [-6.0, 0.02, 2.8], rotY: 0.9, pose: 'idle', face: 'neutral'},
+  ],
+  SecretSleepBunker: [
+    {pos: [-6.4, 0.02, -3.2], rotY: 0.5, pose: 'crossedArms', face: 'neutral'},
+    {pos: [6.4, 0.02, -3.2], rotY: -0.5, pose: 'idle', face: 'hmph'},
+    {pos: [-6.0, 0.02, 2.8], rotY: 0.9, pose: 'wave', face: 'happy'},
+  ],
 };
 
+const SEED_BASE =
+  typeof STORYBOARD?.bgSeedBase === 'number' && Number.isFinite(STORYBOARD.bgSeedBase)
+    ? STORYBOARD.bgSeedBase
+    : 7001;
+
 const BG_PEERS = [
-  createCharacterFromSeed(7001),
-  createCharacterFromSeed(7002),
-  createCharacterFromSeed(7003),
-  createCharacterFromSeed(7004),
+  createCharacterFromSeed(SEED_BASE),
+  createCharacterFromSeed(SEED_BASE + 1),
+  createCharacterFromSeed(SEED_BASE + 2),
+  createCharacterFromSeed(SEED_BASE + 3),
+  createCharacterFromSeed(SEED_BASE + 4),
 ];
 
 const INTERIOR_BOUNDS_KEYS: Record<string, RoomCameraId> = {
@@ -252,6 +341,12 @@ const INTERIOR_BOUNDS_KEYS: Record<string, RoomCameraId> = {
   MansionInterior: 'MansionInterior',
   VIPLounge: 'VIPLounge',
   MayorsVault: 'MayorsVault',
+  CrystalAbyss: 'CrystalAbyss',
+  SCPContainmentLab: 'SCPContainmentLab',
+  SchoolBasement: 'SchoolBasement',
+  BakeryInterior: 'BakeryInterior',
+  SecretAuraFarm: 'SecretAuraFarm',
+  SecretSleepBunker: 'SecretSleepBunker',
 };
 
 export const DynamicStoryShort: React.FC = () => {
@@ -353,14 +448,29 @@ export const DynamicStoryShort: React.FC = () => {
         {location === 'MansionInterior' && <MansionInterior lightsOn showNoteOnTable />}
         {location === 'VIPLounge' && <VIPLounge alertLights={mood === 'alert'} />}
         {location === 'MayorsVault' && <MayorsVault alertLights={mood === 'alert'} />}
+        {location === 'CelestialSanctuary' && <CelestialSanctuary skyMode={mood === 'night' ? 'night' : mood === 'sunset' ? 'sunset' : 'day'} hideBackgroundChars />}
+        {location === 'CrystalAbyss' && <CrystalAbyss />}
+        {location === 'SchoolBasement' && <SchoolBasement />}
+        {location === 'BakeryInterior' && <BakeryInterior />}
+        {location === 'MansionNeighborhood' && <MansionNeighborhood gateOpen mansionLightsOn={mood !== 'day'} />}
+        {location === 'SecretAuraFarm' && <SecretAuraFarm />}
+        {location === 'SecretSleepBunker' && <SecretSleepBunker />}
+        {location === 'SCPContainmentLab' && <SCPContainmentLab alertMode={mood === 'alert'} />}
+        {location === 'CyberNeonArena' && <CyberNeonArena mood={mood === 'day' ? 'day' : 'night'} />}
+        {location === 'ShadowForest' && <ShadowForest mood={mood === 'sunset' ? 'sunset' : 'night'} />}
 
-        {/* === SEEDED BACKGROUND CHARACTERS (3-4 per scene) === */}
+        {/* === AI MODULAR SCENE PROPS === */}
+        <ModularSceneProps props={beat.sceneProps ?? STORYBOARD?.sceneProps} />
+
+        {/* === SEEDED BACKGROUND CHARACTERS (3-5 per scene) === */}
         {bgSlots.map((slot, idx) => {
           const peer = BG_PEERS[idx % BG_PEERS.length];
+          const bgHeight = 0.94 + ((idx * 3) % 5) * 0.025;
           return (
             <RobloxSeedCharacter
               key={`bg-${location}-${idx}`}
               {...peer}
+              heightScale={bgHeight}
               poses={[{atFrame: 0, pose: slot.pose, blendFrames: 0}]}
               face={slot.face}
               position={slot.pos}
@@ -378,22 +488,36 @@ export const DynamicStoryShort: React.FC = () => {
           const safePos = sanitizeVec3(actor.pos, [0, 0, 0]);
           const safeRotY =
             typeof actor.rotY === 'number' && Number.isFinite(actor.rotY) ? actor.rotY : 0;
+          const charHeightMult =
+            (char.customAnatomy?.heightScale ?? char.heightScale ?? 1.0);
           return (
-            <RobloxSeedCharacter
-              key={char.id}
-              outfit={sanitizeOutfit(char.outfit)}
-              hair={sanitizeHair(char.hair)}
-              skinColor={char.skinColor ?? '#F5DEC9'}
-              archetype={char.archetype ?? 'human'}
-              wearingShades={char.wearingShades ?? false}
-              outfitTrim={char.outfitTrim}
-              details={char.details}
-              poses={poseTimelines[char.id]}
-              face={sanitizeFace(actor.face)}
-              position={safePos}
-              rotation={[0, safeRotY, 0]}
-              rimLight
-            />
+            <React.Fragment key={char.id}>
+              <RobloxSeedCharacter
+                outfit={sanitizeOutfit(char.outfit)}
+                hair={sanitizeHair(char.hair)}
+                hatPath={char.hatPath ?? null}
+                skinColor={char.skinColor ?? '#F5DEC9'}
+                archetype={char.archetype ?? 'human'}
+                customAnatomy={char.customAnatomy}
+                heightScale={char.heightScale ?? 1.0}
+                emissiveEyes={char.emissiveEyes}
+                wearingShades={char.wearingShades ?? false}
+                outfitTrim={char.outfitTrim}
+                details={char.details}
+                poses={poseTimelines[char.id]}
+                face={sanitizeFace(actor.face)}
+                position={safePos}
+                rotation={[0, safeRotY, 0]}
+                rimLight
+              />
+              {actor.headNumber !== undefined && actor.headNumber !== null && String(actor.headNumber).trim() !== '' && (
+                <FloatingHeadNumber
+                  value={actor.headNumber}
+                  color={actor.headNumberColor ?? '#facc15'}
+                  position={[safePos[0], safePos[1] + 3.45 * charHeightMult, safePos[2]]}
+                />
+              )}
+            </React.Fragment>
           );
         })}
       </ThreeCanvas>

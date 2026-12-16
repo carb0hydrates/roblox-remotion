@@ -8,11 +8,41 @@ const ROOT = path.resolve(__dirname, '..');
 const GRAPH_FB_BASE = 'https://graph.facebook.com/v21.0';
 const GRAPH_IG_BASE = 'https://graph.instagram.com/v21.0';
 
+async function loadEnvLocal() {
+  const envPath = path.join(ROOT, '.env.local');
+  let raw;
+  try {
+    raw = await fs.readFile(envPath, 'utf8');
+  } catch (err) {
+    if (err && err.code === 'ENOENT') return;
+    throw err;
+  }
+  for (const line of raw.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    const eqIdx = trimmed.indexOf('=');
+    if (eqIdx <= 0) continue;
+    const key = trimmed.slice(0, eqIdx).trim();
+    let val = trimmed.slice(eqIdx + 1).trim();
+    if (
+      (val.startsWith('"') && val.endsWith('"')) ||
+      (val.startsWith("'") && val.endsWith("'"))
+    ) {
+      val = val.slice(1, -1);
+    }
+    if (key && process.env[key] === undefined) {
+      process.env[key] = val;
+    }
+  }
+}
+
 async function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 async function main() {
+  await loadEnvLocal();
+
   const accessToken = process.env.IG_ACCESS_TOKEN?.trim();
   const igUserId = process.env.IG_USER_ID?.trim();
   const videoUrl = process.env.VIDEO_PUBLIC_URL?.trim();
@@ -24,9 +54,10 @@ async function main() {
     return;
   }
 
-  const storyboard = JSON.parse(
-    await fs.readFile(path.join(ROOT, 'src', 'data', 'dynamic-storyboard.json'), 'utf8')
-  );
+  const storyboardPath = process.env.STORYBOARD_PATH
+    ? path.resolve(ROOT, process.env.STORYBOARD_PATH)
+    : path.join(ROOT, 'src', 'data', 'dynamic-storyboard.json');
+  const storyboard = JSON.parse(await fs.readFile(storyboardPath, 'utf8'));
   const rawCaption =
     storyboard.description || `${storyboard.title || 'Roblox Story'} #roblox #robloxstory #reels`;
   const caption = String(rawCaption).trim().slice(0, 2200);
@@ -34,7 +65,8 @@ async function main() {
   const graphBase = accessToken.startsWith('IG') ? GRAPH_IG_BASE : GRAPH_FB_BASE;
   console.log(`Using Instagram Graph endpoint: ${graphBase}`);
 
-  // Step 1: Create Reels media container
+  // Step 1: Create Reels media container (pick a varied mid-action cover frame instead of frame 0)
+  const thumbOffsetMs = Math.floor(Math.random() * 15000) + 3000;
   const createRes = await fetch(`${graphBase}/${encodeURIComponent(igUserId)}/media`, {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
@@ -42,6 +74,7 @@ async function main() {
       media_type: 'REELS',
       video_url: videoUrl,
       caption,
+      thumb_offset: thumbOffsetMs,
       share_to_feed: true,
       access_token: accessToken,
     }),

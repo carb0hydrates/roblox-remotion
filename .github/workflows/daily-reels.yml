@@ -27,11 +27,15 @@ on:
         description: 'Optional starting 3D location ID (leave blank for genre-matched auto)'
         required: false
         default: ''
-      force_nonhuman:
-        description: 'Force at least 2 non-human/angel/SCP/monster archetypes in cast'
-        type: boolean
+      character_models:
+        description: 'Use non-human / custom models (Angels, SCPs, Demons, Robots)?'
+        type: choice
         required: false
-        default: false
+        default: 'auto'
+        options:
+          - auto
+          - 'yes'
+          - 'no'
       skip_upload:
         description: 'Skip YouTube & Instagram uploads (benchmark/test mode)'
         type: boolean
@@ -108,7 +112,7 @@ jobs:
           CUSTOM_TOPIC: ${{ github.event.inputs.custom_topic }}
           FORCE_GENRE: ${{ github.event.inputs.genre }}
           FORCE_LOCATION: ${{ github.event.inputs.start_location }}
-          FORCE_NONHUMAN: ${{ github.event.inputs.force_nonhuman }}
+          CHARACTER_MODELS: ${{ github.event.inputs.character_models }}
         run: node scripts/generate-daily-story.mjs
 
       - name: Generate Kokoro am_adam helium voiceover

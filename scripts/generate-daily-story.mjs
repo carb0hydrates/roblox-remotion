@@ -395,7 +395,13 @@ function selectGenreAndStart(history) {
 
 async function callGemini(apiKey, topicHint, genre, startLocation, history) {
   const startCamera = pickRandom(['centerMedium', 'leftMedium', 'rightMedium', 'establishingWide']);
-  const forceNonHuman = process.env.FORCE_NONHUMAN === 'true';
+  const charMode = (process.env.CHARACTER_MODELS || 'auto').trim().toLowerCase();
+  const charModeRule =
+    charMode === 'no'
+      ? 'STRICT HUMAN-ONLY CAST: Every character MUST use archetype "human" (do NOT use angel, scp_anomaly, demon, robot, shadow_entity, beast, or cyborg). Vary humans with different outfits, hats, hair, and heightScale!'
+      : charMode === 'yes'
+        ? 'MANDATORY NON-HUMAN CAST: At least 2 main characters MUST be non-human archetypes (e.g., angel, scp_anomaly, demon, robot, shadow_entity, beast, cyborg) with creative customAnatomy!'
+        : 'Include creative non-human characters (angels, SCP anomalies, demons, robots, shadow entities, beasts, cyborgs) OR distinct humans with varied hats, heights, and outfits fitting this genre!';
   const recentSummary = history
     .slice(-5)
     .map((h) => `- "${h.title}" (genre: ${h.genre}, start: ${h.startLocation}, archetypes: ${(h.archetypesUsed || []).join('/')})`)
@@ -404,7 +410,7 @@ async function callGemini(apiKey, topicHint, genre, startLocation, history) {
   const prompt = `You are a creative viral 9:16 Roblox Shorts director for ages 13-18.
 Genre: ${genre.label} (${genre.id})
 Story premise: ${topicHint}
-${forceNonHuman ? 'MANDATORY: At least 2 main characters MUST be non-human archetypes (e.g., angel, scp_anomaly, demon, robot, shadow_entity, beast, cyborg) with creative customAnatomy!' : 'Include creative non-human characters (angels, SCP anomalies, demons, robots, shadow entities, beasts, cyborgs) OR distinct humans with varied hats, heights, and outfits fitting this genre!'}
+${charModeRule}
 
 DO NOT REPEAT THESE RECENT VIDEOS (make the plot, characters, locations, and visual vibe completely different):
 ${recentSummary || '(none yet)'}
@@ -547,8 +553,9 @@ Return ONLY valid JSON matching this structure (no markdown fences):
 }
 
 function sanitizeCharacterDef(raw, fallbackId, fallbackName, defaultShades = false) {
-  const archetype = pick(raw?.archetype, VALID_ARCHETYPES, 'human');
-  const customAnatomy = sanitizeCustomAnatomy(raw?.customAnatomy);
+  const charMode = (process.env.CHARACTER_MODELS || 'auto').trim().toLowerCase();
+  const archetype = charMode === 'no' ? 'human' : pick(raw?.archetype, VALID_ARCHETYPES, 'human');
+  const customAnatomy = charMode === 'no' ? undefined : sanitizeCustomAnatomy(raw?.customAnatomy);
   const hatPath = typeof raw?.hatPath === 'string' && VALID_HATS.includes(raw.hatPath)
     ? raw.hatPath
     : null;

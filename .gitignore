@@ -3,3 +3,7 @@ out/
 .remotion/
 models/
 *.log
+.pylib/
+custom-assets/
+graphify-out/
+.npm-cache/

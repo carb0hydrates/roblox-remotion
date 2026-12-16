@@ -131,16 +131,24 @@ function parseGeminiJson(rawText) {
     .replace(/^```(?:json)?\s*/i, '')
     .replace(/```\s*$/i, '')
     .trim();
+  let parsed;
   try {
-    return JSON.parse(withoutFences);
+    parsed = JSON.parse(withoutFences);
   } catch {
     const start = withoutFences.indexOf('{');
     const end = withoutFences.lastIndexOf('}');
     if (start !== -1 && end > start) {
-      return JSON.parse(withoutFences.slice(start, end + 1));
+      parsed = JSON.parse(withoutFences.slice(start, end + 1));
+    } else {
+      throw new Error('Gemini returned invalid JSON');
     }
-    throw new Error('Gemini returned invalid JSON');
   }
+  if (Array.isArray(parsed)) parsed = parsed[0];
+  if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+    if (!parsed.beats && parsed.story && typeof parsed.story === 'object') parsed = parsed.story;
+    if (!parsed.beats && parsed.data && typeof parsed.data === 'object') parsed = parsed.data;
+  }
+  return parsed;
 }
 
 function sleep(ms) {
@@ -203,8 +211,9 @@ Return ONLY valid JSON matching this exact structure (no markdown fences):
   const modelsToTry = process.env.GEMINI_MODEL?.trim()
     ? [process.env.GEMINI_MODEL.trim()]
     : [
+        'gemini-4-hydrogen',
+        'gemini-3.5-flash-lite',
         'gemini-2.5-flash',
-        'gemini-2.5-flash-lite',
         'gemini-2.0-flash',
       ];
 
@@ -220,7 +229,7 @@ Return ONLY valid JSON matching this exact structure (no markdown fences):
         const res = await fetch(url, {
           method: 'POST',
           headers: {'Content-Type': 'application/json'},
-          signal: AbortSignal.timeout(60000),
+          signal: AbortSignal.timeout(120000),
           body: JSON.stringify({
             contents: [{parts: [{text: prompt}]}],
             generationConfig: {
@@ -253,7 +262,17 @@ Return ONLY valid JSON matching this exact structure (no markdown fences):
         }
 
         const data = await res.json();
-        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        const parts = Array.isArray(data?.candidates?.[0]?.content?.parts)
+          ? data.candidates[0].content.parts
+          : [];
+        // Thinking models (like gemini-4-hydrogen) may return thought parts before the final JSON part
+        const nonThoughtTexts = parts
+          .filter((p) => p && !p.thought && typeof p.text === 'string' && p.text.trim())
+          .map((p) => p.text);
+        const rawText =
+          nonThoughtTexts.length > 0
+            ? nonThoughtTexts[nonThoughtTexts.length - 1]
+            : parts.find((p) => typeof p?.text === 'string')?.text;
         if (!rawText) {
           lastErr = `Gemini returned empty response for ${model}`;
           console.warn(lastErr);
@@ -263,9 +282,17 @@ Return ONLY valid JSON matching this exact structure (no markdown fences):
           continue;
         }
 
-        const parsed = parseGeminiJson(rawText);
-        // Validate structure & duration bounds before accepting
-        return buildFilesFromGenerated(parsed);
+        let parsed;
+        try {
+          parsed = parseGeminiJson(rawText);
+          // Validate structure & duration bounds before accepting
+          return buildFilesFromGenerated(parsed);
+        } catch (parseErr) {
+          console.warn(
+            `Format/validation error from ${model}: ${parseErr?.message || parseErr}\nRaw snippet: ${String(rawText).slice(0, 350)}`
+          );
+          throw parseErr;
+        }
       } catch (err) {
         lastErr = `Gemini request/validation error for ${model}: ${err?.message || err}`;
         console.warn(lastErr);
@@ -290,12 +317,19 @@ function buildFilesFromGenerated(gen) {
     `${title} #roblox #robloxstory #shorts #reels`
   ).slice(0, 4000);
 
-  const rawChars = Array.isArray(gen.characters)
-    ? gen.characters.filter((c) => c && typeof c === 'object')
-    : [];
-  const mcDef = rawChars.find((c) => c.id === 'mc') || {};
-  const rivalDef = rawChars.find((c) => c.id === 'rival') || {};
-  const allyDef = rawChars.find((c) => c.id === 'ally') || {};
+  let mcDef = {};
+  let rivalDef = {};
+  let allyDef = {};
+  if (Array.isArray(gen.characters)) {
+    const rawChars = gen.characters.filter((c) => c && typeof c === 'object');
+    mcDef = rawChars.find((c) => c.id === 'mc') || rawChars[0] || {};
+    rivalDef = rawChars.find((c) => c.id === 'rival') || rawChars[1] || {};
+    allyDef = rawChars.find((c) => c.id === 'ally') || rawChars[2] || {};
+  } else if (gen.characters && typeof gen.characters === 'object') {
+    mcDef = gen.characters.mc || {};
+    rivalDef = gen.characters.rival || {};
+    allyDef = gen.characters.ally || {};
+  }
 
   const characters = [
     {

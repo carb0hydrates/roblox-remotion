@@ -203,9 +203,8 @@ Return ONLY valid JSON matching this exact structure (no markdown fences):
   const modelsToTry = process.env.GEMINI_MODEL?.trim()
     ? [process.env.GEMINI_MODEL.trim()]
     : [
-        'gemini-4-hydrogen',
-        'gemini-3.5-flash-lite',
         'gemini-2.5-flash',
+        'gemini-2.5-flash-lite',
         'gemini-2.0-flash',
       ];
 

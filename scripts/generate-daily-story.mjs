@@ -22,6 +22,10 @@ const VALID_OUTFITS = [
   'Casual_Bacon_Jacket',
   'Waiter_Vest',
   'Chef_Checkered',
+  'Hospital_Patient',
+  'Worker_HiVis',
+  'Mechanic_Coveralls',
+  'Pilot_Captain',
 ];
 
 const VALID_HAIRS = [
@@ -53,6 +57,29 @@ const VALID_FACES = [
   'tired',
   'disgusted',
   'laugh',
+  'gen_angry',
+  'gen_cry',
+  'gen_dizzy',
+  'gen_evil',
+  'gen_furious',
+  'gen_grin',
+  'gen_happy',
+  'gen_joy',
+  'gen_love',
+  'gen_neutral',
+  'gen_pain',
+  'gen_sad',
+  'gen_scream',
+  'gen_shock',
+  'gen_sleep',
+  'gen_smug',
+  'gen_sob',
+  'gen_sus',
+  'gen_talk',
+  'gen_teary',
+  'gen_terror',
+  'gen_worried',
+  'gen_blushing',
 ];
 
 const VALID_POSES = [

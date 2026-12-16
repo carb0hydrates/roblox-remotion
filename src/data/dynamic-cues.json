@@ -1,27 +1,1001 @@
 {
   "fps": 30,
   "sampleRate": 24000,
-  "durationInSeconds": 18.0,
-  "durationInFrames": 540,
+  "durationInSeconds": 55.66,
+  "durationInFrames": 1670,
   "voice": "am_adam",
   "baseSpeed": 1.02,
   "pitchSpeedFactor": 1.35,
   "beatTimings": [
-    {"id": "hook_1", "scene": "hook", "speaker": "narrator", "text": "Principal banned phones, so I hacked his smartboard instead.", "startFrame": 0, "endFrame": 90, "startSec": 0.0, "endSec": 3.0},
-    {"id": "esc_1", "scene": "escalation", "speaker": "rival", "text": "Hand over your phone right now, Leo. Zero exceptions.", "startFrame": 90, "endFrame": 180, "startSec": 3.0, "endSec": 6.0},
-    {"id": "esc_2", "scene": "escalation", "speaker": "mc", "text": "Relax, Principal. Check your own desk drawer first.", "startFrame": 180, "endFrame": 270, "startSec": 6.0, "endSec": 9.0},
-    {"id": "conf_1", "scene": "confrontation", "speaker": "narrator", "text": "The whole class leaned forward as the smartboard flickered on.", "startFrame": 270, "endFrame": 360, "startSec": 9.0, "endSec": 12.0},
-    {"id": "conf_2", "scene": "confrontation", "speaker": "rival", "text": "WAIT—WHY IS MY SECRET GAMING ACCOUNT ON THE BIG SCREEN?!", "startFrame": 360, "endFrame": 450, "startSec": 12.0, "endSec": 15.0},
-    {"id": "fin_1", "scene": "finale", "speaker": "mc", "text": "Looks like you broke your own rule at 2 AM, sir.", "startFrame": 450, "endFrame": 540, "startSec": 15.0, "endSec": 18.0}
+    {
+      "id": "beat_1",
+      "scene": "hook",
+      "speaker": "rival",
+      "text": "Empty your bag, new kid, you stole the Robux!",
+      "startFrame": 5,
+      "endFrame": 58,
+      "startSec": 0.16,
+      "endSec": 1.928
+    },
+    {
+      "id": "beat_2",
+      "scene": "hook",
+      "speaker": "ally",
+      "text": "I just moved here today! Why is everyone looking at me?",
+      "startFrame": 60,
+      "endFrame": 128,
+      "startSec": 2.003,
+      "endSec": 4.261
+    },
+    {
+      "id": "beat_3",
+      "scene": "hook",
+      "speaker": "mc",
+      "text": "Hold on, Derek. Let us check the facts before you yell.",
+      "startFrame": 130,
+      "endFrame": 196,
+      "startSec": 4.336,
+      "endSec": 6.527
+    },
+    {
+      "id": "beat_4",
+      "scene": "escalation",
+      "speaker": "narrator",
+      "text": "Derek dragged the whole crowd inside and held up a shiny gold keycard.",
+      "startFrame": 198,
+      "endFrame": 290,
+      "startSec": 6.602,
+      "endSec": 9.665
+    },
+    {
+      "id": "beat_5",
+      "scene": "escalation",
+      "speaker": "rival",
+      "text": "I found this vault card right next to Zoe's locker this morning!",
+      "startFrame": 292,
+      "endFrame": 371,
+      "startSec": 9.74,
+      "endSec": 12.377
+    },
+    {
+      "id": "beat_6",
+      "scene": "escalation",
+      "speaker": "ally",
+      "text": "That is not mine! Someone must have dropped it near my stuff!",
+      "startFrame": 374,
+      "endFrame": 442,
+      "startSec": 12.452,
+      "endSec": 14.734
+    },
+    {
+      "id": "beat_7",
+      "scene": "escalation",
+      "speaker": "rival",
+      "text": "Save it for the cops, new kid. Everyone here saw the proof.",
+      "startFrame": 444,
+      "endFrame": 516,
+      "startSec": 14.809,
+      "endSec": 17.211
+    },
+    {
+      "id": "beat_8",
+      "scene": "escalation",
+      "speaker": "mc",
+      "text": "Funny how you knew the vault code was missing before the bell rang.",
+      "startFrame": 519,
+      "endFrame": 588,
+      "startSec": 17.286,
+      "endSec": 19.596
+    },
+    {
+      "id": "beat_9",
+      "scene": "escalation",
+      "speaker": "rival",
+      "text": "I just listen to the news, Kai! Mind your own business!",
+      "startFrame": 590,
+      "endFrame": 658,
+      "startSec": 19.671,
+      "endSec": 21.932
+    },
+    {
+      "id": "beat_10",
+      "scene": "twist",
+      "speaker": "narrator",
+      "text": "While Derek bragged outside, I walked straight to the Robux bank lobby.",
+      "startFrame": 660,
+      "endFrame": 742,
+      "startSec": 22.007,
+      "endSec": 24.73
+    },
+    {
+      "id": "beat_11",
+      "scene": "twist",
+      "speaker": "mc",
+      "text": "Every bank lobby has a hidden ceiling camera watching the front desk.",
+      "startFrame": 744,
+      "endFrame": 821,
+      "startSec": 24.805,
+      "endSec": 27.379
+    },
+    {
+      "id": "beat_12",
+      "scene": "twist",
+      "speaker": "ally",
+      "text": "Wait, Kai, do you really think we can get the video tape?",
+      "startFrame": 824,
+      "endFrame": 877,
+      "startSec": 27.454,
+      "endSec": 29.243
+    },
+    {
+      "id": "beat_13",
+      "scene": "twist",
+      "speaker": "mc",
+      "text": "I already know the manager. One quick scan and we got him.",
+      "startFrame": 880,
+      "endFrame": 948,
+      "startSec": 29.318,
+      "endSec": 31.615
+    },
+    {
+      "id": "beat_14",
+      "scene": "twist",
+      "speaker": "mc",
+      "text": "Bingo. Look at the time stamp from two AM last night.",
+      "startFrame": 951,
+      "endFrame": 1013,
+      "startSec": 31.69,
+      "endSec": 33.772
+    },
+    {
+      "id": "beat_15",
+      "scene": "twist",
+      "speaker": "ally",
+      "text": "Wait a second! That guy wearing the dark mask has blonde hair!",
+      "startFrame": 1015,
+      "endFrame": 1090,
+      "startSec": 33.847,
+      "endSec": 36.329
+    },
+    {
+      "id": "beat_16",
+      "scene": "confrontation",
+      "speaker": "narrator",
+      "text": "We marched right into Derek's big party and plugged into the main screen.",
+      "startFrame": 1092,
+      "endFrame": 1178,
+      "startSec": 36.404,
+      "endSec": 39.264
+    },
+    {
+      "id": "beat_17",
+      "scene": "confrontation",
+      "speaker": "rival",
+      "text": "Hey! Who let you two crash my party? Turn that TV off!",
+      "startFrame": 1180,
+      "endFrame": 1254,
+      "startSec": 39.339,
+      "endSec": 41.796
+    },
+    {
+      "id": "beat_18",
+      "scene": "confrontation",
+      "speaker": "mc",
+      "text": "Relax, Derek. Everyone wants to watch the real bank heist movie.",
+      "startFrame": 1256,
+      "endFrame": 1335,
+      "startSec": 41.871,
+      "endSec": 44.49
+    },
+    {
+      "id": "beat_19",
+      "scene": "confrontation",
+      "speaker": "ally",
+      "text": "Look! The thief on the camera drops his wallet and pulls his mask!",
+      "startFrame": 1337,
+      "endFrame": 1408,
+      "startSec": 44.566,
+      "endSec": 46.937
+    },
+    {
+      "id": "beat_20",
+      "scene": "confrontation",
+      "speaker": "rival",
+      "text": "Turn it off! That video is fake! You edited my face!",
+      "startFrame": 1410,
+      "endFrame": 1476,
+      "startSec": 47.012,
+      "endSec": 49.194
+    },
+    {
+      "id": "beat_21",
+      "scene": "payoff",
+      "speaker": "mc",
+      "text": "Nice try, Derek, but the police are already waiting outside your door.",
+      "startFrame": 1478,
+      "endFrame": 1560,
+      "startSec": 49.269,
+      "endSec": 51.998
+    },
+    {
+      "id": "beat_22",
+      "scene": "payoff",
+      "speaker": "narrator",
+      "text": "Derek got cuffed in front of everyone, and Zoe got a warm welcome.",
+      "startFrame": 1562,
+      "endFrame": 1644,
+      "startSec": 52.073,
+      "endSec": 54.785
+    }
   ],
   "captions": [
-    {"text": "Principal banned phones,", "startFrame": 0, "endFrame": 45, "highlight": false},
-    {"text": "so I hacked his smartboard.", "startFrame": 45, "endFrame": 90, "highlight": true},
-    {"text": "Hand over your phone", "startFrame": 90, "endFrame": 135, "highlight": false},
-    {"text": "right now, Leo.", "startFrame": 135, "endFrame": 180, "highlight": true},
-    {"text": "Check your own desk drawer.", "startFrame": 180, "endFrame": 270, "highlight": true},
-    {"text": "The smartboard flickered on.", "startFrame": 270, "endFrame": 360, "highlight": false},
-    {"text": "MY SECRET GAMING ACCOUNT?!", "startFrame": 360, "endFrame": 450, "highlight": true},
-    {"text": "You broke your own rule.", "startFrame": 450, "endFrame": 540, "highlight": true}
+    {
+      "text": "Empty your",
+      "startFrame": 5,
+      "endFrame": 18,
+      "highlight": false
+    },
+    {
+      "text": "bag, new",
+      "startFrame": 18,
+      "endFrame": 28,
+      "highlight": false
+    },
+    {
+      "text": "kid, you",
+      "startFrame": 28,
+      "endFrame": 38,
+      "highlight": false
+    },
+    {
+      "text": "stole the",
+      "startFrame": 38,
+      "endFrame": 49,
+      "highlight": false
+    },
+    {
+      "text": "Robux!",
+      "startFrame": 49,
+      "endFrame": 58,
+      "highlight": false
+    },
+    {
+      "text": "I just",
+      "startFrame": 60,
+      "endFrame": 68,
+      "highlight": false
+    },
+    {
+      "text": "moved here",
+      "startFrame": 68,
+      "endFrame": 81,
+      "highlight": false
+    },
+    {
+      "text": "today! Why",
+      "startFrame": 81,
+      "endFrame": 95,
+      "highlight": false
+    },
+    {
+      "text": "is everyone",
+      "startFrame": 95,
+      "endFrame": 110,
+      "highlight": false
+    },
+    {
+      "text": "looking at",
+      "startFrame": 110,
+      "endFrame": 123,
+      "highlight": false
+    },
+    {
+      "text": "me?",
+      "startFrame": 123,
+      "endFrame": 128,
+      "highlight": false
+    },
+    {
+      "text": "Hold on,",
+      "startFrame": 130,
+      "endFrame": 140,
+      "highlight": false
+    },
+    {
+      "text": "Derek. Let",
+      "startFrame": 140,
+      "endFrame": 153,
+      "highlight": false
+    },
+    {
+      "text": "us check",
+      "startFrame": 153,
+      "endFrame": 164,
+      "highlight": false
+    },
+    {
+      "text": "the facts before",
+      "startFrame": 164,
+      "endFrame": 184,
+      "highlight": false
+    },
+    {
+      "text": "you yell.",
+      "startFrame": 184,
+      "endFrame": 196,
+      "highlight": false
+    },
+    {
+      "text": "Derek dragged",
+      "startFrame": 198,
+      "endFrame": 217,
+      "highlight": false
+    },
+    {
+      "text": "the whole crowd",
+      "startFrame": 217,
+      "endFrame": 238,
+      "highlight": false
+    },
+    {
+      "text": "inside and",
+      "startFrame": 238,
+      "endFrame": 252,
+      "highlight": false
+    },
+    {
+      "text": "held up",
+      "startFrame": 252,
+      "endFrame": 261,
+      "highlight": false
+    },
+    {
+      "text": "a shiny gold",
+      "startFrame": 261,
+      "endFrame": 277,
+      "highlight": false
+    },
+    {
+      "text": "keycard.",
+      "startFrame": 277,
+      "endFrame": 290,
+      "highlight": false
+    },
+    {
+      "text": "I found",
+      "startFrame": 292,
+      "endFrame": 301,
+      "highlight": false
+    },
+    {
+      "text": "this vault",
+      "startFrame": 301,
+      "endFrame": 315,
+      "highlight": false
+    },
+    {
+      "text": "card right",
+      "startFrame": 315,
+      "endFrame": 328,
+      "highlight": false
+    },
+    {
+      "text": "next to",
+      "startFrame": 328,
+      "endFrame": 337,
+      "highlight": false
+    },
+    {
+      "text": "Zoe's locker",
+      "startFrame": 337,
+      "endFrame": 353,
+      "highlight": false
+    },
+    {
+      "text": "this morning!",
+      "startFrame": 353,
+      "endFrame": 371,
+      "highlight": false
+    },
+    {
+      "text": "That is",
+      "startFrame": 374,
+      "endFrame": 382,
+      "highlight": false
+    },
+    {
+      "text": "not mine! Someone",
+      "startFrame": 382,
+      "endFrame": 402,
+      "highlight": false
+    },
+    {
+      "text": "must have",
+      "startFrame": 402,
+      "endFrame": 413,
+      "highlight": false
+    },
+    {
+      "text": "dropped it",
+      "startFrame": 413,
+      "endFrame": 426,
+      "highlight": false
+    },
+    {
+      "text": "near my",
+      "startFrame": 426,
+      "endFrame": 434,
+      "highlight": false
+    },
+    {
+      "text": "stuff!",
+      "startFrame": 434,
+      "endFrame": 442,
+      "highlight": false
+    },
+    {
+      "text": "Save it",
+      "startFrame": 444,
+      "endFrame": 453,
+      "highlight": false
+    },
+    {
+      "text": "for the cops,",
+      "startFrame": 453,
+      "endFrame": 470,
+      "highlight": false
+    },
+    {
+      "text": "new kid.",
+      "startFrame": 470,
+      "endFrame": 480,
+      "highlight": false
+    },
+    {
+      "text": "Everyone here",
+      "startFrame": 480,
+      "endFrame": 498,
+      "highlight": false
+    },
+    {
+      "text": "saw the",
+      "startFrame": 498,
+      "endFrame": 507,
+      "highlight": false
+    },
+    {
+      "text": "proof.",
+      "startFrame": 507,
+      "endFrame": 516,
+      "highlight": false
+    },
+    {
+      "text": "Funny how",
+      "startFrame": 519,
+      "endFrame": 529,
+      "highlight": false
+    },
+    {
+      "text": "you knew",
+      "startFrame": 529,
+      "endFrame": 537,
+      "highlight": false
+    },
+    {
+      "text": "the vault code",
+      "startFrame": 537,
+      "endFrame": 553,
+      "highlight": false
+    },
+    {
+      "text": "was missing",
+      "startFrame": 553,
+      "endFrame": 565,
+      "highlight": false
+    },
+    {
+      "text": "before the",
+      "startFrame": 565,
+      "endFrame": 577,
+      "highlight": false
+    },
+    {
+      "text": "bell rang.",
+      "startFrame": 577,
+      "endFrame": 588,
+      "highlight": false
+    },
+    {
+      "text": "I just",
+      "startFrame": 590,
+      "endFrame": 598,
+      "highlight": false
+    },
+    {
+      "text": "listen to",
+      "startFrame": 598,
+      "endFrame": 610,
+      "highlight": false
+    },
+    {
+      "text": "the news, Kai!",
+      "startFrame": 610,
+      "endFrame": 628,
+      "highlight": false
+    },
+    {
+      "text": "Mind your",
+      "startFrame": 628,
+      "endFrame": 640,
+      "highlight": false
+    },
+    {
+      "text": "own business!",
+      "startFrame": 640,
+      "endFrame": 658,
+      "highlight": false
+    },
+    {
+      "text": "While Derek",
+      "startFrame": 660,
+      "endFrame": 674,
+      "highlight": false
+    },
+    {
+      "text": "bragged",
+      "startFrame": 674,
+      "endFrame": 683,
+      "highlight": false
+    },
+    {
+      "text": "outside, I",
+      "startFrame": 683,
+      "endFrame": 696,
+      "highlight": false
+    },
+    {
+      "text": "walked straight",
+      "startFrame": 696,
+      "endFrame": 715,
+      "highlight": false
+    },
+    {
+      "text": "to the Robux",
+      "startFrame": 715,
+      "endFrame": 728,
+      "highlight": false
+    },
+    {
+      "text": "bank lobby.",
+      "startFrame": 728,
+      "endFrame": 742,
+      "highlight": false
+    },
+    {
+      "text": "Every bank",
+      "startFrame": 744,
+      "endFrame": 756,
+      "highlight": false
+    },
+    {
+      "text": "lobby has",
+      "startFrame": 756,
+      "endFrame": 767,
+      "highlight": false
+    },
+    {
+      "text": "a hidden ceiling",
+      "startFrame": 767,
+      "endFrame": 785,
+      "highlight": false
+    },
+    {
+      "text": "camera watching",
+      "startFrame": 785,
+      "endFrame": 804,
+      "highlight": false
+    },
+    {
+      "text": "the front desk.",
+      "startFrame": 804,
+      "endFrame": 821,
+      "highlight": false
+    },
+    {
+      "text": "Wait, Kai,",
+      "startFrame": 824,
+      "endFrame": 834,
+      "highlight": false
+    },
+    {
+      "text": "do you",
+      "startFrame": 834,
+      "endFrame": 840,
+      "highlight": false
+    },
+    {
+      "text": "really think",
+      "startFrame": 840,
+      "endFrame": 853,
+      "highlight": false
+    },
+    {
+      "text": "we can",
+      "startFrame": 853,
+      "endFrame": 859,
+      "highlight": false
+    },
+    {
+      "text": "get the",
+      "startFrame": 859,
+      "endFrame": 866,
+      "highlight": false
+    },
+    {
+      "text": "video tape?",
+      "startFrame": 866,
+      "endFrame": 877,
+      "highlight": false
+    },
+    {
+      "text": "I already",
+      "startFrame": 880,
+      "endFrame": 891,
+      "highlight": false
+    },
+    {
+      "text": "know the",
+      "startFrame": 891,
+      "endFrame": 902,
+      "highlight": false
+    },
+    {
+      "text": "manager. One",
+      "startFrame": 902,
+      "endFrame": 918,
+      "highlight": false
+    },
+    {
+      "text": "quick scan",
+      "startFrame": 918,
+      "endFrame": 931,
+      "highlight": false
+    },
+    {
+      "text": "and we got",
+      "startFrame": 931,
+      "endFrame": 943,
+      "highlight": false
+    },
+    {
+      "text": "him.",
+      "startFrame": 943,
+      "endFrame": 948,
+      "highlight": false
+    },
+    {
+      "text": "Bingo. Look",
+      "startFrame": 951,
+      "endFrame": 965,
+      "highlight": false
+    },
+    {
+      "text": "at the time",
+      "startFrame": 965,
+      "endFrame": 978,
+      "highlight": false
+    },
+    {
+      "text": "stamp from",
+      "startFrame": 978,
+      "endFrame": 991,
+      "highlight": false
+    },
+    {
+      "text": "two",
+      "startFrame": 991,
+      "endFrame": 996,
+      "highlight": false
+    },
+    {
+      "text": "AM",
+      "startFrame": 996,
+      "endFrame": 999,
+      "highlight": true
+    },
+    {
+      "text": "last night.",
+      "startFrame": 999,
+      "endFrame": 1013,
+      "highlight": false
+    },
+    {
+      "text": "Wait a",
+      "startFrame": 1015,
+      "endFrame": 1023,
+      "highlight": false
+    },
+    {
+      "text": "second! That",
+      "startFrame": 1023,
+      "endFrame": 1039,
+      "highlight": false
+    },
+    {
+      "text": "guy wearing",
+      "startFrame": 1039,
+      "endFrame": 1053,
+      "highlight": false
+    },
+    {
+      "text": "the dark mask",
+      "startFrame": 1053,
+      "endFrame": 1069,
+      "highlight": false
+    },
+    {
+      "text": "has blonde",
+      "startFrame": 1069,
+      "endFrame": 1083,
+      "highlight": false
+    },
+    {
+      "text": "hair!",
+      "startFrame": 1083,
+      "endFrame": 1090,
+      "highlight": false
+    },
+    {
+      "text": "We marched",
+      "startFrame": 1092,
+      "endFrame": 1105,
+      "highlight": false
+    },
+    {
+      "text": "right into",
+      "startFrame": 1105,
+      "endFrame": 1117,
+      "highlight": false
+    },
+    {
+      "text": "Derek's big",
+      "startFrame": 1117,
+      "endFrame": 1132,
+      "highlight": false
+    },
+    {
+      "text": "party and",
+      "startFrame": 1132,
+      "endFrame": 1143,
+      "highlight": false
+    },
+    {
+      "text": "plugged into",
+      "startFrame": 1143,
+      "endFrame": 1158,
+      "highlight": false
+    },
+    {
+      "text": "the main screen.",
+      "startFrame": 1158,
+      "endFrame": 1178,
+      "highlight": false
+    },
+    {
+      "text": "Hey! Who",
+      "startFrame": 1180,
+      "endFrame": 1192,
+      "highlight": false
+    },
+    {
+      "text": "let you",
+      "startFrame": 1192,
+      "endFrame": 1202,
+      "highlight": false
+    },
+    {
+      "text": "two crash",
+      "startFrame": 1202,
+      "endFrame": 1216,
+      "highlight": false
+    },
+    {
+      "text": "my party? Turn",
+      "startFrame": 1216,
+      "endFrame": 1237,
+      "highlight": false
+    },
+    {
+      "text": "that",
+      "startFrame": 1237,
+      "endFrame": 1244,
+      "highlight": false
+    },
+    {
+      "text": "TV",
+      "startFrame": 1244,
+      "endFrame": 1247,
+      "highlight": true
+    },
+    {
+      "text": "off!",
+      "startFrame": 1247,
+      "endFrame": 1254,
+      "highlight": false
+    },
+    {
+      "text": "Relax, Derek.",
+      "startFrame": 1256,
+      "endFrame": 1274,
+      "highlight": false
+    },
+    {
+      "text": "Everyone wants",
+      "startFrame": 1274,
+      "endFrame": 1293,
+      "highlight": false
+    },
+    {
+      "text": "to watch the",
+      "startFrame": 1293,
+      "endFrame": 1307,
+      "highlight": false
+    },
+    {
+      "text": "real bank",
+      "startFrame": 1307,
+      "endFrame": 1319,
+      "highlight": false
+    },
+    {
+      "text": "heist movie.",
+      "startFrame": 1319,
+      "endFrame": 1335,
+      "highlight": false
+    },
+    {
+      "text": "Look! The",
+      "startFrame": 1337,
+      "endFrame": 1348,
+      "highlight": false
+    },
+    {
+      "text": "thief on",
+      "startFrame": 1348,
+      "endFrame": 1357,
+      "highlight": false
+    },
+    {
+      "text": "the camera drops",
+      "startFrame": 1357,
+      "endFrame": 1375,
+      "highlight": false
+    },
+    {
+      "text": "his wallet and",
+      "startFrame": 1375,
+      "endFrame": 1391,
+      "highlight": false
+    },
+    {
+      "text": "pulls his",
+      "startFrame": 1391,
+      "endFrame": 1402,
+      "highlight": false
+    },
+    {
+      "text": "mask!",
+      "startFrame": 1402,
+      "endFrame": 1408,
+      "highlight": false
+    },
+    {
+      "text": "Turn it",
+      "startFrame": 1410,
+      "endFrame": 1420,
+      "highlight": false
+    },
+    {
+      "text": "off! That",
+      "startFrame": 1420,
+      "endFrame": 1432,
+      "highlight": false
+    },
+    {
+      "text": "video is",
+      "startFrame": 1432,
+      "endFrame": 1443,
+      "highlight": false
+    },
+    {
+      "text": "fake! You",
+      "startFrame": 1443,
+      "endFrame": 1456,
+      "highlight": false
+    },
+    {
+      "text": "edited my",
+      "startFrame": 1456,
+      "endFrame": 1468,
+      "highlight": false
+    },
+    {
+      "text": "face!",
+      "startFrame": 1468,
+      "endFrame": 1476,
+      "highlight": false
+    },
+    {
+      "text": "Nice try,",
+      "startFrame": 1478,
+      "endFrame": 1489,
+      "highlight": false
+    },
+    {
+      "text": "Derek, but",
+      "startFrame": 1489,
+      "endFrame": 1502,
+      "highlight": false
+    },
+    {
+      "text": "the police are",
+      "startFrame": 1502,
+      "endFrame": 1518,
+      "highlight": false
+    },
+    {
+      "text": "already waiting",
+      "startFrame": 1518,
+      "endFrame": 1538,
+      "highlight": false
+    },
+    {
+      "text": "outside your",
+      "startFrame": 1538,
+      "endFrame": 1553,
+      "highlight": false
+    },
+    {
+      "text": "door.",
+      "startFrame": 1553,
+      "endFrame": 1560,
+      "highlight": false
+    },
+    {
+      "text": "Derek got",
+      "startFrame": 1562,
+      "endFrame": 1574,
+      "highlight": false
+    },
+    {
+      "text": "cuffed in",
+      "startFrame": 1574,
+      "endFrame": 1586,
+      "highlight": false
+    },
+    {
+      "text": "front of",
+      "startFrame": 1586,
+      "endFrame": 1597,
+      "highlight": false
+    },
+    {
+      "text": "everyone, and",
+      "startFrame": 1597,
+      "endFrame": 1615,
+      "highlight": false
+    },
+    {
+      "text": "Zoe got",
+      "startFrame": 1615,
+      "endFrame": 1624,
+      "highlight": false
+    },
+    {
+      "text": "a warm welcome.",
+      "startFrame": 1624,
+      "endFrame": 1644,
+      "highlight": false
+    }
   ]
 }

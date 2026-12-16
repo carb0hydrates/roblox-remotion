@@ -1,11 +1,197 @@
 {
-  "title": "Principal Banned Phones, So I Hacked His Smartboard",
+  "title": "Hall Monitor Steals Lunch Tickets Until MC Shows Vault",
   "beats": [
-    {"id": "hook_1", "scene": "hook", "speaker": "narrator", "text": "Principal banned phones, so I hacked his smartboard instead.", "sfx": "boom"},
-    {"id": "esc_1", "scene": "escalation", "speaker": "rival", "text": "Hand over your phone right now, Leo. Zero exceptions.", "sfx": "gavel", "pitchBoost": 0.96},
-    {"id": "esc_2", "scene": "escalation", "speaker": "mc", "text": "Relax, Principal. Check your own desk drawer first.", "sfx": "pop", "pitchBoost": 1.03},
-    {"id": "conf_1", "scene": "confrontation", "speaker": "narrator", "text": "The whole class leaned forward as the smartboard flickered on.", "sfx": "scan"},
-    {"id": "conf_2", "scene": "confrontation", "speaker": "rival", "text": "WAIT—WHY IS MY SECRET GAMING ACCOUNT ON THE BIG SCREEN?!", "sfx": "alarm", "pitchBoost": 0.95},
-    {"id": "fin_1", "scene": "finale", "speaker": "mc", "text": "Looks like you broke your own rule at 2 AM, sir.", "sfx": "finale_swell", "pitchBoost": 1.05}
+    {
+      "id": "beat_1",
+      "scene": "hook",
+      "speaker": "narrator",
+      "text": "This corrupt hall monitor thought he could tax every single student.",
+      "sfx": "boom",
+      "pitchBoost": 1
+    },
+    {
+      "id": "beat_2",
+      "scene": "hook",
+      "speaker": "rival",
+      "text": "Hand over your lunch tickets right now or pay the heavy fee!",
+      "sfx": "warn_beep",
+      "pitchBoost": 0.96
+    },
+    {
+      "id": "beat_3",
+      "scene": "hook",
+      "speaker": "mc",
+      "text": "Keep dreaming, Chad. You are not taking anyone's food today.",
+      "sfx": "pop",
+      "pitchBoost": 1.04
+    },
+    {
+      "id": "beat_4",
+      "scene": "escalation",
+      "speaker": "narrator",
+      "text": "He blocked the main hallway and stole tickets from helpless kids.",
+      "sfx": "alarm",
+      "pitchBoost": 1
+    },
+    {
+      "id": "beat_5",
+      "scene": "escalation",
+      "speaker": "ally",
+      "text": "He took my special pizza ticket and laughed right in my face.",
+      "sfx": "thud",
+      "pitchBoost": 1
+    },
+    {
+      "id": "beat_6",
+      "scene": "escalation",
+      "speaker": "rival",
+      "text": "Rules are rules. Your tickets belong to me and my collection.",
+      "sfx": "chime",
+      "pitchBoost": 0.96
+    },
+    {
+      "id": "beat_7",
+      "scene": "escalation",
+      "speaker": "mc",
+      "text": "You really think you are the king of this entire school now?",
+      "sfx": "tick",
+      "pitchBoost": 1.04
+    },
+    {
+      "id": "beat_8",
+      "scene": "escalation",
+      "speaker": "rival",
+      "text": "Obviously. Everyone has to pay me to eat anything around here.",
+      "sfx": "boom",
+      "pitchBoost": 0.96
+    },
+    {
+      "id": "beat_9",
+      "scene": "escalation",
+      "speaker": "narrator",
+      "text": "Little did he know, Zack had a secret plan ready to drop.",
+      "sfx": "scan",
+      "pitchBoost": 1
+    },
+    {
+      "id": "beat_10",
+      "scene": "twist",
+      "speaker": "mc",
+      "text": "Follow me to the basement if you want to see true wealth.",
+      "sfx": "soft_drop",
+      "pitchBoost": 1.04
+    },
+    {
+      "id": "beat_11",
+      "scene": "twist",
+      "speaker": "rival",
+      "text": "What could you possibly have hidden down in this old basement?",
+      "sfx": "warn_beep",
+      "pitchBoost": 0.96
+    },
+    {
+      "id": "beat_12",
+      "scene": "twist",
+      "speaker": "narrator",
+      "text": "Zack typed the secret code into the massive heavy steel door.",
+      "sfx": "scan",
+      "pitchBoost": 1
+    },
+    {
+      "id": "beat_13",
+      "scene": "twist",
+      "speaker": "mc",
+      "text": "Welcome to my personal vault. Feast your eyes on this stack.",
+      "sfx": "chime",
+      "pitchBoost": 1.04
+    },
+    {
+      "id": "beat_14",
+      "scene": "twist",
+      "speaker": "rival",
+      "text": "No way! That is thousands of free lunch tickets right there!",
+      "sfx": "alarm",
+      "pitchBoost": 0.96
+    },
+    {
+      "id": "beat_15",
+      "scene": "twist",
+      "speaker": "ally",
+      "text": "He printed enough tickets to feed the entire school for years!",
+      "sfx": "pop",
+      "pitchBoost": 1
+    },
+    {
+      "id": "beat_16",
+      "scene": "confrontation",
+      "speaker": "rival",
+      "text": "Give all those tickets to me right now or I will tell!",
+      "sfx": "boom",
+      "pitchBoost": 0.96
+    },
+    {
+      "id": "beat_17",
+      "scene": "confrontation",
+      "speaker": "mc",
+      "text": "You are not getting a single one. In fact, you are done.",
+      "sfx": "thud",
+      "pitchBoost": 1.04
+    },
+    {
+      "id": "beat_18",
+      "scene": "confrontation",
+      "speaker": "narrator",
+      "text": "Zack tossed every single stolen ticket back to the rightful owners.",
+      "sfx": "soft_drop",
+      "pitchBoost": 1
+    },
+    {
+      "id": "beat_19",
+      "scene": "confrontation",
+      "speaker": "ally",
+      "text": "Thank you so much Zack! We can finally eat our lunch in peace.",
+      "sfx": "chime",
+      "pitchBoost": 1
+    },
+    {
+      "id": "beat_20",
+      "scene": "confrontation",
+      "speaker": "rival",
+      "text": "This is totally unfair! My hall monitor career is completely ruined!",
+      "sfx": "siren_short",
+      "pitchBoost": 0.96
+    },
+    {
+      "id": "beat_21",
+      "scene": "payoff",
+      "speaker": "narrator",
+      "text": "The principal arrived and stripped Chad of his badge instantly.",
+      "sfx": "cuffs",
+      "pitchBoost": 1
+    },
+    {
+      "id": "beat_22",
+      "scene": "payoff",
+      "speaker": "mc",
+      "text": "Next time you try to tax the school, check who runs the vault.",
+      "sfx": "pop",
+      "pitchBoost": 1.04
+    },
+    {
+      "id": "beat_23",
+      "scene": "payoff",
+      "speaker": "ally",
+      "text": "Zack is officially the biggest legend in this entire Roblox school.",
+      "sfx": "chime",
+      "pitchBoost": 1
+    },
+    {
+      "id": "beat_24",
+      "scene": "payoff",
+      "speaker": "narrator",
+      "text": "And just like that, the lunch ticket monopoly was gone forever.",
+      "sfx": "finale_swell",
+      "pitchBoost": 1
+    }
   ]
 }

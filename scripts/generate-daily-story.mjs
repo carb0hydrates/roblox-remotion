@@ -454,6 +454,8 @@ STRICT RULES:
 12. Use ONLY these poses: ${VALID_POSES.join(', ')}.
 13. Use ONLY these faces: ${VALID_FACES.join(', ')}.
 14. Use ONLY these sfx: ${VALID_SFX.join(', ')}.
+15. CREATIVITY: Before writing, silently brainstorm 3 different story ideas for the premise and build the most surprising one. Avoid clichés and predictable twists. Give each character a distinct voice, a secret motive, and one unexpected detail. Make the twist a reveal the viewer did not see coming.
+16. VALID JSON: Put a comma between every array element and every object property. Close every bracket and brace before returning.
 
 Return ONLY valid JSON matching this structure (no markdown fences):
 {
@@ -509,7 +511,8 @@ Return ONLY valid JSON matching this structure (no markdown fences):
           body: JSON.stringify({
             contents: [{parts: [{text: prompt}]}],
             generationConfig: {
-              temperature: 0.95,
+              temperature: 1.0,
+              topP: 0.97,
               maxOutputTokens: 8192,
               responseMimeType: 'application/json',
             },

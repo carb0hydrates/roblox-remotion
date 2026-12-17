@@ -213,7 +213,7 @@ jobs:
             --gl=swangle \
             --chromium-flags='{"enable-unsafe-swiftshader":true}' \
             --scale=0.5 \
-            --concurrency=2 \
+            --concurrency=4 \
             --timeout=600000 \
             --crf=22 \
             --muted

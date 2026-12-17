@@ -12,5 +12,23 @@
       "shadow_entity"
     ],
     "title": "The One Lie I Actually Believed"
+  },
+  {
+    "timestamp": "2026-12-17T05:51:09.725Z",
+    "genre": "cyber_sci_fi",
+    "startLocation": "SCPContainmentLab",
+    "locationsUsed": [
+      "SCPContainmentLab",
+      "CyberNeonArena",
+      "VIPLounge",
+      "SecretSleepBunker"
+    ],
+    "archetypesUsed": [
+      "cyborg",
+      "shadow_entity",
+      "robot",
+      "scp_anomaly"
+    ],
+    "title": "The Cyber Thief Who Stole A Hologram"
   }
 ]

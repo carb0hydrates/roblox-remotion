@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "timestamp": "2026-12-16T17:54:29.716Z",
+    "genre": "teen_outsmart",
+    "startLocation": "DanielBedroom",
+    "locationsUsed": [
+      "DanielBedroom",
+      "SchoolExterior"
+    ],
+    "archetypesUsed": [
+      "human",
+      "shadow_entity"
+    ],
+    "title": "The One Lie I Actually Believed"
+  }
+]

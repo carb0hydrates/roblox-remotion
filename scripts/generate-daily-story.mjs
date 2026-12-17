@@ -418,7 +418,10 @@ function selectGenreAndStart(history) {
 
 async function callGemini(apiKey, topicHint, genre, startLocation, history) {
   const startCamera = pickRandom(['centerMedium', 'leftMedium', 'rightMedium', 'establishingWide']);
-  const charMode = (process.env.CHARACTER_MODELS || 'auto').trim().toLowerCase();
+  const forceNonHuman = process.env.FORCE_NONHUMAN === 'true';
+  const charMode = forceNonHuman
+    ? 'yes'
+    : (process.env.CHARACTER_MODELS || 'auto').trim().toLowerCase();
   const charModeRule =
     charMode === 'no'
       ? 'STRICT HUMAN-ONLY CAST: Every character MUST use archetype "human" (do NOT use angel, scp_anomaly, demon, robot, shadow_entity, beast, or cyborg). Vary humans with different outfits, hats, hair, and heightScale!'

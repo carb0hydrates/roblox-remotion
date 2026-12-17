@@ -33,6 +33,11 @@ on:
           - auto
           - 'yes'
           - 'no'
+      force_nonhuman:
+        description: 'Force at least 2 non-human/angel/SCP/monster archetypes in cast'
+        type: boolean
+        required: false
+        default: false
       skip_upload:
         description: 'Skip YouTube & Instagram uploads (benchmark/test mode)'
         type: boolean
@@ -110,6 +115,7 @@ jobs:
           FORCE_GENRE: ${{ github.event.inputs.genre }}
           FORCE_LOCATION: ${{ github.event.inputs.start_location }}
           CHARACTER_MODELS: ${{ github.event.inputs.character_models }}
+          FORCE_NONHUMAN: ${{ github.event.inputs.force_nonhuman }}
         run: node scripts/generate-daily-story.mjs
 
       - name: Generate Kokoro am_adam helium voiceover

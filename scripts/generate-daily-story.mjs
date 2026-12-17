@@ -340,6 +340,16 @@ function sanitizeSceneProps(rawProps) {
     });
 }
 
+// Repairs the two malformations Gemini produces most often: a missing comma
+// between adjacent values (e.g. `} {` or `] {` or `"a" "b"`) and trailing commas.
+// Only applied when a plain parse has already failed.
+function repairJsonText(text) {
+  return text
+    .replace(/([}\]"0-9el])(\s*\r?\n\s*)(?=["{[])/g, '$1,$2')
+    .replace(/([}\]])(\s*)(?=[{[])/g, '$1,$2')
+    .replace(/,\s*([}\]])/g, '$1');
+}
+
 function parseGeminiJson(rawText) {
   const withoutFences = String(rawText ?? '')
     .replace(/^```(?:json)?\s*/i, '')
@@ -351,10 +361,14 @@ function parseGeminiJson(rawText) {
   } catch {
     const start = withoutFences.indexOf('{');
     const end = withoutFences.lastIndexOf('}');
-    if (start !== -1 && end > start) {
-      parsed = JSON.parse(withoutFences.slice(start, end + 1));
-    } else {
-      throw new Error('Gemini returned invalid JSON');
+    if (start === -1 || end <= start) throw new Error('Gemini returned invalid JSON');
+    const slice = withoutFences.slice(start, end + 1);
+    try {
+      parsed = JSON.parse(slice);
+    } catch {
+      // Repaired text is only used if it parses; otherwise the caller's retry loop
+      // asks Gemini again (same as before this repair step existed).
+      parsed = JSON.parse(repairJsonText(slice));
     }
   }
   if (Array.isArray(parsed)) parsed = parsed[0];

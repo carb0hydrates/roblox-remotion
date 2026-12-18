@@ -12,5 +12,21 @@
       "shadow_entity"
     ],
     "title": "The One Lie I Actually Believed"
+  },
+  {
+    "timestamp": "2026-12-18T01:19:21.777Z",
+    "genre": "cyber_sci_fi",
+    "startLocation": "SCPContainmentLab",
+    "locationsUsed": [
+      "SCPContainmentLab",
+      "MayorsVault",
+      "CyberNeonArena"
+    ],
+    "archetypesUsed": [
+      "cyborg",
+      "human",
+      "robot"
+    ],
+    "title": "Billionaire Fires Guards For Killer Robots, Regrets It Instantly"
   }
 ]
